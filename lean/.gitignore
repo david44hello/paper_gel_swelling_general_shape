@@ -1,0 +1,5 @@
+.lake/
+scripts/audit_output.log
+*.olean
+*.ilean
+*.trace
