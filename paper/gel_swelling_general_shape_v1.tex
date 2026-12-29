@@ -1,0 +1,1423 @@
+
+\documentclass[11pt,reqno]{amsart}
+\pdfminorversion=5
+\pdfcompresslevel=9
+\pdfobjcompresslevel=2
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem}
+\usepackage{graphicx,array,bm,placeins}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\allowdisplaybreaks
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.8}
+\hypersetup{
+  pdftitle={A Free Gel of Any Shape Has Exactly Four Slow Swelling Modes Near Its Critical Point},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}{Remark}
+\newtheorem{openquestion}{Open Question}
+\numberwithin{equation}{section}
+\makeatletter\renewcommand{\paragraph}{\@startsection{paragraph}{4}{0pt}{0.6\baselineskip}{-0.6em}{\normalfont\itshape}}\makeatother
+
+\title[Four slow modes and other laws for gels of general shape]{A Free Gel of Any Shape Has Exactly Four Slow Swelling Modes Near Its Critical Point}
+\author{Dave Goel}
+\subjclass[2020]{Primary 74F10; Secondary 74B20, 35P15, 49J45, 82D60}
+\keywords{polymer gels, hydrogels, swelling, poroelasticity, relaxation time, conformal Killing fields, Flory--Rehner theory, phase separation, torsional rigidity, osmotic actuators, variational bounds}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\bfF}{\mathbf{F}}
+\newcommand{\bfC}{\mathbf{C}}
+\newcommand{\bfI}{\mathbf{I}}
+\newcommand{\bfR}{\mathbf{R}}
+\newcommand{\bfO}{\mathbf{O}}
+\newcommand{\bfX}{\mathbf{X}}
+\newcommand{\bfx}{\mathbf{x}}
+\newcommand{\bfy}{\mathbf{y}}
+\newcommand{\bfu}{\mathbf{u}}
+\newcommand{\bfv}{\mathbf{v}}
+\newcommand{\bfw}{\mathbf{w}}
+\newcommand{\bfq}{\mathbf{q}}
+\newcommand{\bfQ}{\mathbf{Q}}
+\newcommand{\bfN}{\mathbf{N}}
+\newcommand{\bfM}{\mathbf{M}}
+\newcommand{\bfchi}{\boldsymbol{\chi}}
+\newcommand{\bfeps}{\boldsymbol{\varepsilon}}
+\newcommand{\bfsig}{\boldsymbol{\sigma}}
+\newcommand{\calH}{\mathcal{H}}
+\newcommand{\calP}{\mathcal{P}}
+\newcommand{\calS}{\mathcal{S}}
+\newcommand{\calT}{\mathcal{T}}
+\newcommand{\calM}{\mathcal{M}}
+\newcommand{\calD}{\mathcal{D}}
+\newcommand{\calE}{\mathcal{E}}
+\newcommand{\calF}{\mathcal{F}}
+\newcommand{\calA}{\mathcal{A}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\tr}{\mathrm{tr}}
+\newcommand{\dist}{\mathrm{dist}}
+\newcommand{\essinf}{\operatorname{ess\,inf}}
+\newcommand{\esssup}{\operatorname{ess\,sup}}
+\newcommand{\argmin}{\operatorname{arg\,min}}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25747388}{December 29, 2026, 09:30 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/JTZGT.XPXVH}{mathpreprints.org/JTZGT.XPXVH}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+A polymer gel swells when solvent flows into its elastic network. Exact results have mostly been limited to spheres, cylinders, disks, and flat layers. We prove five theorems for three-dimensional gels of general shape, the first in linear poroelasticity, the others for finite deformations. (1)~Consider a gel with a traction-free, permeable surface, drained bulk modulus $K$, shear modulus $G$, and Darcy mobility $\kappa_D$. Its longest relaxation time is at most $R^2/(\pi^2\kappa_D K)$, where $R$ is the radius of the ball of equal volume. For a connected body with Lipschitz boundary, exactly four relaxation times grow like $1/K$ as $K\to0$ with $G$ fixed, and a $4\times4$ matrix gives their limits. If any patch of positive area on its boundary is clamped, and the permeable part of the boundary has positive area, then all relaxation times stay bounded. For a ball we derive the equation for the complete spectrum. (2)~In Flory--Rehner theory we bound the work of a swelling gel from above. In a laterally confined slab, the mean square of the vertical stretch has a lower bound that holds for every fold and crease. (3)~A stroke of given duration with uniform volume change dissipates at least an energy that is proportional to the torsional rigidity of the body. Hence, among fully permeable bodies with the same volume and stroke parameters, the ball has the lowest ceiling for the peak power. (4)~For a homogeneous gel under periodic or affine boundary conditions, and without cavitation, elasticity excludes bulk phase separation in energy minimizers if the Flory parameter is at most $\frac12(1+\sqrt a)^2$, where $a$ combines the logarithmic term of the network energy and the fixed charge. (5)~A connected composite gel with free boundary can reach its preferred volume everywhere without shear if and only if the preferred volume ratio can be chosen constant or equal to $c^3|X-X_0|^{-6}$ with $X_0$ outside the closed body. Finite-element computations for 27 shapes and published data on synthetic gels illustrate the results. We conjecture, but do not prove, that the ball has the longest relaxation time among all bodies of equal volume.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/JTZGT.XPXVH}{mathpreprints.org/JTZGT.XPXVH} and \href{https://github.com/david44hello/paper_gel_swelling_general_shape/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-29, 09:30 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25747388}{doi:10.5281/zenodo.25747388} (latest \href{https://doi.org/10.5281/zenodo.25747387}{25747387}) \textperiodcentered{} \href{https://github.com/david44hello/paper_gel_swelling_general_shape/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{\raggedright \mathchardef\UrlBigBreakPenalty=10000 \renewcommand{\UrlFont}{\ttfamily\scriptsize}Lean source link (when available): \url{https://github.com/david44hello/paper_gel_swelling_general_shape/tree/main/lean}}
+\setcounter{footnote}{2}
+
+\section{Introduction}
+\label{sec:intro}
+
+\suppressfloats[t]
+\begin{table}[t]
+\centering
+\caption{What was known, and what this paper proves. The exact hypotheses stand in the theorems and in Table~\ref{tab:summary}.}
+\label{tab:known_new}
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.13\textwidth}>{\raggedright\arraybackslash}p{0.37\textwidth}>{\raggedright\arraybackslash}p{0.43\textwidth}@{}}
+\toprule
+Question & Known before & Proved here \\
+\midrule
+Relaxation time &
+Spheres~\cite{TanakaFillmore1979,PetersCandau1986,HuiMuralidharan2005,Bertrand2016}, cylinders~\cite{PetersCandau1988,LiTanaka1990}, disks~\cite{ManDoi2021}; linear swelling dominated by osmosis~\cite{JolleyMontenegroJohnson2026}. For general shapes: variational bounds, growth like $1/K$, and no divergence under partial mechanical constraint~\cite{DoiYamaue2005}. Macroscopic critical modes in isotropic solids and gels~\cite{LarkinPikin1969,Wegner1974,Onuki1988PRA}; four soft modes of elastic bodies with vanishing bulk modulus~\cite{FrankeSanderGarst2026}; static stiffness of the ball~\cite{Mikhlin1973} &
+An upper bound by the volume alone, for every bounded open set; exactly four times that grow like $1/K$, with their limits and an error $O(K/G)$, both for connected Lipschitz bodies; no such growth if patches of positive area are clamped and permeable; a strict order between free and fully clamped bodies with permeable boundary; the equation for all modes of a ball (Theorem~\ref{thm:poroelastic}) \\ \addlinespace
+Work and confinement &
+Finite-strain theory and solutions for special geometries~\cite{HongZhaoZhouSuo2008,ChesterAnand2010,ChaoCorreas2026}; experiments under confinement~\cite{Louf2021,Joshi2023} &
+An upper bound for the work of a stroke from the dry state; the sign of the mean isotropic force in equilibrium without traction; a lower bound for the vertical stretch of a confined slab that holds for all folds (Theorem~\ref{thm:actuation}) \\ \addlinespace
+Dissipation and power &
+The ball has the largest torsional rigidity for given volume~\cite{Polya1948,PolyaSzego1951} &
+A lower bound for the energy that a uniform volume change dissipates in a finite time, with the case of equality; a resulting ceiling for efficiency and power; its peak is lowest for the ball among fully permeable bodies with equal volume and stroke parameters (Theorem~\ref{thm:dissipation}) \\ \addlinespace
+Phase separation &
+Stability analyses~\cite{Tanaka1978,Onuki1988,Sekimoto1993,HennessyMunchWagner2020,MannattilDiamantAndelman2026}; in one dimension, no common tangent of positive slope for neutral gels~\cite{WangOlmsted2025}; polyconvexity for neutral gels up to $\chi=\frac12(1+1/\sqrt N)^2$~\cite{Song2022} &
+For homogeneous gels under periodic or affine boundary conditions, without cavitation, the uniform state is the only minimizer up to $\chi=\frac12(1+\sqrt{a_{\mathrm{eff}}})^2$, also for charged gels; a lower bound for the elastic energy of coexisting phases; a strict gap above the convex envelope where it lies below the energy (Theorem~\ref{thm:phase}, Corollary~\ref{cor:relax_gap}) \\ \addlinespace
+Composite gels &
+Incompatible swelling stores elastic energy~\cite{EfratiSharonKupferman2009,RotemAharoni2026}; the smooth isotropic thermal expansions without stress in three dimensions~\cite{OzakinYavari2010} &
+Upper and lower energy bounds; the exact condition under which a connected gel with free boundary and bounded measurable coefficients swells without frustration (Theorem~\ref{thm:composite}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A polymer gel is an elastic network of crosslinked chains that has taken up a solvent. Hydrogels of polyacrylamide (PAAm) or poly(ethylene glycol) diacrylate (PEGDA), polyurethane networks with poly(ethylene glycol) (PEG-PU), and swollen silicone elastomers such as polydimethylsiloxane (PDMS) are examples. Three processes act together in a gel: the network deforms, the solvent flows through it, and polymer and solvent mix~\cite{FloryRehner1943,TanakaFillmore1979,HongZhaoZhouSuo2008,Doi2009,ChesterAnand2010}. Exact results exist mostly for bodies in which everything depends on one coordinate: spheres~\cite{TanakaFillmore1979,PetersCandau1986,HuiMuralidharan2005,Bertrand2016}, long cylinders~\cite{PetersCandau1988,LiTanaka1990}, thin disks~\cite{ManDoi2021}, and flat layers~\cite{HongZhaoZhouSuo2008,ChaoCorreas2026}. In this paper we prove five theorems for three-dimensional bodies of general shape. How fast does a gel relax? How much work can it do? How much power can it deliver? When does it separate into two phases? When does a gel made of different materials swell without internal stress? We use the standard continuum models, namely linear poroelasticity for the first question and Flory--Rehner theory with Darcy's law for the others. Table~\ref{tab:known_new} shows what was known and what we prove, and Figure~\ref{fig:thm1} illustrates the result in the title, which is part~(2a) of Theorem~\ref{thm:poroelastic}.
+
+\paragraph{How fast a gel relaxes.} Let $\Omega\subset\R^3$ be the body in equilibrium, with drained bulk modulus $K$, shear modulus $G$, and Darcy mobility $\kappa_D$ (permeability divided by the viscosity of the solvent). Its surface is free of traction and permeable to the solvent. Small deviations from equilibrium decay in modes with relaxation times $\tau_1\ge\tau_2\ge\cdots>0$. At a critical point of the swelling transition $K$ vanishes, and a free gel relaxes ever more slowly as this point is approached~\cite{DoiYamaue2005}. We prove for every bounded open set $\Omega$ that
+\[
+\tau_1\;\le\;\frac{R_{\mathrm{eq}}^2}{\pi^2\,\kappa_D K},
+\]
+where $R_{\mathrm{eq}}$ is the radius of the ball that has the volume of $\Omega$. If $\Omega$ is connected and has a Lipschitz boundary, then in the limit $K/G\to0$
+\[
+\kappa_D K\,\tau_k\;\longrightarrow\;\lambda_k>0\quad(k=1,2,3,4),\qquad\qquad \kappa_D K\,\tau_k\;\longrightarrow\;0\quad(k\ge5),
+\]
+where $\lambda_1\ge\lambda_2\ge\lambda_3\ge\lambda_4$ are the eigenvalues of an explicit $4\times4$ matrix that depends only on $\Omega$. So exactly four modes slow down like $1/K$, whatever the shape. The reason is geometric. In three dimensions the displacement fields without shear form a space of dimension ten, and their divergences are exactly the affine functions $c_0+c_1x_1+c_2x_2+c_3x_3$. An affine pressure is resisted only by the small modulus $K$. Every pressure orthogonal to the affine functions is also resisted by the shear modulus. (In two dimensions every holomorphic function gives a displacement without shear, so the space is infinite-dimensional.)
+
+Let $\Omega$ still be connected with Lipschitz boundary. If the gel is clamped on a part of its boundary that has positive area, however small, then no displacement without shear remains except zero. All relaxation times then stay bounded as $K\to0$, provided that the permeable part of the boundary has positive area. If the whole boundary is permeable, we also give an explicit rate that lies strictly between the slowest rate of the free body and the slowest rate of the fully clamped body. For a ball we find the characteristic equation of all modes. There the four slow modes are one radial mode, with the limiting rate $15\,\kappa_D K/R^2$, and three modes of degree one, with the rate $35\,\kappa_D K/R^2$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig1_thm1_poroelastic_laws.pdf}
+\caption{Direct three-dimensional $Q_2$--$Q_1$ mixed finite-element verification of Theorem~\ref{thm:poroelastic}. (a)~Exact all-multipole sphere characteristic equation \eqref{eq:thm1_sphere_char} (solid curves) versus direct FEM (markers) for $\ell=0,\dots,5$, displaying the $\ell=0$ ($15\kappa_D K/R^2$) and $\ell=1$ ($35\kappa_D K/R^2$) critical slowing-down asymptotes and the sharp $\ell=2$ shear-stiffness jump ($c_D=4/57$, a $19\times$ stiffness-coefficient reduction below $4/3$, yielding a $2854\times$ quadrupole-to-breathing rate ratio at $K/G=10^{-4}$). (b)~Slowest free-boundary relaxation time across azimuthal sectors $m\in\{0,1,2\}$, $\tau_1^{\mathrm{free}}(\Omega)/\tau_1^{\mathrm{free}}(B_{R_{\mathrm{eq}}})$, across 24 nominal equal-volume convex, non-convex, and multiply connected 3D shapes (192 shape--parameter cases, 576 sector eigenvalue solves; all non-spherical shapes strictly below unity, with the numerical sphere benchmark divided by the analytical sphere value lying in $[0.9993, 0.9998]$). (c)~Permeable-wall relaxation crossover $\omega_1^{\mathrm{free}} < \kappa_D M\lambda_1^D < \omega_1^{\mathrm{clamped}}$ (axisymmetric $m=0$ sector; ordinate normalized by the boundary-appropriate pressure eigenvalue $\lambda_1^{\mathrm{p}}$, equal to $\lambda_1^D$ for all-permeable cases and $\lambda_1^{\mathrm{mix}}$ for the impermeable-base cylinder) and annihilation of $O(1/K)$ critical slowing down by partial base clamping.}
+\label{fig:thm1}
+\end{figure}
+
+\paragraph{Work, and swelling under confinement.} Gels that swell against an obstacle often buckle, wrinkle, or crease~\cite{Louf2021,Joshi2023}. Osmotic and elastic pressures can be measured separately~\cite{ShaoLiu2023,FengStyle2024}. Theorem~\ref{thm:actuation} has three parts. First, let an uncharged gel swell at constant temperature in pure solvent, starting from the undeformed dry state. Per unit of dry volume it does less work than $\frac{k_BT}{v_s}(1-\langle\chi\rangle)$ if the Flory parameter $\chi$ is at most $\frac12$ everywhere, and we give the corresponding bound for larger $\chi$. Here $v_s$ is the volume of a solvent molecule, and $\langle\cdot\rangle$ is the average over the dry body. The bound holds if the logarithmic factor $\alpha$ of the network energy lies between $0$ and $1$, as it does in the usual models of networks that were crosslinked in the dry state. Second, in equilibrium without external traction the weighted mean of the isotropic force is not positive. Third, let a slab $\omega\times(0,H)$ stand on a rigid substrate between rigid side walls, or let it be periodic in the horizontal directions. If $J$ is its volume ratio and $\chi_3$ the height of a material point (not to be confused with the Flory parameter), then
+\[
+\frac1{V_0}\int_{\Omega_0}|\partial_3\chi_3|^2\dd V_0\;\ge\;\frac{\pi^2}{16}\,\frac{\langle J\rangle^4}{\langle J^2\rangle}.
+\]
+It holds for every admissible injective deformation, however folded or creased.
+
+\paragraph{Dissipation and power.} The solvent loses energy to viscous drag, and it loses more when the gel swells faster. Suppose that the volume ratio changes by the same amount $\Delta J$ everywhere in the time $T$. Theorem~\ref{thm:dissipation} shows that the dissipated energy is at least $(\Delta J)^2\calT/(M_{\max}T)$. Here $\calT$ is the torsional rigidity of the dry body with respect to its permeable boundary, and $M_{\max}$ is the largest mobility in reference coordinates. Together with the energy balance of Theorem~\ref{thm:actuation} this limits the efficiency and the power of a stroke that starts from an undistorted state. Among all bodies of given volume the ball has the largest torsional rigidity~\cite{Polya1948,PolyaSzego1951}. Therefore, among fully permeable bodies with equal volume and stroke parameters, the ball has the lowest ceiling for the peak power.
+
+\paragraph{Phase separation.} If a gel swells uniformly and equally in all directions, its free energy can be a concave function of the volume ratio. This suggests that the gel separates into a more swollen and a less swollen phase~\cite{Tanaka1978,Onuki1988,Sekimoto1993,HennessyMunchWagner2020,WangOlmsted2025,MannattilDiamantAndelman2026}. But two phases that swell differently must fit together, and this costs elastic energy. Theorem~\ref{thm:phase} concerns homogeneous gels under periodic or affine boundary conditions, and deformations in the Sobolev space $W^{1,3}$, which excludes cavitation. It shows that the uniform state is the only energy minimizer as long as
+\[
+\chi\;\le\;\frac12\big(1+\sqrt{a_{\mathrm{eff}}}\big)^2,\qquad a_{\mathrm{eff}}=\frac{G\alpha v_s}{k_BT}+f_{\mathrm{ion}},
+\]
+where $f_{\mathrm{ion}}\ge0$ is the density of fixed charges, made dimensionless with $v_s$. This is true even where the energy of uniform isotropic swelling is concave. For larger $\chi$ we bound the energy from below by a convex envelope, and Corollary~\ref{cor:relax_gap} shows that this bound cannot be approached when the envelope lies strictly below the energy.
+
+\paragraph{Composite gels.} If stiffness or composition vary in space, then each point has its own preferred volume ratio $J_{\mathrm{free}}(\bfX)$. In general these volumes do not fit together, and the gel stores elastic energy~\cite{EfratiSharonKupferman2009,RotemAharoni2026}. Theorem~\ref{thm:composite} gives upper and lower bounds for the energy. It also shows exactly when a connected gel with free boundary has no such frustration, namely if and only if $J_{\mathrm{free}}$ can be chosen as a constant or as $c^3|\bfX-\bfX_0|^{-6}$ with a point $\bfX_0$ outside the closed body. The coefficients need only be bounded and measurable, with a positive lower bound for the shear modulus. The proof uses Reshetnyak's form of Liouville's theorem on conformal maps.
+
+\paragraph{Computations and data.} Section~\ref{sec:numerics} compares the theorems with finite-element computations for 27 shapes, with simulations at finite strain, and with published measurements on synthetic gels. No proof depends on these comparisons.
+
+\paragraph{What we do not prove.} We conjecture that the ball has the longest relaxation time among all bodies of equal volume. The computations support this for $K/G\ge10^{-4}$, but it remains open (Open Question~\ref{oq:isoperimetric}). Theorem~\ref{thm:phase} does not exclude phase transitions of a gel with free boundary, nor creases at a surface. The bound for the confined slab has the right scaling among injective maps with $J>0$. We do not know the best constant, nor the best scaling under the stronger condition $J>1$ of a swollen gel. Section~\ref{sec:discussion} states the limits of all theorems. Appendix~\ref{app:proofs} contains the proofs, and Table~\ref{tab:summary} lists the hypotheses.
+
+During the preparation and submission of this manuscript, we learned that Doi and Yamaue~\cite{DoiYamaue2005} and Franke, Sander, and Garst~\cite{FrankeSanderGarst2026} had also derived parts of our first theorem. Our results were derived independently, and they count the slow modes of a swelling gel of general shape, with its solvent flow; they also cover work, power, phase separation, and composite gels. Specifically, we know the paper of Doi and Yamaue only from its abstract, which announces variational bounds for the relaxation times of a gel of general shape. It says that the longest time of a free gel is inversely proportional to $K$ for $K\to0$ and for $K\to\infty$, and that the divergence at $K=0$ disappears if a part of the gel is mechanically constrained. Theorem~\ref{thm:poroelastic} gives the number of slow modes, their limits with an error of order $K/G$, and an upper bound by the volume alone, and it shows that a clamped patch of any positive area suffices to keep all relaxation times bounded. Franke, Sander, and Garst study elastic crystals without a solvent. They show that a crystal whose bulk modulus vanishes has four soft modes, one dilation and three special conformal transformations, and they also treat the instabilities that break the crystal symmetry, which we do not consider. Theorem~\ref{thm:poroelastic} couples the same four-dimensional space of deformations to the flow of the solvent and determines relaxation times.
+
+Franke, Sander, and Garst also point to earlier work on macroscopic critical modes in isotropic elasticity. Larkin and Pikin~\cite{LarkinPikin1969} separated the uniform strain of an isotropic solid without a solvent from its phonons, and showed that a phase transition whose heat capacity would otherwise diverge then becomes one of first order. The next two papers we know only from their abstracts and from the description by Franke, Sander, and Garst. Wegner~\cite{Wegner1974} finds that the elastic degrees of freedom of an isotropic lattice produce a long-range magnetic interaction due to the free surface. Onuki~\cite{Onuki1988PRA} considers gels whose bulk modulus vanishes, and states that the instability is triggered by a single mode of homogeneous expansion, while the shear modulus still suppresses the fluctuations with finite wave number. This single mode is the dilation among the four modes above.
+
+Two of our other theorems extend earlier results. Song et al.~\cite{Song2022} gave the convexity threshold $\frac12(1+1/\sqrt N)^2$ for neutral gels whose chains have $N$ segments. Theorem~\ref{thm:phase} includes fixed charges and a general logarithmic term, and adds the lower bound for the elastic energy and the strict gap. Ozakin and Yavari~\cite{OzakinYavari2010} found all smooth isotropic thermal expansions without stress in three dimensions: the stretch is constant or follows the inverse square of the distance from a point. Theorem~\ref{thm:composite} treats the energy of gels whose coefficients are only bounded and measurable.
+
+\section{Continuum Formulation and Unified Variational Structure}
+\label{sec:formulation}
+
+This section fixes the notation of the theorems. We begin with some standard symbols. $\mathcal{H}^2$ is the two-dimensional Hausdorff measure, which is the surface area on a Lipschitz boundary; it is not related to the space $\calH(\Omega)$ of harmonic functions below. $H^1_{\Gamma}(\Omega)$ is the space of all functions in $H^1(\Omega)$ whose trace vanishes on $\Gamma\subset\partial\Omega$, and $-\Delta_D$ is the negative Laplacian on $\Omega$ with zero boundary values, that is, with form domain $H^1_0(\Omega)$. $B_R$ is the ball of radius $R$ about the origin, $Y_\ell$ is a spherical harmonic of degree $\ell$, and $j_\ell$ is the spherical Bessel function of the first kind. $\GL_+^3$ is the set of real $3\times3$ matrices with positive determinant, $W^{1,3}_{\mathrm{per}}$ is the space of periodic functions in $W^{1,3}_{\mathrm{loc}}$, $\T^2_{L_1,L_2}$ is the flat torus with periods $L_1$ and $L_2$, $\mathbf{e}_1,\mathbf{e}_2,\mathbf{e}_3$ are the unit vectors of the coordinate axes, and $\bfN$ is the outer unit normal of the reference body. $W_{\mathrm{out}}$ is the work that the gel does on its surroundings. Before an energy, a volume, or a volume ratio, $\Delta$ means the final value minus the initial value. The letter $\alpha$ is the logarithmic factor of the network energy in Theorems~\ref{thm:actuation} to~\ref{thm:composite}. In Theorem~\ref{thm:poroelastic}(3) it is a root of the characteristic equation, and $\alpha_{\ell,1}(0)$ is, for $\ell\ge2$, the smallest positive root at $K/G=0$.
+
+\subsection{Linear Poroelasticity (Theorem 1)}
+Let $\Omega \subset \R^3$ be a non-empty bounded open equilibrium gel domain of volume $|\Omega| > 0$, and let $B_{R_{\mathrm{eq}}} \subset \R^3$ denote the volume-equivalent ball satisfying $\frac{4}{3}\pi R_{\mathrm{eq}}^3 = |\Omega|$. For a linear displacement field $\bfu \in H^1(\Omega;\R^3)$, let $\bfeps(\bfu) := \frac{1}{2}(\nabla\bfu + \nabla\bfu^T)$ be the infinitesimal strain, $\bfeps_D(\bfu) := \bfeps(\bfu) - \frac{1}{3}(\nabla\cdot\bfu)\bfI$ its trace-free deviatoric part, and let $K > 0$ (drained osmotic bulk modulus), $G > 0$ (shear modulus), $M := K + \frac{4}{3}G > K$ (oedometric or longitudinal modulus), and $\kappa_D := \kappa/\eta_s > 0$ (Darcy hydraulic mobility: permeability $\kappa$ divided by solvent viscosity $\eta_s$) be constant material parameters \cite{Doi2009,HuiMuralidharan2005}. The linear elastic bilinear form on $H^1(\Omega;\R^3)$ is
+\begin{equation}
+a(\bfu,\bfv) := \int_\Omega \Big[ 2G\,\bfeps_D(\bfu) : \bfeps_D(\bfv) + K\,(\nabla\cdot\bfu)(\nabla\cdot\bfv) \Big] \dd x.
+\label{eq:elastic_form}
+\end{equation}
+In quasi-static Biot--Doi linear poroelasticity with interstitial pore pressure $p(\bfx,t)$ and total stress $\bfsig_{\mathrm{tot}} = 2G\bfeps_D(\bfu) + K(\nabla\cdot\bfu)\bfI - p\bfI$, mechanical equilibrium $\nabla\cdot\bfsig_{\mathrm{tot}} = \mathbf{0}$ with traction-free boundary $\bfsig_{\mathrm{tot}}\mathbf{n} = \mathbf{0}$ on $\partial\Omega$ couples to Darcy solvent conservation $\partial_t(\nabla\cdot\bfu) = \kappa_D\Delta p$ with free-draining boundary $p|_{\partial\Omega} = 0$ (or mixed draining $p|_{\Gamma_{\mathrm{perm}}}=0$, $\partial_n p|_{\partial\Omega\setminus\Gamma_{\mathrm{perm}}}=0$). Eliminating $\bfu$ in favor of $p$ via the complementary elastic energy defines the \emph{traction-free compliance functional} on $L^2(\Omega)$:
+\begin{equation}
+Q_\Omega[p] := \sup_{\bfu \in H^1(\Omega;\R^3)} \left\{ 2\int_\Omega p\,(\nabla\cdot\bfu)\dd x - a(\bfu,\bfu) \right\},
+\label{eq:Q_def}
+\end{equation}
+and analogously $Q_\Omega^{\Gamma_D}[p]$ (respectively $Q_\Omega^{\mathrm{clamped}}[p]$) when the supremum is restricted to $\bfu \in H^1_{\Gamma_D}(\Omega;\R^3) := \{\bfu\in H^1(\Omega;\R^3) : \bfu|_{\Gamma_D} = \mathbf{0}\}$ (respectively $H_0^1(\Omega;\R^3)$). For exponential relaxation modes $p(\bfx,t) = e^{-\omega t}\hat{p}(\bfx)$, the fundamental traction-free, free-draining relaxation rate $\omega_1^{\mathrm{free}}(\Omega) = 1/\tau_1^{\mathrm{free}}(\Omega)$---and analogously the partially clamped mixed-draining rate $\omega_1^{\Gamma_D}(\Omega) = 1/\tau_1^{\Gamma_D}(\Omega)$ (reducing to $\omega_1^{\mathrm{clamped}}(\Omega) = 1/\tau_1^{\mathrm{clamped}}(\Omega)$ for $\Gamma_D = \Gamma_{\mathrm{perm}} = \partial\Omega$)---satisfies the generalized Rayleigh quotient
+\begin{equation}
+\omega_1^{\mathrm{free}}(\Omega) := \kappa_D \inf_{p \in H_0^1(\Omega)\setminus\{0\}} \frac{\int_\Omega |\nabla p|^2\dd x}{Q_\Omega[p]},
+\qquad
+\omega_1^{\Gamma_D}(\Omega) = \frac{1}{\tau_1^{\Gamma_D}(\Omega)} := \kappa_D \inf_{p \in H^1_{\Gamma_{\mathrm{perm}}}(\Omega)\setminus\{0\}} \frac{\int_\Omega |\nabla p|^2\dd x}{Q_\Omega^{\Gamma_D}[p]}.
+\label{eq:omega1_def}
+\end{equation}
+We denote by $\calH(\Omega) := \{h \in L^2(\Omega) : \Delta h = 0 \text{ in }\calD'(\Omega)\}$ the closed subspace of $L^2$-harmonic functions, by $\calP_1(\Omega) := \mathrm{span}\{1, x_1, x_2, x_3\} \subset \calH(\Omega)$ the 4-dimensional affine pressure space (with $L^2$-orthogonal projection $\Pi_{\calP_1}$), by $\lambda_1^D(\Omega) := \inf_{w\in H_0^1(\Omega)\setminus\{0\}} \frac{\|\nabla w\|_2^2}{\|w\|_2^2}$ the principal Dirichlet eigenvalue of $-\Delta$, and---separating the hydraulic and mechanical trace requirements explicitly: when $\Omega$ is a connected bounded Lipschitz domain (or a finite union of bounded Lipschitz components $\Omega_i$, each carrying a permeable boundary patch with $\mathcal{H}^2(\Gamma_{\mathrm{perm}}\cap\partial\Omega_i) > 0$), the pressure space $H^1_{\Gamma_{\mathrm{perm}}}(\Omega)$ satisfies a uniform Poincar\'e--Friedrichs inequality, while mechanical clamping on $H^1_{\Gamma_D}(\Omega;\R^3)$ requires $\mathcal{H}^2(\Gamma_D\cap\partial\Omega_i) > 0$ on every component (in particular, Theorem~\ref{thm:poroelastic}(2b) is stated on connected bounded Lipschitz domains with $\mathcal{H}^2(\Gamma_D),\mathcal{H}^2(\Gamma_{\mathrm{perm}}) > 0$)---by $\lambda_1^{\mathrm{mix}}(\Omega,\Gamma_{\mathrm{perm}}) := \inf_{w\in H^1_{\Gamma_{\mathrm{perm}}}(\Omega)\setminus\{0\}} \frac{\|\nabla w\|_2^2}{\|w\|_2^2}$ the principal mixed Dirichlet--Neumann eigenvalue of $-\Delta$, together with
+\begin{equation}
+\calT(\Omega) := \sup_{w \in H_0^1(\Omega)\setminus\{0\}} \frac{\left(\int_\Omega w\dd x\right)^2}{\int_\Omega |\nabla w|^2\dd x},
+\qquad
+\calT(\Omega,\Gamma_{\mathrm{perm}}) := \sup_{w \in H^1_{\Gamma_{\mathrm{perm}}}(\Omega)\setminus\{0\}} \frac{\left(\int_\Omega w\dd x\right)^2}{\int_\Omega |\nabla w|^2\dd x}
+\label{eq:torsion_def}
+\end{equation}
+the 3D Saint-Venant torsional rigidity (and its mixed-boundary generalization for $\mathcal{H}^2(\Gamma_{\mathrm{perm}}) > 0$). On a ball $B_R$, $\lambda_1^D(B_R) = \pi^2/R^2$ and $\calT(B_R) = \frac{4\pi}{45}R^5$, so $\calT(B_R)/|B_R| = R^2/15$.
+
+\subsection{Finite-Strain Flory--Rehner--Doi Chemo-Mechanics (Theorems 2--5)}
+Let $\Omega_0 \subset \R^3$ be a non-empty bounded open reference (dry-polymer) domain of volume $V_0 = |\Omega_0| > 0$, with volume averages denoted $\langle f\rangle := \frac{1}{V_0}\int_{\Omega_0} f(\bfX)\dd V_0$. A finite-strain deformation $\bfchi : \Omega_0 \to \R^3$ has deformation gradient $\bfF = \nabla_{\bfX}\bfchi$, right Cauchy--Green tensor $\bfC = \bfF^T\bfF$, squared Frobenius norm $|\bfF|_F^2 = \tr(\bfC)$, and volume ratio (Jacobian) $J = \det\bfF$. Under molecular incompressibility of polymer and solvent \cite{HongZhaoZhouSuo2008}, $J = 1 + v_s C > 1$, where $C > 0$ is nominal solvent concentration per unit dry volume and $v_s > 0$ is solvent molecular volume.
+
+For spatially varying shear modulus $G \in L^\infty(\Omega_0)$ with $0 < G_{\min} \le G(\bfX) \le G_{\max} < \infty$ a.e., Flory interaction parameter $\chi \in L^\infty(\Omega_0)$, thermal energy $k_B T > 0$, network logarithmic factor $\alpha \ge 0$ ($\alpha = 1$ Hong--Zhao--Zhou--Suo affine \cite{HongZhaoZhouSuo2008}, $\alpha = 1/2$ Flory tetrafunctional affine \cite{FloryRehner1943}, $\alpha = 0$ phantom; for swollen preparation volume fraction $\phi_0 \in (0,1]$, $\alpha \mapsto \alpha \phi_0^{-2/3}$), and optional fixed ionic counterion charge density $f_{\mathrm{ion}} \ge 0$ (dimensionless per solvent molecule), the Flory--Rehner Helmholtz free-energy density per unit dry volume is
+\begin{equation}
+W_{\mathrm{FR}}(\bfF;\bfX) := \frac{G(\bfX)}{2}\Big(|\bfF|_F^2 - 3 - 2\alpha\ln J\Big) + W_{\mathrm{mix}}(J;\bfX) - \frac{k_B T}{v_s}f_{\mathrm{ion}}\ln J,
+\label{eq:WFR_def}
+\end{equation}
+with Flory--Huggins mixing density
+\begin{equation}
+W_{\mathrm{mix}}(J;\bfX) := \frac{k_B T}{v_s}\left[(J-1)\ln\!\left(1 - \frac{1}{J}\right) + \chi(\bfX)\left(1 - \frac{1}{J}\right)\right].
+\label{eq:Wmix_def}
+\end{equation}
+In contact with an isothermal solvent bath at chemical potential $\mu \le 0$ ($\mu = 0$ pure solvent), the grand potential is $\Omega_{\mathrm{FR}}[\bfchi;\mu] := \int_{\Omega_0}\big[W_{\mathrm{FR}}(\nabla\bfchi;\bfX) - \frac{\mu}{v_s}(J-1)\big]\dd V_0$. Separating the elastic trace into isotropic and isochoric pieces yields the exact structural decomposition
+\begin{equation}
+W_{\mathrm{FR}}(\bfF;\bfX) - \frac{\mu}{v_s}(J-1) = \frac{G(\bfX)}{2}\,\calD(\bfF) + \Psi_{\mathrm{iso}}\big(J;\mu,G(\bfX),\chi(\bfX)\big),
+\label{eq:WFR_split}
+\end{equation}
+where the pointwise isochoric shear distortion $\calD(\bfF)$, total distortion energy $\calE_{\mathrm{dist}}[\bfchi]$, and isotropic volumetric grand-potential density $\Psi_{\mathrm{iso}}$ are
+\begin{align}
+\calD(\bfF) &:= |\bfF|_F^2 - 3 J^{2/3} \ge 0, \qquad \calE_{\mathrm{dist}}[\bfchi] := \frac{1}{2}\int_{\Omega_0} G(\bfX)\,\calD(\nabla\bfchi)\dd V_0 \ge 0, \label{eq:D_def}\\
+\Psi_{\mathrm{iso}}(J;\mu,G,\chi) &:= \frac{G}{2}\big(3 J^{2/3} - 3 - 2\alpha\ln J\big) + W_{\mathrm{mix}}(J;\chi) - \frac{k_B T}{v_s}f_{\mathrm{ion}}\ln J - \frac{\mu}{v_s}(J-1), \label{eq:Psi_iso_def}
+\end{align}
+with pointwise global minimum $\Psi_{\mathrm{iso}}^*(\mu;G,\chi) := \min_{J > 1} \Psi_{\mathrm{iso}}(J;\mu,G,\chi)$ (finite because $G \ge G_{\min} > 0$, $\chi\in L^\infty$, and $\mu \le 0$ imply $\Psi_{\mathrm{iso}}(J) \to +\infty$ as $J \to \infty$ and $\Psi_{\mathrm{iso}}'(1^+) = -\infty$).
+
+For transient finite-strain swelling on $[0,T]$ with Eulerian Darcy solvent flux $\bfq(\bfx,t)$ in $\Omega(t) = \bfchi(\Omega_0,t)$ and possibly strain- or swelling-dependent hydraulic permeability $\kappa = \kappa(\bfX,t) > 0$, the Piola-pulled-back nominal flux is $\bfQ(\bfX,t) := J\bfF^{-1}\bfq(\bfchi(\bfX,t),t)$ and the symmetric positive-definite Lagrangian mobility tensor is $\bfM_{\mathrm{ref}}(\bfX,t) := \frac{J\kappa(\bfX,t)}{\eta_s}\bfC^{-1}$. (Throughout, absolute temperature appears exclusively within the thermal energy scale $k_B T$---aside from the experimental room-temperature value $T = 298.15\,\mathrm{K}$ in Section~\ref{sec:numerics}---whereas the standalone symbol $T > 0$ in Theorem~\ref{thm:dissipation} denotes finite-time stroke duration.)
+
+\section{Theorem 1: Three-Dimensional Poroelastic Relaxation Law, All-Multipole Sphere Spectrum, and Clamping Crossover}
+\label{sec:thm1}
+
+\begin{theorem}[Universal 3D Poroelastic Relaxation, Conformal-Killing Modes, Clamping Crossover, and Exact Sphere Spectrum]
+\label{thm:poroelastic}
+Let $\Omega \subset \R^3$ be any non-empty bounded open set with $K,G,\kappa_D > 0$ and $M = K + \frac{4}{3}G$, and define $Q_\Omega[p]$ and $\omega_1^{\mathrm{free}}(\Omega) = 1/\tau_1^{\mathrm{free}}(\Omega)$ by \eqref{eq:Q_def}--\eqref{eq:omega1_def}.
+\begin{enumerate}[label=\textbf{(\arabic*)},leftmargin=2.2em,itemsep=4pt]
+\item \textbf{Exact $H_0^2$ Harmonic Splitting and Zero-Convexity Operator Sandwich (Arbitrary Bounded Open $\Omega$):}
+The compliance functional $Q_\Omega[p] = \langle p, \calS_\Omega p\rangle_{L^2(\Omega)}$ defines a bounded, self-adjoint, strictly positive-definite operator $\calS_\Omega \in \mathcal{L}(L^2(\Omega))$ satisfying:
+\begin{enumerate}[label=(\alph*),leftmargin=1.8em]
+\item \emph{Exact harmonic orthogonal splitting:} For $p = p_{\mathrm{harm}} + p_\perp$ with $p_{\mathrm{harm}} \in \calH(\Omega)$ and $p_\perp \in \calH(\Omega)^\perp$,
+\begin{equation}
+Q_\Omega[p] = \frac{1}{M}\|p_\perp\|_{L^2(\Omega)}^2 + Q_\Omega[p_{\mathrm{harm}}].
+\label{eq:thm1_split}
+\end{equation}
+\item \emph{Universal zero-convexity operator sandwich:} For every $p \in L^2(\Omega)$,
+\begin{equation}
+\frac{1}{M}\|p\|_{L^2(\Omega)}^2 + \frac{4G}{3KM}\|\Pi_{\calP_1} p\|_{L^2(\Omega)}^2 \;\le\; Q_\Omega[p] \;\le\; \frac{1}{K}\|p\|_{L^2(\Omega)}^2.
+\label{eq:thm1_sandwich}
+\end{equation}
+\item \emph{Universal relaxation-time brackets:} Letting $u_1 \in H_0^1(\Omega)\setminus\{0\}$ be a nonnegative principal Dirichlet eigenfunction of $-\Delta$ on $\Omega$ ($u_1 \ge 0$ a.e.) and $\gamma_{\calP_1}(\Omega) := \|\Pi_{\calP_1} u_1\|_2^2 / \|u_1\|_2^2 \in (0,1]$,
+\begin{align}
+\frac{\calT(\Omega)}{\kappa_D K |\Omega|} \;\le\; \frac{1}{\kappa_D K}\,\lambda_{\max}\!\big(\calM_{\calP_1}(\Omega)\big) \;\le\; \tau_1^{\mathrm{free}}(\Omega) &\;\le\; \frac{1}{\kappa_D K\,\lambda_1^D(\Omega)} \;\le\; \frac{R_{\mathrm{eq}}^2}{\pi^2 \kappa_D K}, \label{eq:thm1_tau_bracket}\\
+\omega_1^{\mathrm{free}}(\Omega) &\;\le\; \frac{\kappa_D M\,\lambda_1^D(\Omega)}{1 + \frac{4G}{3K}\,\gamma_{\calP_1}(\Omega)} \;<\; \kappa_D M\,\lambda_1^D(\Omega), \label{eq:thm1_omega_upper}
+\end{align}
+where $\calM_{\calP_1}(\Omega) := \Pi_{\calP_1}(-\Delta_D)^{-1}\Pi_{\calP_1}|_{\calP_1(\Omega)}$ is the $4\times 4$ symmetric positive-definite Conformal-Killing Gram operator, and $\calT(\Omega)/|\Omega| \le R_{\mathrm{eq}}^2/15$ with equality iff $\Omega$ is a ball up to a set of capacity zero.
+\end{enumerate}
+
+\item \textbf{Four-Mode Rigid-Shape Limit and Clamping Regularization (Connected Bounded Lipschitz $\Omega$):}
+Suppose $\Omega \subset \R^3$ is a connected bounded Lipschitz domain, and let $\tau_1^{\mathrm{free}}(\Omega) \ge \tau_2^{\mathrm{free}}(\Omega) \ge \cdots > 0$ denote the ordered positive eigenvalues of the compact self-adjoint relaxation operator $\kappa_D^{-1}(-\Delta_D)^{-1/2}\calS_\Omega(-\Delta_D)^{-1/2}$ on $L^2(\Omega)$.
+\begin{enumerate}[label=(\alph*),leftmargin=1.8em]
+\item \emph{Exact 4-mode rigid-shape asymptote ($G/K \to \infty$):} As $G/K \to \infty$, $\|K\calS_\Omega - \Pi_{\calP_1}\|_{\mathcal{L}(L^2(\Omega))} = O(K/G) \to 0$, and hence
+\begin{equation}
+\begin{aligned}
+\lim_{G/K\to\infty} (\kappa_D K)\,\tau_k^{\mathrm{free}}(\Omega) &= \lambda_k\!\big(\calM_{\calP_1}(\Omega)\big) \quad (k=1,2,3,4), \\
+\lim_{G/K\to\infty} (\kappa_D K)\,\tau_k^{\mathrm{free}}(\Omega) &= 0 \quad (k \ge 5).
+\end{aligned}
+\label{eq:thm1_4mode}
+\end{equation}
+\item \emph{Partial-clamping annihilation of critical slowing down:} If $\bfu = \mathbf{0}$ is imposed on any measurable boundary patch $\Gamma_D \subset \partial\Omega$ with $\mathcal{H}^2(\Gamma_D) > 0$ (whether $\Gamma_D$ is solvent-permeable or impermeable, provided the permeable subset $\Gamma_{\mathrm{perm}} \subset \partial\Omega$ satisfies $\mathcal{H}^2(\Gamma_{\mathrm{perm}}) > 0$), then $\ker(\bfeps_D|_{H^1_{\Gamma_D}}) = \{\mathbf{0}\}$, there exists $c_{\mathrm{CK}}(\Omega,\Gamma_D) > 0$ independent of $(K,G)$ such that $Q_\Omega^{\Gamma_D}[p] \le (K + c_{\mathrm{CK}} G)^{-1}\|p\|_2^2$, and
+\begin{equation}
+\tau_1^{\Gamma_D}(\Omega) \;\le\; \frac{1}{\kappa_D\,(K + c_{\mathrm{CK}}(\Omega,\Gamma_D)\,G)\,\lambda_1^{\mathrm{mix}}(\Omega,\Gamma_{\mathrm{perm}})} \;=\; O\!\left(\frac{1}{\kappa_D G}\right) \quad \text{as } K/G \to 0^+.
+\label{eq:thm1_partial_clamp}
+\end{equation}
+\item \emph{Strict permeable-wall free-versus-clamped crossover:} On any connected bounded open set $\Omega \subset \R^3$ with $\Gamma_D = \partial\Omega$ (fully clamped) and solvent-permeable boundary ($p|_{\partial\Omega} = 0$), one has $Q_\Omega^{\mathrm{clamped}}[p] \le \frac{1}{M}\|p\|_2^2$ for all $p \in L^2(\Omega)$ with strict inequality whenever $\int_\Omega p\dd x \neq 0$, yielding the strict universal crossover
+\begin{equation}
+\omega_1^{\mathrm{free}}(\Omega) \;\le\; \frac{\kappa_D M\,\lambda_1^D(\Omega)}{1 + \frac{4G}{3K}\,\gamma_{\calP_1}(\Omega)} \;<\; \kappa_D M\,\lambda_1^D(\Omega) \;<\; \omega_1^{\mathrm{clamped}}(\Omega).
+\label{eq:thm1_crossover}
+\end{equation}
+If in addition $\Omega$ is Lipschitz and $\R^3\setminus\overline{\Omega}$ is connected, then $Q_\Omega^{\mathrm{clamped}}[p] < \frac{1}{M}\|p\|_2^2$ strictly for every $p \notin \calH(\Omega)^\perp$.
+\end{enumerate}
+
+\item \textbf{Exact Characteristic Equation and Spectral Characterization on a Sphere ($\Omega = B_R$, All $\ell \in \Z_{\ge 0}$):}
+On a ball $B_R$ of radius $R > 0$, every solid spherical harmonic $h_\ell(\bfx) = r^\ell Y_\ell(\hat{\bfx})$ ($\ell \in \Z_{\ge 0}$) is an exact eigenfunction of $\calS_{B_R}$ with eigenvalue
+\begin{equation}
+d_\ell := \frac{1}{K + c_D(B_1,\ell)\,G}, \qquad c_D(B_1,\ell) = \frac{2\ell(\ell - 1)}{3(2\ell^2 + 4\ell + 3)}.
+\label{eq:thm1_cD}
+\end{equation}
+In particular $c_D(B_1,0) = c_D(B_1,1) = 0$, $c_D(B_1,2) = \frac{4}{57}$ (a $19\times$ reduction relative to the longitudinal shear coefficient $\frac{4}{3}$), and $\lim_{\ell\to\infty} c_D(B_1,\ell) = \frac{1}{3}$. Consequently, the exact relaxation eigenvalues $\gamma_{\ell,n} = \frac{\kappa_D M}{R^2}\alpha_{\ell,n}^2$ ($n \ge 1$) in the $\ell$-th spherical-harmonic sector are the positive roots $\alpha = \alpha_{\ell,n} > 0$ of
+\begin{equation}
+\frac{K + \frac{4}{3}G}{\big(\frac{4}{3} - c_D(B_1,\ell)\big)G}\,j_\ell(\alpha) = (2\ell + 3)\,\frac{j_{\ell+1}(\alpha)}{\alpha},
+\label{eq:thm1_sphere_char}
+\end{equation}
+with exact $K/G \to 0^+$ dimensionless critical asymptotes $\lim_{K/G\to 0^+}\gamma_{0,1}R^2/(\kappa_D K) = 15$ and $\lim_{K/G\to 0^+}\gamma_{1,1}R^2/(\kappa_D K) = 35$, while for each fixed $\ell \ge 2$, the normalized rate obeys $\lim_{K/G\to 0^+}\gamma_{\ell,1}R^2/(\kappa_D G) = \frac{4}{3}\alpha_{\ell,1}(0)^2 \in (0,\infty)$ (equivalently, $\gamma_{\ell,1}$ remains strictly finite as $K/G \to 0^+$ with $G,\kappa_D,R$ held fixed; for $\ell=2$, $\lim_{K/G\to 0^+}\gamma_{2,1}R^2/(\kappa_D G) = 4.2745\dots$).
+\end{enumerate}
+\end{theorem}
+
+The proof stands in Appendix~\ref{app:thm1}.
+
+\begin{remark}[Relation to Earlier Variational Relaxation Bounds, Cosserat Spectra, and Static Conformal Soft Modes]
+\label{rem:doi_franke}
+Doi and Yamaue \cite{DoiYamaue2005} formulated variational bounds for the relaxation times of swelling gels of general shape in the linear stress--diffusion model, showing that the longest free-swelling relaxation time diverges as $O(1/K)$ for $K \to 0$ and that this divergence disappears when a portion of the gel is mechanically constrained; Mikhlin \cite{Mikhlin1973} computed the static Navier--Lam\'e Cosserat eigenvalues on a ball underlying the static stiffness coefficient $c_D(B_1,\ell)$; and Franke, Sander, and Garst \cite{FrankeSanderGarst2026} recently identified the four static elastic conformal soft modes (one dilation and three special conformal transformations) arising at an isostructural instability in linear elasticity. Earlier, Larkin and Pikin \cite{LarkinPikin1969} treated the uniform strain of an isotropic solid as a separate macroscopic mode, and Wegner \cite{Wegner1974} and Onuki \cite{Onuki1988PRA} considered macroscopic critical modes of isotropic lattices and of gels. We know the papers of Doi and Yamaue, Wegner, and Onuki only from their abstracts and from citations. Theorem~\ref{thm:poroelastic} concerns the coupled problem of elasticity and solvent flow, and it consists of five results:
+(i)~Part~1 proves the exact $H_0^2(\Omega)$ harmonic--biharmonic splitting and Newtonian-potential Plancherel compliance sandwich on \emph{arbitrary} bounded open 3D sets without smoothness or Korn assumptions, yielding explicit Saint-Venant torsional-rigidity and Faber--Krahn geometric brackets;
+(ii)~Part~2(a) establishes $O(K/G)$ operator-norm convergence $\|K\calS_\Omega - \Pi_{\calP_1}\|_{\mathcal{L}(L^2(\Omega))} = O(K/G)$ on connected bounded Lipschitz domains, proving that \emph{exactly four} slow poroelastic relaxation \emph{times} scale as $\lambda_k(\calM_{\calP_1}(\Omega))/(\kappa_D K)$ (rates $\kappa_D K/\lambda_k$) while all higher modes ($k \ge 5$) vanish at $O(1/K)$ scale;
+(iii)~Part~2(b) establishes a measure-theoretic clamping criterion for boundary traces defined $\mathcal{H}^2$-a.e.\ via Rademacher differentiability and Lebesgue density, showing that mechanically clamping \emph{any} $\mathcal{H}^2$-measurable boundary patch $\Gamma_D$ with $\mathcal{H}^2(\Gamma_D) > 0$ (even with empty relative interior) annihilates all 10 conformal Killing modes (noting that in three dimensions, single points and smooth curves have zero $H^1$-capacity, whereas $H^1$-trace constraints can act on more general $\mathcal{H}^2$-null boundary sets of positive $H^1$-capacity);
+(iv)~Part~2(c) proves the strict permeable-wall crossover $\omega_1^{\mathrm{free}}(\Omega) < \kappa_D M\lambda_1^D(\Omega) < \omega_1^{\mathrm{clamped}}(\Omega)$ on arbitrary connected bounded open sets (with strict compliance inequality across all $p \notin \calH(\Omega)^\perp$ when $\Omega$ is Lipschitz with connected exterior); and
+(v)~Part~3 couples the static ball Cosserat compliance to Darcy pore-pressure diffusion to obtain the closed-form all-multipole ($\ell \ge 0$) coupled Bessel characteristic equation and its exact $K/G \to 0^+$ kinetic asymptotes.
+\end{remark}
+
+\section{Theorem 2: Finite-Strain Osmotic Work Ceiling, Dilatation Virial Law, and Confined-Swelling Floor}
+\label{sec:thm2}
+
+\begin{theorem}[Universal Osmotic Work Ceiling, Dilatation Virial Law, and Confined-Swelling Floor]
+\label{thm:actuation}
+Let $\Omega_0 \subset \R^3$ be a non-empty bounded open dry-polymer domain with $G,\chi \in L^\infty(\Omega_0)$ ($0 < G_{\min} \le G(\bfX) \le G_{\max} < \infty$ a.e.), $\alpha \ge 0$, and $f_{\mathrm{ion}} \ge 0$.
+\begin{enumerate}[label=\textbf{(\arabic*)},leftmargin=2.2em,itemsep=4pt]
+\item \textbf{Exact 4-Way Energy Budget and Universal Osmotic Work-Density Ceiling:}
+Suppose a 3D polymer gel evolves from initial state $\bfchi_0$ ($J_0 \ge 1$, with $W_{\mathrm{FR}}(\bfI)=0$ in the dry limit $J_0=1$) to final state $\bfchi_1$ ($J_1 > 1$) in contact with an isothermal solvent bath at constant chemical potential $\mu \le 0$, with finite endpoint grand potentials $\Omega_{\mathrm{FR}}[\bfchi_0;\mu],\Omega_{\mathrm{FR}}[\bfchi_1;\mu] < \infty$ and finite viscous dissipation $\calD_{\mathrm{visc}} \in [0,\infty)$, obeying the isothermal energy--dissipation balance $\Omega_{\mathrm{FR}}[\bfchi_1;\mu] + W_{\mathrm{out}} + \calD_{\mathrm{visc}} = \Omega_{\mathrm{FR}}[\bfchi_0;\mu]$ (all mechanical and chemical work exchanges accounted for). Then
+\begin{multline}
+W_{\mathrm{out}} = \Omega_{\mathrm{FR}}[\bfchi_0;\mu] - \Omega_{\mathrm{FR}}[\bfchi_1;\mu] - \calD_{\mathrm{visc}} \\
+\;\le\; \Omega_{\mathrm{FR}}[\bfchi_0;\mu] - \int_{\Omega_0}\Psi_{\mathrm{iso}}^*\big(\mu;G(\bfX),\chi(\bfX)\big)\dd V_0 - \calE_{\mathrm{dist}}[\bfchi_1] - \calD_{\mathrm{visc}}.
+\label{eq:thm2_budget}
+\end{multline}
+In particular, for a dry-to-swollen pure-solvent stroke starting from the undeformed dry reference ($\bfchi_0 = \mathrm{id}_{\Omega_0}$, so $\nabla\bfchi_0 = \bfI$, with continuous dry-energy normalization $W_{\mathrm{FR}}(\bfI)=0$---note that the elastic first Piola stress $P_{\mathrm{el}}(\bfI)=G(1-\alpha)\bfI$ is nonzero for $\alpha < 1$ and $W_{\mathrm{mix}}'(J)\to -\infty$ as $J\downarrow 1^+$, so only the energy normalization $\Omega_{\mathrm{FR}}[\mathrm{id}_{\Omega_0};0]=0$ is used---$\mu = 0$, $f_{\mathrm{ion}} = 0$, and $0 \le \alpha \le 1$, which is essential),
+\begin{equation}
+\frac{W_{\mathrm{out}}}{V_0} \;\le\; -\big\langle\Psi_{\mathrm{iso}}^*(0;G,\chi)\big\rangle \;<\; \big\langle W_{\mathrm{mix}}^{\max}(\chi)\big\rangle,
+\label{eq:thm2_ceiling}
+\end{equation}
+where the exact elastic-free mixing work ceiling is
+\begin{equation}
+W_{\mathrm{mix}}^{\max}(\chi) := -\inf_{J > 1} W_{\mathrm{mix}}(J;\chi) =
+\begin{cases}
+\dfrac{k_B T}{v_s}(1 - \chi), & \chi \le \tfrac{1}{2},\\[8pt]
+-W_{\mathrm{mix}}\big(J_*(\chi);\chi\big), & \chi > \tfrac{1}{2},
+\end{cases}
+\label{eq:thm2_Wmixmax}
+\end{equation}
+with $J_*(\chi) > 1$ (existing uniquely for $\chi > \frac{1}{2}$) the unique root of $-\ln(1 - 1/J_*) - 1/J_* = \chi/J_*^2$. In good or $\theta$-solvents ($\chi \le \frac{1}{2}$), \eqref{eq:thm2_ceiling} reduces identically to $W_{\mathrm{out}}/V_0 < \frac{k_B T}{v_s}(1 - \langle\chi\rangle)$, while for all $\chi \ge 0$, $W_{\mathrm{mix}}^{\max}(\chi) \le \frac{k_B T}{v_s}$.
+
+\item \textbf{Exact Finite-Strain Dilatation Virial Identity:}
+If $\bfchi^* \in W^{1,3}(\Omega_0;\R^3)$ is stationary for $\Omega_{\mathrm{FR}}[\cdot;\mu]$ with respect to global uniform spatial dilations $(1+\epsilon)\bfchi^*$ (in particular, any smooth traction-free chemo-mechanical equilibrium of $\Omega_{\mathrm{FR}}[\cdot;\mu]$) and satisfies $\Omega_{\mathrm{FR}}[\bfchi^*;\mu] < \infty$ and $\essinf_{\Omega_0} J > 1$, then the signed, volume-weighted isotropic chemical-force integral obeys
+\begin{equation}
+\int_{\Omega_0} J\,\Psi_{\mathrm{iso}}'\big(J;\mu,G(\bfX),\chi(\bfX)\big)\dd V_0 = -\frac{1}{3}\int_{\Omega_0} G(\bfX)\,\calD(\nabla\bfchi^*)\dd V_0 \;\le\; 0,
+\label{eq:thm2_virial}
+\end{equation}
+with strict inequality whenever $\calE_{\mathrm{dist}}[\bfchi^*] > 0$.
+
+\item \textbf{3D Confined-Swelling Heterogeneity--Distortion Inequality:}
+Consider either:
+\begin{enumerate}[label=(\alph*),leftmargin=1.8em,itemsep=1pt]
+\item \emph{Rigid lateral confinement:} $\Omega_0 = \omega \times (0,H)$ ($H > 0$, bounded open $\omega \subset \R^2$ of area $|\omega| > 0$), with $\bfchi \in W^{1,3}(\Omega_0;\R^3)$ orientation-preserving and a.e.\ injective, $J = \det\nabla\bfchi \in L^2(\Omega_0)$, $J > 0$ a.e., satisfying $\bfchi(\bfX) \in \omega \times (0,\infty)$ a.e., the change-of-variables formula $\int_{\Omega_0} f(\bfchi)\,J\dd V_0 = \int_{\bfchi(\Omega_0)} f\dd x$ for all nonnegative Borel $f$ \cite{MullerSpector1995}, and bottom trace $\chi_3(\cdot,0) = 0$; or
+\item \emph{Horizontally periodic slab:} $\Omega_0 = (0,L_1)\times(0,L_2)\times(0,H)$ ($|\omega| := L_1 L_2$), with fixed horizontal periods $(L_1,L_2)$ and an affine-periodic lift $\bfchi \in W^{1,3}_{\mathrm{loc}}(\R^2\times[0,H];\R^3)$ (in particular $\bfchi|_{\Omega_0} \in W^{1,3}(\Omega_0;\R^3)$) satisfying $\bfchi(\bfX + L_\alpha\mathbf{e}_\alpha) = \bfchi(\bfX) + L_\alpha\mathbf{e}_\alpha$ ($\alpha=1,2$), $J \in L^2(\Omega_0)$, $J > 0$ a.e., bottom trace $\chi_3(\cdot,0) = 0$, and $\chi_3 > 0$ a.e., whose \emph{induced quotient map} $\tilde{\bfchi} : \T^2_{L_1,L_2}\times(0,H) \to \T^2_{L_1,L_2}\times(0,\infty)$ is a.e.\ injective (preventing interpenetration between neighboring periodic cells) and satisfies the quotient change-of-variables formula $\int_{\Omega_0} f(\tilde{\bfchi}(\bfX))\,J(\bfX)\dd V_0 = \int_{\tilde{\bfchi}(\T^2_{L_1,L_2}\times(0,H))} f\dd\tilde{x}$ for all nonnegative Borel $f$ on $\T^2_{L_1,L_2}\times(0,\infty)$.
+\end{enumerate}
+Then (across arbitrary 3D buckling, wrinkling, creasing, and solvent redistribution):
+\begin{equation}
+\langle J^2\rangle\left(\frac{1}{V_0}\int_{\Omega_0} |\partial_3\chi_3|^2\dd V_0\right) \;\ge\; \frac{\pi^2}{16}\,\langle J\rangle^4,
+\qquad\text{i.e.,}\qquad
+\frac{1}{V_0}\int_{\Omega_0} |\partial_3\chi_3|^2\dd V_0 \;\ge\; \frac{\pi^2}{16}\,\frac{\langle J\rangle^4}{\langle J^2\rangle}.
+\label{eq:thm2_confined}
+\end{equation}
+If $J(\bfX) \equiv J_0$ is uniform, the constant sharpens immediately to $\frac{1}{V_0}\int_{\Omega_0}|\partial_3\chi_3|^2\dd V_0 \ge \frac{\pi^2}{12}J_0^2$. In the horizontally periodic case (b),
+\begin{equation}
+\frac{1}{V_0}\int_{\Omega_0} |\nabla\bfchi|_F^2\dd V_0 \;\ge\; 2 + \frac{\pi^2}{16}\,\frac{\langle J\rangle^4}{\langle J^2\rangle}
+\qquad \left(\text{and } \ge 2 + \frac{\pi^2}{12}J_0^2 \text{ for uniform } J \equiv J_0\right).
+\label{eq:thm2_confined_grad}
+\end{equation}
+The scaling $\langle J\rangle^4/\langle J^2\rangle$ is asymptotically sharp up to an $O(1)$ constant in the geometric class $J > 0$ a.e., attained by an explicit globally injective, orientation-preserving $W^{1,\infty}$ mushroom-eruption deformation.
+\end{enumerate}
+\end{theorem}
+
+The proof stands in Appendix~\ref{app:thm2}.
+
+\begin{remark}[Homogeneous Uniaxial vs.\ Isotropic Free-Energy-Decrease Comparison]
+\label{rem:uniaxial}
+Compare a dry-to-swollen pure-solvent stroke ($\mu=0$, $\chi=0$, $\alpha=1$, $f_{\mathrm{ion}}=0$, starting from the undeformed dry reference $\bfchi_0 = \mathrm{id}_{\Omega_0}$ with $\Omega_{\mathrm{FR}}[\mathrm{id}_{\Omega_0};0]=0$) within the two \emph{homogeneous} deformation families: unconstrained isotropic swelling ($\bfF = J^{1/3}\bfI$, minimizing $\Psi_{\mathrm{iso}}(J)$) versus homogeneous laterally clamped uniaxial swelling ($\bfF = \mathrm{diag}(1,1,J)$, minimizing $\Psi_{\mathrm{uni}}(J) = \frac{G}{2}(J^2-1-2\alpha\ln J) + W_{\mathrm{mix}}(J)$). At soft-gel dimensionless modulus $g := G v_s/(k_B T) = 10^{-4}$, restricting to homogeneous uniaxial stretch slashes the equilibrium swelling ratio nearly tenfold from $J_{\mathrm{iso}} = 169.46$ down to $J_{\mathrm{uni}} = 17.35$ ($9.77\times$ reduction), yet preserves $96.25\%$ of the available homogeneous isotropic free-energy decrease (the thermodynamic work ceiling ratio $-\Psi_{\mathrm{uni}}^*/(-\Psi_{\mathrm{iso}}^*) = 0.95590/0.99311$; similarly $96.26\%$ for $\alpha=1/2$ and $96.27\%$ for $\alpha=0$, and $97.84\%$ at $\chi = 0.4$; no specific mechanically realized work-extraction protocol is claimed). Physically, almost all of the Flory--Huggins mixing free energy is already released during the first decade of solvent uptake ($J \in [1, 15]$), long before chain-extension stiffening arrests uniaxial swelling. (Note that this comparison is strictly between homogeneous uniaxial and isotropic states: in the wider inhomogeneous confined-slab class of Theorem~\ref{thm:actuation}(3), a flat uniaxial state at large $J_{\mathrm{uni}}$ becomes susceptible to nonlinear finite-amplitude surface creasing \cite{HongZhaoSuo2009,Song2022} and, at higher compression, linear Biot-type surface wrinkling \cite{Tanaka1987}, either of which can further lower the stored free energy.)
+\end{remark}
+
+\section{Theorem 3: Finite-Strain Space-Time Viscous Dissipation Floor and Actuator Power--Efficiency Trade-Off}
+\label{sec:thm3}
+
+\begin{theorem}[Finite-Strain Darcy Dissipation Floor and Inverted Isoperimetric Actuator Power Limit]
+\label{thm:dissipation}
+Let $\Omega_0 \subset \R^3$ be a connected bounded Lipschitz domain (or a finite union of bounded Lipschitz components each carrying a positive-measure permeable boundary patch) with solvent-permeable boundary subset $\Gamma_{\mathrm{perm}} \subset \partial\Omega_0$, $\mathcal{H}^2(\Gamma_{\mathrm{perm}}) > 0$, and impermeable complement $\Gamma_{\mathrm{imp}} := \partial\Omega_0\setminus\Gamma_{\mathrm{perm}}$. Consider any finite-strain 3D swelling or deswelling trajectory $(\bfchi(\cdot,t),\bfQ(\cdot,t))$ on $\Omega_0 \times [0,T]$ ($T > 0$) with symmetric positive-definite reference mobility tensor $\bfM_{\mathrm{ref}}(\bfX,t) = \frac{J\kappa}{\eta_s}\bfC^{-1}$ satisfying weak solvent mass conservation $\partial_t J + \nabla_{\bfX}\cdot\bfQ = 0$ with $\bfQ\cdot\bfN = 0$ on $\Gamma_{\mathrm{imp}}$:
+\begin{equation}
+\int_{\Omega_0} w_0(\bfX)\,\big(J_1(\bfX) - J_0(\bfX)\big)\dd V_0 = \int_0^T\int_{\Omega_0} \nabla_{\bfX} w_0 \cdot \bfQ(\bfX,t)\dd V_0\dd t \qquad \forall w_0 \in H^1_{\Gamma_{\mathrm{perm}}}(\Omega_0),
+\label{eq:weak_mass}
+\end{equation}
+where $J_0 = J(\cdot,0)$ and $J_1 = J(\cdot,T)$. Define the reference-coordinate Doi--Darcy viscous dissipation $\calD_{\mathrm{ref}}[0,T] := \int_0^T\int_{\Omega_0}\bfQ\cdot\bfM_{\mathrm{ref}}^{-1}\bfQ\dd V_0\dd t$. Whenever $\bfchi(\cdot,t)$ is orientation-preserving and a.e.\ injective satisfying the change-of-variables formula on $\Omega_0$ for a.e.\ $t \in (0,T)$ with $\bfQ = J\bfF^{-1}\bfq$, the Eulerian dissipation satisfies $\calD_{\mathrm{visc}}[0,T] := \int_0^T\int_{\Omega(t)}\frac{\eta_s}{\kappa}|\bfq|^2\dd x\dd t = \calD_{\mathrm{ref}}[0,T]$. Moreover:
+\begin{enumerate}[label=\textbf{(\arabic*)},leftmargin=2.2em,itemsep=4pt]
+\item \textbf{Exact Space-Time Cauchy--Schwarz Dissipation Floor:} Assuming $\calD_{\mathrm{ref}}[0,T] < \infty$, for every test function $w_0 \in H^1_{\Gamma_{\mathrm{perm}}}(\Omega_0)$ with finite weighted mobility energy $\int_0^T\!\!\int_{\Omega_0} \nabla_{\bfX} w_0\cdot\bfM_{\mathrm{ref}}\,\nabla_{\bfX} w_0\dd V_0\dd t < \infty$ (and noting that $\calD_{\mathrm{ref}}[0,T] = 0$ forces $\bfQ = \mathbf{0}$ a.e.\ and $J_1 = J_0$ a.e.),
+\begin{equation}
+\left(\int_{\Omega_0} w_0(\bfX)\,\big(J_1(\bfX) - J_0(\bfX)\big)\dd V_0\right)^2 \;\le\; \calD_{\mathrm{ref}}[0,T]\,\int_0^T\int_{\Omega_0} \nabla_{\bfX} w_0\cdot\bfM_{\mathrm{ref}}(\bfX,t)\,\nabla_{\bfX} w_0\dd V_0\dd t.
+\label{eq:thm3_general}
+\end{equation}
+\item \textbf{Torsional-Rigidity $1/T$ Speed Limit and Attainment:} Suppose the peak mobility eigenvalue satisfies
+\[
+M_{\max} := \esssup_{\Omega_0\times(0,T)}\lambda_{\max}(\bfM_{\mathrm{ref}}) < \infty,
+\]
+and the endpoint swelling change $\Delta J := J_1 - J_0$ is spatially uniform. Then
+\begin{equation}
+\calD_{\mathrm{ref}}[0,T] \;\ge\; \frac{(\Delta J)^2\,\calT(\Omega_0,\Gamma_{\mathrm{perm}})}{M_{\max}\,T} = \frac{(\Delta V_s)^2}{V_0^2\,M_{\max}\,T}\,\calT(\Omega_0,\Gamma_{\mathrm{perm}}),
+\label{eq:thm3_torsion}
+\end{equation}
+where $\Delta V_s = V_0\Delta J$ is total absorbed solvent volume. Let $w_{\mathrm{tor}} \in H^1_{\Gamma_{\mathrm{perm}}}(\Omega_0)$ be the unique torsion potential solving $-\Delta w_{\mathrm{tor}} = 1$ in $\Omega_0$, $w_{\mathrm{tor}} = 0$ on $\Gamma_{\mathrm{perm}}$, $\partial_N w_{\mathrm{tor}} = 0$ on $\Gamma_{\mathrm{imp}}$. Equality in \eqref{eq:thm3_torsion} is attained if and only if: (i) when $\Delta J = 0$, $\bfQ(\bfX,t) = \mathbf{0}$ a.e.\ on $\Omega_0\times(0,T)$; and (ii) when $\Delta J \neq 0$, $\bfQ(\bfX,t) = +\frac{\Delta J}{T}\nabla w_{\mathrm{tor}}(\bfX)$ and $\bfM_{\mathrm{ref}}(\bfX,t)\nabla w_{\mathrm{tor}}(\bfX) = M_{\max}\nabla w_{\mathrm{tor}}(\bfX)$ a.e.\ on $\Omega_0\times(0,T)$ (in particular, when strain- or swelling-dependent permeability realizes $\bfM_{\mathrm{ref}} \equiv M_{\max}\bfI$).
+\item \textbf{Finite-Time Actuator Power--Efficiency Ceiling and Inverted Isoperimetric Hierarchy:} Assume $J_0, J_1 \in L^1(\Omega_0)$ and define $V_s := \int_{\Omega_0}(J-1)\dd V_0$, $\calF_{\mathrm{el,iso}} := \int_{\Omega_0}\frac{G(\bfX)}{2}(3J^{2/3}-3-2\alpha\ln J)\dd V_0$, and $\calF_{\mathrm{mix}} := \int_{\Omega_0}\big(W_{\mathrm{mix}}(J;\bfX) - \frac{k_B T}{v_s}f_{\mathrm{ion}}\ln J\big)\dd V_0$, so that $\Omega_{\mathrm{FR}} = \calE_{\mathrm{dist}} + \calF_{\mathrm{el,iso}} + \calF_{\mathrm{mix}} - \frac{\mu}{v_s}V_s$. Under the hypotheses of Part 2 ($M_{\max} < \infty$, uniform $\Delta J \neq 0$) and the isothermal energy balance of Theorem~\ref{thm:actuation}(1) (with $\calD_{\mathrm{visc}} = \calD_{\mathrm{ref}} < \infty$), for any isothermal stroke of duration $T$ starting from an undistorted initial state ($\calE_{\mathrm{dist}}[\bfchi_0]=0$) at constant bath chemical potential $\mu \le 0$ with positive net chemical energy release $E_{\mathrm{mix}} := -\Delta(\calF_{\mathrm{mix}} - \frac{\mu}{v_s}V_s) > 0$ and quasi-static efficiency ceiling $\eta_{\mathrm{qs}} := (E_{\mathrm{mix}} - \Delta\calF_{\mathrm{el,iso}})/E_{\mathrm{mix}} \in (0,1)$, defining $\tau_{\mathrm{geom}}(\Omega_0) := \frac{(\Delta J)^2\calT(\Omega_0,\Gamma_{\mathrm{perm}})}{M_{\max} E_{\mathrm{mix}}} > 0$,
+\begin{equation}
+\begin{aligned}
+\eta(T) := \frac{W_{\mathrm{out}}}{E_{\mathrm{mix}}} &\;\le\; \eta_{\mathrm{qs}} - \frac{\tau_{\mathrm{geom}}(\Omega_0)}{T}, \\
+\frac{W_{\mathrm{out}}}{T} &\;\le\; P_{\max}(\Omega_0) := \frac{E_{\mathrm{mix}}\,\eta_{\mathrm{qs}}^2}{4\,\tau_{\mathrm{geom}}(\Omega_0)} = \frac{M_{\max}\,E_{\mathrm{mix}}^2\,\eta_{\mathrm{qs}}^2}{4(\Delta J)^2\,\calT(\Omega_0,\Gamma_{\mathrm{perm}})},
+\end{aligned}
+\label{eq:thm3_power}
+\end{equation}
+where the upper-envelope maximum $P_{\max}(\Omega_0)$ occurs at $T^* = 2\tau_{\mathrm{geom}}(\Omega_0)/\eta_{\mathrm{qs}}$ (holding $(M_{\max},\Delta J,E_{\mathrm{mix}},\eta_{\mathrm{qs}})$ fixed), at which $\eta(T^*) \le \frac{1}{2}\eta_{\mathrm{qs}}$, with strict inequality whenever
+\[
+\big(M_{\max}\bfI - \bfM_{\mathrm{ref}}(\bfX,t)\big)\nabla w_{\mathrm{tor}}(\bfX) \neq \mathbf{0}
+\qquad\text{or}\qquad
+\bfQ(\bfX,t) \neq +\frac{\Delta J}{T^*}\nabla w_{\mathrm{tor}}(\bfX)
+\]
+on a subset of $\Omega_0\times(0,T^*)$ of positive space-time measure, or whenever $\calE_{\mathrm{dist}}[\bfchi_1]>0$. For all-permeable boundaries ($\Gamma_{\mathrm{perm}} = \partial\Omega_0$), P\'olya's inequality $\calT(\Omega_0) \le \calT(B_{R_{\mathrm{eq}}}) = \frac{4\pi}{45}R_{\mathrm{eq}}^5$ implies that, among all-permeable bodies ($\Gamma_{\mathrm{perm}} = \partial\Omega_0$), a sphere has the \emph{lowest} peak-power ceiling $P_{\max}(\Omega_0)$ (and peak-power-density ceiling $P_{\max}(\Omega_0)/V_0$) at fixed volume $V_0$ and fixed stroke parameters $(M_{\max},\Delta J,E_{\mathrm{mix}},\eta_{\mathrm{qs}})$.
+\end{enumerate}
+\end{theorem}
+
+The proof stands in Appendix~\ref{app:thm3}.
+
+\section{Theorem 4: Null-Lagrangian Coexistence Distortion Floor and Nonlinear Elastic Suppression of Bulk Phase Separation}
+\label{sec:thm4}
+
+\begin{theorem}[Null-Lagrangian Coexistence Floor and Global 3D Elastic Suppression of Phase Separation]
+\label{thm:phase}
+Consider a homogeneous 3D polymer gel ($G > 0$, $\chi \in \R$, $\alpha \ge 0$, $f_{\mathrm{ion}} \ge 0$, $a_{\mathrm{eff}} := \frac{G\alpha v_s}{k_B T} + f_{\mathrm{ion}} \ge 0$) under either:
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=1pt]
+\item \emph{Periodic cell:} $\Omega_0 = \prod_{i=1}^3 (0,L_i)$, admissible maps $\bfchi(\bfX) = \bar{\bfF}\bfX + \bfu(\bfX)$ with $\bar{\bfF} \in \GL_+^3$, $\det\bar{\bfF} = \bar{J} > 1$, $\bfu \in W^{1,3}_{\mathrm{per}}(\Omega_0;\R^3)$, and $J = \det\nabla\bfchi > 1$ a.e.; or
+\item \emph{Affine Dirichlet boundary:} Bounded Lipschitz $\Omega_0 \subset \R^3$, admissible maps $\bfchi \in W^{1,3}(\Omega_0;\R^3)$ with trace $\bfchi(\bfX) = \bar{\bfF}\bfX$ on $\partial\Omega_0$, $\det\bar{\bfF} = \bar{J} > 1$, and $J > 1$ a.e.
+\end{enumerate}
+Define the non-trace volumetric energy $\Phi(J) := -\frac{k_B T}{v_s}a_{\mathrm{eff}}\ln J + W_{\mathrm{mix}}(J;\chi)$, its convex envelope $\Phi^{**}(J)$ on $(1,\infty)$, and the exact critical Flory convexity threshold of $\Phi$,
+\begin{equation}
+\chi_{\mathrm{supp}} := \frac{1}{2}\Big(1 + \sqrt{a_{\mathrm{eff}}}\Big)^2.
+\label{eq:chi_supp}
+\end{equation}
+\begin{enumerate}[label=\textbf{(\arabic*)},leftmargin=2.2em,itemsep=4pt]
+\item \textbf{Exact Bulk Null-Lagrangian Coexistence Distortion Floor:} Every admissible 3D deformation satisfies $\langle J\rangle = \bar{J}$ and
+\begin{equation}
+\frac{\calE_{\mathrm{dist}}[\bfchi]}{V_0} = \frac{G}{2}\big\langle |\nabla\bfchi|_F^2 - 3 J^{2/3}\big\rangle \;\ge\; \frac{3G}{2}\Big(\bar{J}^{2/3} - \langle J^{2/3}\rangle\Big) \;\ge\; 0,
+\label{eq:thm4_dist_floor}
+\end{equation}
+with strict inequality whenever $J(\bfX)$ is non-constant a.e.
+\item \textbf{Exact Global 3D Nonlinear Stability Window Beyond 1D Non-Convexity:} Extending $W_{\mathrm{FR}}(\bfF) := +\infty$ outside $\{\det\bfF > 1\}$, for every $\chi \le \chi_{\mathrm{supp}}$ and every prescribed $\bar{\bfF} \in \GL_+^3$ with $\det\bar{\bfF} = \bar{J} > 1$ (even when $\Psi_{\mathrm{iso}}''(\bar{J}) < 0$), $W_{\mathrm{FR}}$ is strictly $W^{1,3}$-quasiconvex at $\bar{\bfF}$:
+\begin{equation}
+\frac{1}{V_0}\int_{\Omega_0} W_{\mathrm{FR}}(\nabla\bfchi)\dd V_0 \;\ge\; W_{\mathrm{FR}}(\bar{\bfF}) \;\ge\; \Psi_{\mathrm{iso}}(\bar{J}; \mu=0) = W_{\mathrm{FR}}(\bar{J}^{1/3}\bfR),
+\label{eq:thm4_quasiconvex}
+\end{equation}
+with first equality iff $\nabla\bfchi = \bar{\bfF}$ a.e.\ and second equality iff $\bar{\bfF} = \bar{J}^{1/3}\bfR$ ($\bfR \in \SO(3)$). (At any constant bath chemical potential $\mu$, the linear term $-\frac{\mu}{v_s}(J-1)$ integrates identically to $-\frac{\mu}{v_s}(\bar{J}-1)$ under $\langle J\rangle = \bar{J}$, leaving the inequality unchanged.) In particular, bulk phase separation is strictly excluded as an energy-minimizing state throughout $\chi \le \chi_{\mathrm{supp}}$ at all $\bar{J} > 1$ (within $W^{1,3}$, excluding cavitation-type singular Jacobian mass).
+\item \textbf{Exact Finite Coexistence Energy Floor Above $\chi_{\mathrm{supp}}$:} For every $\chi \in \R$ (including $\chi > \chi_{\mathrm{supp}}$) and every admissible deformation,
+\begin{equation}
+\frac{1}{V_0}\int_{\Omega_0} W_{\mathrm{FR}}(\nabla\bfchi)\dd V_0 \;\ge\; \frac{3G}{2}\big(\bar{J}^{2/3} - 1\big) + \Phi^{**}(\bar{J}) \;>\; -\infty,
+\label{eq:thm4_envelope}
+\end{equation}
+providing a finite global coexistence floor across all $\chi \in \R$ and $\bar{J} > 1$.
+\end{enumerate}
+\end{theorem}
+
+The proof stands in Appendix~\ref{app:thm4}.
+
+\begin{corollary}[Strict 3D Elastic Relaxation Gap Above the $\Phi^{**}$ Floor]
+\label{cor:relax_gap}
+Under the hypotheses of Theorem~\ref{thm:phase} for any prescribed $\bar{\bfF} \in \GL_+^3$ with $\det\bar{\bfF} = \bar{J} > 1$, the infimum of the 3D Flory--Rehner energy density over admissible deformations attains the convex-envelope floor $\frac{G}{2}(|\bar{\bfF}|_F^2 - 3) + \Phi^{**}(\bar{J})$ (which equals \eqref{eq:thm4_envelope} for isotropic $\bar{\bfF} = \bar{J}^{1/3}\bfR$) \textbf{if and only if} $\Phi(\bar{J}) = \Phi^{**}(\bar{J})$ (in which case the affine map $\bfchi = \bar{\bfF}\bfX$ already attains it). Whenever $\Phi^{**}(\bar{J}) < \Phi(\bar{J})$, the 3D quasiconvexification satisfies a strictly positive relaxation gap:
+\begin{equation}
+\inf_{\bfchi \text{ admissible}} \frac{1}{V_0}\int_{\Omega_0} W_{\mathrm{FR}}(\nabla\bfchi)\dd V_0 \;>\; \frac{G}{2}\big(|\bar{\bfF}|_F^2 - 3\big) + \Phi^{**}(\bar{J}) \;\ge\; \frac{3G}{2}\big(\bar{J}^{2/3} - 1\big) + \Phi^{**}(\bar{J}).
+\label{eq:cor_relax_gap}
+\end{equation}
+\end{corollary}
+
+The proof stands in Appendix~\ref{app:cor1}.
+
+\begin{remark}[Relation to Prior Polyconvexity Thresholds and 1D Spinodal Instability]
+\label{rem:wang_olmsted}
+The convexity threshold $\chi_{\mathrm{supp}} = \frac{1}{2}(1+\sqrt{a_{\mathrm{eff}}})^2$ extends the polyconvexity threshold $\frac{1}{2}(1+1/\sqrt{N})^2$ derived for bonded neutral gels in \cite{Song2022} to arbitrary ionic charge $f_{\mathrm{ion}} \ge 0$ and logarithmic factor $\alpha \ge 0$ ($a_{\mathrm{eff}} = g\alpha + f_{\mathrm{ion}}$), while Theorem~\ref{thm:phase}(1) and Corollary~\ref{cor:relax_gap} establish the explicit $W^{1,3}$ null-Lagrangian distortion floor and strict 3D relaxation gap above $\Phi^{**}$. Note that $\chi_{\mathrm{supp}}$ is exact as the global convexity threshold of $\Phi$ on $(1,\infty)$ (giving a sufficient condition for strict $W^{1,3}$-quasiconvexity at all $\bar{\bfF}$); it does not by itself mark the exact onset of phase separation for every individual prescribed $\bar{\bfF}$, as illustrated in Section~\ref{sec:numerics} where $\chi = 0.70 > \chi_{\mathrm{supp}}$ remains locally rank-one stable at $\bar{J}=8.0$. In a 1D isotropic reduction, $\frac{v_s}{k_B T}\Psi_{\mathrm{iso}}''(J) = \frac{v_s}{k_B T}\Phi''(J) - \frac{g}{3}J^{-4/3}$ includes the strictly negative term $-\frac{g}{3}J^{-4/3}$ from the concave neo-Hookean trace $3 J^{2/3}$, creating a spinodal region $\Psi_{\mathrm{iso}}''(J) < 0$ even below $\chi_{\mathrm{supp}}$ (in the neutral neo-Hookean regime analyzed by \cite{WangOlmsted2025}, sublinear $J^{2/3}$ growth also obstructs positive-slope global common tangents, whereas negative-slope supporting tangents can still arise when $f_{\mathrm{ion}} > 0$). Theorem~\ref{thm:phase} proves why this 1D concavity cannot trigger 3D bulk phase separation as an energy-minimizing state under periodic or affine boundary conditions: the 3D shear-distortion lower bound $\frac{3G}{2}(\bar{J}^{2/3}-\langle J^{2/3}\rangle)$ (supplemented by the nonnegative fluctuation energy $\frac{G}{2}\langle|\nabla\bfu|_F^2\rangle$) cancels the concave $-\frac{g}{3}J^{-4/3}$ term identically, replacing $\Psi_{\mathrm{iso}}(J)$ by $\frac{3G}{2}(\bar{J}^{2/3}-1) + \Phi(J)$.
+\end{remark}
+
+\section{Theorem 5: Heterogeneous Composite Swelling Envelopes and Three-Dimensional Conformal Frustration Dichotomy}
+\label{sec:thm5}
+
+\begin{theorem}[Heterogeneous 3D Composite Envelopes and Reshetnyak--Liouville Conformal Frustration Dichotomy]
+\label{thm:composite}
+Let $\Omega_0 \subset \R^3$ be a connected bounded open set with $G \in L^\infty(\Omega_0)$ satisfying $0 < G_{\min} \le G(\bfX) \le G_{\max} < \infty$ a.e.\ and $\chi \in L^\infty(\Omega_0)$ (fixed $\alpha \ge 0$, $f_{\mathrm{ion}} \ge 0$, $\mu \le 0$). Define the admissible class $\calA := \{\bfchi \in W^{1,3}(\Omega_0;\R^3) : J = \det\nabla\bfchi > 1 \text{ a.e.}\}$.
+\begin{enumerate}[label=\textbf{(\arabic*)},leftmargin=2.2em,itemsep=4pt]
+\item \textbf{Exact Nonlinear Reuss--Voigt Grand-Potential Sandwich:}
+\begin{equation}
+\big\langle\Psi_{\mathrm{iso}}^*\big(\mu;G(\bfX),\chi(\bfX)\big)\big\rangle \;\le\; \frac{1}{V_0}\inf_{\bfchi \in \calA}\Omega_{\mathrm{FR}}[\bfchi;\mu] \;\le\; \min_{J > 1}\Psi_{\mathrm{iso}}\big(J;\mu,\langle G\rangle,\langle\chi\rangle\big).
+\label{eq:thm5_RV}
+\end{equation}
+\item \textbf{Exact Combined Null-Lagrangian Composite Elastic Floors:}
+For periodic cells $\Omega_0 = \prod_{i=1}^3(0,L_i)$, with the maps of Theorem~\ref{thm:phase}(a), or bounded Lipschitz domains $\Omega_0$ with affine Dirichlet trace $\bfchi|_{\partial\Omega_0} = \bar{\bfF}\bfX$ ($\bfchi \in W^{1,3}(\Omega_0;\R^3)$ with $\langle\bfF\rangle = \bar{\bfF}$, $\det\bar{\bfF} = \bar{J} = \langle J\rangle > 1$) and every measurable weight $w \in L^\infty(\Omega_0)$ satisfying $0 < w(\bfX) \le G(\bfX)$ a.e.\ with $w^{-1}\in L^1(\Omega_0)$ (so the harmonic mean $w_H := \langle w^{-1}\rangle^{-1} > 0$ is finite and positive),
+\begin{equation}
+\frac{1}{V_0}\int_{\Omega_0}\frac{G(\bfX)}{2}|\nabla\bfchi|_F^2\dd V_0 \;\ge\; \frac{3}{2}\big\langle(G - w)\,J^{2/3}\big\rangle + \frac{3}{2}w_H\,\langle J\rangle^{2/3}.
+\label{eq:thm5_weight}
+\end{equation}
+In particular:
+\begin{enumerate}[label=(\alph*),leftmargin=1.8em]
+\item Setting $w \equiv G_{\min}$ strictly tightens pointwise Reuss whenever $J$ is non-constant a.e.:
+\begin{equation}
+\frac{1}{V_0}\int_{\Omega_0}\frac{G(\bfX)}{2}|\nabla\bfchi|_F^2\dd V_0 \;\ge\; \frac{3}{2}\langle G J^{2/3}\rangle + \frac{3}{2}G_{\min}\Big(\langle J\rangle^{2/3} - \langle J^{2/3}\rangle\Big).
+\label{eq:thm5_Gmin}
+\end{equation}
+\item Setting $w \equiv G$ ($G_H := \langle G^{-1}\rangle^{-1}$) yields the exact Pythagorean harmonic-mean identity
+\begin{equation}
+\begin{aligned}
+\frac{1}{V_0}\int_{\Omega_0}\frac{G(\bfX)}{2}|\nabla\bfchi|_F^2\dd V_0 &= \frac{G_H}{2}|\bar{\bfF}|_F^2 + \frac{1}{2V_0}\int_{\Omega_0} G(\bfX)\left|\nabla\bfchi - \frac{G_H}{G(\bfX)}\bar{\bfF}\right|_F^2\dd V_0 \\
+&\ge \frac{3}{2}G_H\,\langle J\rangle^{2/3}.
+\end{aligned}
+\label{eq:thm5_GH}
+\end{equation}
+\end{enumerate}
+\item \textbf{Exact 3D Reshetnyak--Liouville Conformal Frustration Dichotomy:}
+There exists an admissible deformation $\bfchi \in \calA$ attaining the unconstrained Reuss lower bound $\frac{1}{V_0}\Omega_{\mathrm{FR}}[\bfchi;\mu] = \langle\Psi_{\mathrm{iso}}^*(\mu;G,\chi)\rangle$ \textbf{if and only if} there exists a measurable pointwise global minimizer selection $J_{\mathrm{free}}(\bfX) \in \argmin_{s>1}\Psi_{\mathrm{iso}}(s;\mu,G(\bfX),\chi(\bfX))$ (for a.e.\ $\bfX \in \Omega_0$) taking one of exactly two flat 3D M\"obius forms a.e.\ on $\Omega_0$ (extending the smooth inverse-square conformal thermal-expansion classification of \cite{OzakinYavari2010} to $W^{1,3}$ Flory--Rehner energetic attainment with heterogeneous $(G,\chi) \in L^\infty$):
+\begin{equation}
+J_{\mathrm{free}}(\bfX) \equiv c^3 \quad (c > 1)
+\qquad\text{or}\qquad
+J_{\mathrm{free}}(\bfX) = \frac{c^3}{|\bfX - \bfX_0|^6} \quad \Big(\bfX_0 \in \R^3\setminus\overline{\Omega_0},\; c^3 > \sup_{\Omega_0}|\bfX-\bfX_0|^6\Big),
+\label{eq:thm5_mobius}
+\end{equation}
+realized respectively by a uniform similarity $\bfchi(\bfX) = \bfy_0 + c\bfR\bfX$ ($\bfR\in\SO(3)$) or an orientation-preserving sphere inversion $\bfchi(\bfX) = \bfy_0 + c\bfO\frac{\bfX-\bfX_0}{|\bfX-\bfX_0|^2}$ ($\bfO \in O(3)$, $\det\bfO = -1$). Whenever no measurable minimizer selection has either form \eqref{eq:thm5_mobius} a.e.\ on $\Omega_0$---for instance, for any piecewise-constant planar bilayer, periodic laminate, or radial core--shell composite possessing two positive-measure regions with disjoint global minimizer sets $\argmin_{s>1}\Psi_{\mathrm{iso}}$, or any radially symmetric profile centered at $\bfX_c \in \Omega_0$ admitting no common constant minimizer a.e.---every admissible deformation $\bfchi \in \calA$ incurs strictly positive total Reuss frustration:
+\[
+\frac{1}{V_0}\Omega_{\mathrm{FR}}[\bfchi;\mu] - \big\langle\Psi_{\mathrm{iso}}^*(\mu;G,\chi)\big\rangle = \frac{1}{V_0}\calE_{\mathrm{dist}}[\bfchi] + \big\langle\Psi_{\mathrm{iso}}(J;\mu,G,\chi) - \Psi_{\mathrm{iso}}^*(\mu;G,\chi)\big\rangle \;>\; 0,
+\]
+i.e., strictly positive combined shear distortion and volumetric mismatch energy.
+\end{enumerate}
+\end{theorem}
+
+The proof stands in Appendix~\ref{app:thm5}.
+
+\section{Three-Dimensional Numerical PDE Verification and Experimental Confrontation}
+\label{sec:numerics}
+
+To illustrate and numerically stress-test Theorems~\ref{thm:poroelastic}--\ref{thm:composite} beyond analytical special cases, we perform direct three-dimensional mixed finite-element (FEM) and GPU finite-strain variational and scalar-transport PDE simulations alongside confrontations with two primary open-access experimental datasets and one open-access literature compilation on synthetic polymer networks. The algebraic identities in the proofs were also checked by computer algebra.
+
+\subsection{Direct 3D Coupled Poroelastic FEM Verification (Theorem 1)}
+We solve the coupled 3D linear poroelastic generalized eigenvalue problem on arbitrary axisymmetric 3D domains using an isoparametric $Q_2$--$Q_1$ Taylor--Hood mixed finite-element discretization across azimuthal Fourier harmonics $m \in \{0,1,2\}$ (with tiny mass-shift rigid-body regularization on traction-free boundaries, and identity-shift regularization on the 3D hexahedral solver), spanning seven decades of modulus ratio $K/G \in [10^{-4}, 10^3]$ for the free-boundary shape sweep and eight decades $K/G \in [10^{-5}, 10^3]$ for the clamping benchmarks.
+
+\begin{table}[htbp]
+\centering
+\caption{Exact all-multipole sphere spectrum (Theorem~\ref{thm:poroelastic}(3)) versus direct $Q_2$--$Q_1$ mixed FEM ($18\times 36$ mesh; dimensionless $\gamma_{\ell,1} R^2/(\kappa_D K)$ across all $\ell$ and $K/G$).}
+\label{tab:thm1_sphere}
+\small
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$\ell$ & $c_D(B_1,\ell)$ & $K/G$ & $\gamma_{\ell,1}^{\mathrm{FEM}}$ & $\gamma_{\ell,1}^{\mathrm{exact}}$ & Rel.\ Error \\
+\midrule
+$0$ & $0$ & $10^{-4}$ & $15.0059$ & $14.9995$ & $4.28\times 10^{-4}$ \\
+$0$ & $0$ & $1.0$ & $12.4826$ & $12.4810$ & $1.30\times 10^{-4}$ \\
+$0$ & $0$ & $10^{3}$ & $9.8779$ & $9.8748$ & $3.21\times 10^{-4}$ \\
+$1$ & $0$ & $10^{-4}$ & $35.1658$ & $34.9985$ & $4.78\times 10^{-3}$ \\
+$1$ & $0$ & $1.0$ & $27.5193$ & $27.4768$ & $1.55\times 10^{-3}$ \\
+$2$ & $4/57 \approx 0.07018$ & $10^{-4}$ & $43081.97$ & $42804.41$ & $6.48\times 10^{-3}$ \\
+$2$ & $4/57 \approx 0.07018$ & $1.0$ & $50.0152$ & $49.8811$ & $2.69\times 10^{-3}$ \\
+$3$ & $4/33 \approx 0.12121$ & $10^{-4}$ & $113803.77$ & $112669.32$ & $1.01\times 10^{-2}$ \\
+$4$ & $8/51 \approx 0.15686$ & $10^{-4}$ & $208415.20$ & $205511.42$ & $1.41\times 10^{-2}$ \\
+$5$ & $40/219 \approx 0.18265$ & $10^{-4}$ & $325915.36$ & $319939.89$ & $1.87\times 10^{-2}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:thm1_sphere} and Figure~\ref{fig:thm1}(a) demonstrate agreement between Theorem~\ref{thm:poroelastic}(3) and direct 3D FEM across $\ell = 0,1,2,3,4,5$ and $K/G \in [10^{-4}, 10^3]$, confirming both the exact $15\kappa_D K/R^2$ ($\ell=0$) and $35\kappa_D K/R^2$ ($\ell=1$) critical slowing-down asymptotes and the abrupt $2854\times$ spectral jump relative to $\ell=0$ ($1223\times$ relative to $\ell=1$) to $\gamma_{2,1} = 4.2804\,\kappa_D G/R^2$ at $K/G = 10^{-4}$ (approaching the exact $K/G\to 0^+$ limit $4.2745\,\kappa_D G/R^2$) dictated by $c_D(B_1,2) = 4/57$.
+
+Across 24 distinct nominal equal-volume 3D axisymmetric free-boundary shapes---spanning convex spheres, cylinders ($H/D \in \{0.25, 1, 3\}$), cones, oblate and prolate ellipsoids (aspect ratios $1:8$ through $8:1$), near-spherical $P_2/P_3/P_4$ perturbations, non-convex dumbbells, asymmetric pears, concave bowls, lollipops, and multiply connected tori ($R/a \in \{2,4\}$) and open hollow shells (192 shape--parameter cases across $K/G \in [10^{-4}, 10^3]$, comprising 576 coupled 3D $Q_2$--$Q_1$ FEM azimuthal-sector eigenvalue solves over the truncated basis $m \in \{0,1,2\}$, without an analytical exclusion of $m \ge 3$)---plus 3 full 3D non-axisymmetric shapes solved via $14^3$ hexahedral $\bar{B}$-FEM on GPU (Cube, $\tau_1/\tau_{1,\mathrm{sphere}} \in [0.777, 0.856]$; Triaxial $2{:}1{:}0.5$, $[0.563, 0.611]$; Brick $2{:}1{:}0.5$, $[0.473, 0.513]$; benchmark sphere $0.978$--$0.986$; discrete mesh volume ratio $0.9945$--$1.0000$; 21 non-axisymmetric shape--parameter cases, giving 213 shape--parameter cases and 597 underlying eigenvalue solves total across 27 distinct nominal equal-volume shapes), the numerical results verify at finite positive $K/G \ge 10^{-4}$:
+(i) $\omega_1^{\mathrm{free}}(\Omega) < \kappa_D M\lambda_1^D(\Omega)$ strictly across all 24 axisymmetric $Q_2$--$Q_1$ shapes (maximum ratio $0.99919$ at $K/G=10^3$; on the coarser $14^3$ hexahedral $\bar{B}$-FEM meshes at $K/G=10^3$, the element-constant $P_0$ volumetric projection---where subtracting $\frac{2}{3}(\overline{\nabla\cdot\bfu})^2$ from $2\bfeps:\bfeps$ adds a symmetric positive-semidefinite divergence-fluctuation stabilization term $+\frac{2}{3}G\int(\nabla\cdot\bfu - \overline{\nabla\cdot\bfu})^2\dd V$ relative to exact 8-point deviatoric integration---introduces a $+0.95\%$ to $+1.23\%$ discretization offset in $\gamma_1^{\mathrm{3D}}/(\kappa_D M\lambda_1^D)$ on both the benchmark sphere and non-axisymmetric shapes),
+(ii) the shape-independent Faber--Krahn ceiling $\tau_1^{\mathrm{free}}(\Omega) \le R_{\mathrm{eq}}^2/(\pi^2\kappa_D K)$ on all 27 shapes (maximum ratio $0.9990$), and
+(iii) the stronger sphere-maximality inequality $\tau_1^{\mathrm{free}}(\Omega) \le \tau_1^{\mathrm{free}}(B_{R_{\mathrm{eq}}})$ on all 27 shapes across all tested $K/G \ge 10^{-4}$, providing small-positive-ratio numerical evidence supporting the critical-limit and all-$K/G$ conjectures in Open Question~\ref{oq:isoperimetric} without directly evaluating $\lambda_{\max}(\calM_{\calP_1}(\Omega))$ at $K/G = 0^+$ (closest non-spherical competitor: asymmetric pear at $0.9867$, $P_2$-perturbed sphere at $0.9843$, unit cylinder at $0.9161$, 3D cube at $0.8558$, torus $R/a=4$ at $0.2639$, $1:8$ oblate disk at $0.2107$, open hollow shell at $0.2297$).
+
+Clamping simulations in the axisymmetric $m=0$ sector across 6 boundary-condition cases ($K/G \in [10^{-5}, 10^3]$) illustrate Theorem~\ref{thm:poroelastic}(2b)--(2c) quantitatively: fully clamping a permeable sphere yields $\omega_1^{\mathrm{clamped}}/(\kappa_D M\lambda_1^D) = 2.051$--$2.055 > 1 > \omega_1^{\mathrm{free}}/(\kappa_D M\lambda_1^D)$ across $K/G \in [10^{-5}, 10^3]$ (matching the exact limit $z_{1,1}^2/\pi^2 \approx 2.046$, where $z_{1,1}$ is the first positive zero of $j_1$, and delivering a $1.80\times 10^5$-fold speedup at $K/G = 10^{-5}$), and clamping only the flat base of a unit cylinder or hemisphere---whether the clamped base is permeable or solvent-impermeable---completely eliminates $O(1/K)$ critical slowing down, saturating $\tau_1^{\Gamma_D}\kappa_D G$ at $25.08$ / $25.69$ (cylinder) and $0.873$ / $1.192$ (hemisphere) as $K/G \to 10^{-5}$ ($228\times$ to $9613\times$ speedups at $K/G = 10^{-5}$ relative to the mechanically free body under the same hydraulic drainage condition).
+
+\subsection{Three-Dimensional Finite-Strain GPU Variational and Transport Verification (Theorems 2--5)}
+To illustrate Theorems~\ref{thm:actuation}--\ref{thm:composite} in three dimensions, we execute a double-precision (FP64) GPU suite comprising local limited-memory BFGS (L-BFGS) finite-strain variational minimizations (Theorems~\ref{thm:actuation}, \ref{thm:phase}, and \ref{thm:composite}, for which we report the final projected gradient norm $|\nabla E|_\infty$ and whether the run stopped before its iteration cap, possibly because its budget of function evaluations was used up; the final states are numerical approximations, not certified equilibria or global minimizers) and a 3D scalar nonlinear variable-mobility transport solver (Theorem~\ref{thm:dissipation}) (Figure~\ref{fig:gpu_thm345} and Table~\ref{tab:gpu_summary}). Where a check tests only a necessary condition of a theorem, we say so.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig3_gpu_thm345.pdf}
+\caption{Direct three-dimensional FP64 GPU PDE illustrations of Theorems~\ref{thm:dissipation}--\ref{thm:composite}. (a)~Theorem~\ref{thm:dissipation}: 3D scalar nonlinear variable-mobility Darcy transport reference dissipation $\calD_{\mathrm{ref}}[0,T]$ across nominal equal-volume sphere, cube, prolate ellipsoid, and thin slab (both monotonic and non-monotonic overshoot protocols, with both monotonic and overshoot exact weighted and $M_{\max}$ torsion-potential floors plotted) strictly exceeding both floors, with the thin slab reducing $\calT(\Omega_0)$ to $7.44\%$ of the continuum sphere ($6.90\%$ on the $10^3$-element hex mesh). (b)~Theorem~\ref{thm:phase}: periodic 3D gels seeded with large heterogeneity ($\mathrm{std}(J_0) \in [3.08,7.05]$) inside the 1D spinodal ($\Psi_{\mathrm{iso}}''<0$) relax to uniform homogeneity ($\mathrm{std}(J_{\mathrm{eq}})\le 7.01\times 10^{-6}$, $|\nabla E|_\infty \le 1.17\times 10^{-10}$, solid markers exited prior to iteration cap) throughout $\chi \le \chi_{\mathrm{supp}} = 0.605$, while $\chi \in \{0.75,0.80,0.85\}$ form 3D coexistence exceeding the null-Lagrangian distortion floor by $2.82$--$2.88\times$ ($\chi=0.75$ exited prior to iteration cap; $\chi \in \{0.80, 0.85\}$ stopped at the iteration cap of the minimizer, are not converged, and are shown as open markers). (c)~Theorem~\ref{thm:composite}: starting from an affine cube, the exact 3D M\"obius-inverted gel relaxes to near-zero distortion ($\calE_{\mathrm{dist}}/V_0 = 1.72\times 10^{-5}$), whereas matched-variance linear gradient ($17.2\times$), 3D bilayer ($45.5\times$), and radial core--shell ($127.0\times$) composites incur unavoidable frustration (all 4 free-boundary composite runs reached their L-BFGS iteration cap, at $|\nabla E|_\infty \le 8.54\times 10^{-7}$ and therefore represent low-gradient final numerical configurations rather than certified equilibria; the 2 periodic checkerboards exited prior to the cap at $|\nabla E|_\infty \le 5.15\times 10^{-9}$).}
+\label{fig:gpu_thm345}
+\end{figure}
+
+\begin{enumerate}[leftmargin=2em,itemsep=3pt]
+\item \textbf{Confined 3D finite-strain bonded slabs (Theorem~\ref{thm:actuation}(3), 9 GPU configurations):}
+On the horizontally periodic reference slab $\Omega_0 = (0,2)\times(0,2)\times(0,1)$ ($H=1$, $16\times 16\times 12$ $Q_1$ hexahedral mesh, clamped at $X_3=0$, $\alpha=1$), across 5 uniform bonded slabs ($g \in \{0.001, 0.005, 0.01, 0.05\}$, $\chi \in \{0, 0.4\}$) and 4 genuinely heterogeneous 3D bonded slabs with $g(X_1,X_2) = g_0\big(1 + a\cos(\pi X_1)\cos(\pi X_2)\big)$ ($g_0 \in \{0.05, 0.08, 0.10\}$, $a \in \{0.35, 0.45, 0.50\}$, $\chi \in \{0, 0.3\}$, $\mathrm{std}(J) \in [0.111, 0.276]$; all 9 runs exited before the 350-iteration cap and achieved final projected gradient norm $|\nabla E|_\infty \le 3.07\times 10^{-8}$), every final numerical configuration passes local Gauss-quadrature Jacobian positivity ($J_{\min} \ge 1.478 > 1$), quadrature substrate non-penetration ($\min\chi_3 \ge 3.30\times 10^{-2} > 0$), and the necessary bathtub volume-moment consistency test ($\frac{2}{V_0 H \langle J\rangle^2}\int \chi_3 J\dd V_0 \in [1.0000, 1.0044]$)---discrete consistency checks rather than certified global quotient injectivity---and obeys Theorem~\ref{thm:actuation}(3) strictly: $\frac{1}{V_0}\int|\partial_3\chi_3|^2\dd V_0$ exceeds $\frac{\pi^2}{16}\langle J\rangle^4/\langle J^2\rangle$ by $1.557$--$1.621\times$, and $\frac{1}{V_0}\int|\nabla\bfchi|_F^2\dd V_0$ exceeds $2 + \frac{\pi^2}{16}\langle J\rangle^4/\langle J^2\rangle$ by $1.335$--$1.593\times$, while preserving $79.9\%$--$92.8\%$ of the available homogeneous isotropic free-energy decrease.
+
+\item \textbf{3D transient scalar nonlinear variable-mobility transport (Theorem~\ref{thm:dissipation}, 8 GPU trajectories):}
+Solving the 3D Lagrangian scalar nonlinear transport equation $\partial_t J = \nabla\cdot(M(J)\nabla\mu(J))$ (prescribed isotropic local mobility, without coupled mechanical equilibrium; backward-Euler 4-step modified-Newton iteration without any clipped iterate, post-update nodal mass-balance residual $\in [1.69\times 10^{-11}, 2.67\times 10^{-8}]$, and cumulative $w_0$-tested discrete balance error $\in [2.15\times 10^{-11}, 2.00\times 10^{-9}]$) across nominal equal-volume (discrete mesh volume ratio $0.9892$--$1.0000$) Sphere ($\calT/\calT_{B}=0.962$ discretized), Cube ($0.769$ discretized vs.\ $0.7861$ exact continuum sine series), Prolate $3{:}1$ ($0.657$ discretized), and Thin Slab $4{:}4{:}0.25$ ($0.0744$ exact continuum rectangular-box sine series; $0.0690$ on the coarse $10^3$-element hex mesh relative to the continuum sphere, $0.0717$ relative to the discretized sphere) under both monotonic ramps and non-monotonic core--shell overshoots (continuous piecewise boundary protocol peak $J_{\mathrm{cont}} = 8.5$, sampled nodal peak $J_{\mathrm{nodal}} = 8.4271$, Figure~\ref{fig:gpu_thm345}(a)), every trajectory strictly obeys $\calD_{\mathrm{ref}}[0,T] \ge \calD_{\mathrm{exact}} \ge \calD_{M_{\max}}$ ($1.248$--$4.489\times$ above the exact weighted floor and $1.833$--$6.293\times$ above the $M_{\max}$ torsion-potential floor using the true spatially non-uniform endpoint $\int w_{\mathrm{tor}}(J_1-J_0)\dd V_0$ and the discrete interior Gauss-quadrature space-time maximum $M_{\max,\mathrm{quad}} \in [1.2228,1.2235]$ monotonic / $[1.6763,1.6790]$ overshoot evaluated on midpoint-averaged consecutive nodal states). 
+
+Because $M_{\max}$ enters the denominator of $\calD_{M_{\max}}$, substituting the larger sampled nodal boundary supremum $M(J_{\mathrm{nodal}})$ ($1.223559$ at $J=5.0$ or $1.683723$ at $J_{\mathrm{nodal}}=8.4271$) lowers the floor by $0.006\%$--$0.438\%$ and \emph{increases} all margins from $1.833$--$6.293\times$ to $1.833$--$6.315\times$ ($1.8334$--$6.3148\times$), while substituting the continuous piecewise boundary protocol peak $M(8.5) = 1.691491$ lowers the overshoot floor by $0.740\%$--$0.895\%$ ($0.006\%$--$0.895\%$ across all eight trajectories) and increases the overshoot margins further (the monotonic peak is $J=5$ under both conventions), so that all margins lie in $1.833$--$6.344\times$ ($1.8334$--$6.3440\times$). 
+
+Across shapes at fixed volume, the exact continuum rectangular-box sine series gives a geometry-only ceiling ratio of $13.4\times$ ($13.4449$; $13.94\times$ on the coarse $10^3$-element mesh relative to the discretized sphere) from sphere to thin slab. (Moreover, on the skin-swelled finite-time monotonic sphere and cube ramps, the uniform-$\Delta J$ Saint-Venant formula \eqref{eq:thm3_torsion} slightly exceeds $\calD_{\mathrm{ref}}[0,T]$ by $2.4\%$--$3.3\%$, illustrating numerically why Theorem~\ref{thm:dissipation}(2) requires uniform $\Delta J$ whereas Theorem~\ref{thm:dissipation}(1) holds for any admissible trajectory with finite dissipation and finite weighted test energy.)
+
+\item \textbf{3D periodic phase-separation suppression (Theorem~\ref{thm:phase}, 9 GPU minimizations):}
+On the periodic unit cube $\Omega_0 = (0,1)^3$ ($16^3$ $Q_1$ hexahedral mesh) with $g = 0.01$, $\alpha = 1$, $f_{\mathrm{ion}} = 0$ (exact convexity threshold $\chi_{\mathrm{supp}} = \frac{1}{2}(1+\sqrt{0.01})^2 = 0.605$), all 5 subcritical runs through the exact endpoint $\chi \in \{0.50, 0.55, 0.60, 0.605\}$---seeded with large initial heterogeneity $\mathrm{std}(J_0) \in [3.08, 7.05]$ deep inside the 1D spinodal where $\Psi_{\mathrm{iso}}''(\bar{J}) \in [-1.36\times 10^{-4}, -2.45\times 10^{-5}] < 0$---exit prior to the iteration cap ($|\nabla E|_\infty \le 1.17\times 10^{-10}$) at uniform homogeneity ($\mathrm{std}(J_{\mathrm{eq}}) \le 7.01\times 10^{-6}$, $\calE_{\mathrm{dist}}/V_0 \le 1.43\times 10^{-14}$, Figure~\ref{fig:gpu_thm345}(b)). 
+
+A 6th intermediate run at $\chi = 0.70, \bar{J} = 8.0$ ($\chi > \chi_{\mathrm{supp}}$ with $\Phi''(\bar{J}) < 0$) also exits prior to the iteration cap ($|\nabla E|_\infty = 6.90\times 10^{-11}$) at homogeneity ($\mathrm{std}(J_{\mathrm{eq}}) = 9.62\times 10^{-6}$), consistent with the 3D longitudinal acoustic modulus $g\bar{J}^{2/3} + \bar{J}^2\frac{v_s}{k_B T}\Phi''(\bar{J}) = +0.0179 > 0$ remaining locally rank-one stable, before crossing zero for the 3 supercritical runs at $\chi \in \{0.75, 0.80, 0.85\}$, which form full 3D finite-strain phase coexistence ($\chi = 0.75$ exited prior to the iteration cap at $|\nabla E|_\infty = 3.20\times 10^{-8}$; the two deepest coarsening runs at $\chi \in \{0.80, 0.85\}$ stopped at the iteration cap with $|\nabla E|_\infty \in [2.81\times 10^{-5}, 1.69\times 10^{-4}]$ strictly below the homogeneous energy and are plotted as unconverged configurations in Figure~\ref{fig:gpu_thm345}(b); overall $\mathrm{std}(J_{\mathrm{eq}}) \in [6.85, 12.11]$, $J \in [1.36, 93.0]$) whose shear distortion strictly exceeds Theorem~\ref{thm:phase}(1)'s null-Lagrangian floor by $2.819$--$2.884\times$.
+
+\item \textbf{3D heterogeneous composites and exact 3D M\"obius gel (Theorem~\ref{thm:composite}, 6 GPU configurations):}
+Table~\ref{tab:gpu_summary} and Figure~\ref{fig:gpu_thm345}(c) illustrate Theorem~\ref{thm:composite} on the unit cube $\Omega_0 = (0,1)^3$ discretized with a $14^3$ $Q_1$ hexahedral mesh ($\alpha = 1$; six minimal nodal pins remove rigid-body motion on the four free-boundary cubes): all 6 final numerical configurations achieved projected gradient norm $|\nabla E|_\infty \le 8.54\times 10^{-7}$ with $J_{\min} \ge 1.829$. 
+
+The 2 periodic checkerboards exited prior to the iteration cap ($|\nabla E|_\infty \le 5.15\times 10^{-9}$), whereas all 4 free-boundary composite runs reached their 500--1100-iteration L-BFGS cap against the strict $10^{-11}$ gradient tolerance and therefore represent low-gradient final numerical configurations rather than certified equilibria. 
+
+For the 4 free-boundary cubes ($\chi \equiv 0.2$), $g(\bfX)$ is inverted pointwise from $J_{\mathrm{free}}(\bfX)$: starting from a plain affine cube with zero M\"obius initialization, a 3D gel whose continuum target swelling obeys $J_{\mathrm{free}}(\bfX) = c^3|\bfX-\bfX_0|^{-6}$ ($\bfX_0 = (-2,-2,-2) \notin \overline{\Omega_0}$, $c^3 = 4\times 10^4$, continuum target range $2.03$--$23.15$ and discrete quadrature range $2.095$--$22.127$) relaxes to near-zero shear distortion ($\calE_{\mathrm{dist}}/V_0 = 1.72\times 10^{-5}$, Reuss gap $2.49\times 10^{-5}$, only $0.21\%$ of the Reuss--Voigt gap). 
+
+By contrast, a linear $X_3$-gradient with \emph{identical} quadrature mean and variance ($\langle J_{\mathrm{free}}\rangle = 6.5029$, $\mathrm{std} = 2.7992$) pays $17.2\times$ higher shear distortion ($20.6\times$ Reuss gap), a 3D bilayer pays $45.5\times$ higher ($56.2\times$ gap), and a 3D radial core--shell (radius $0.36$) pays $127.0\times$ higher ($321.5\times$ gap, $66.7\%$ of the Reuss--Voigt gap)---where the simulated bilayer and core--shell transition between $J=10$ and $J=3$ across a smoothed $\tanh$ interface of width $0.04$ (below the element size $h = 1/14 \approx 0.071$, which explains why the discrete bilayer target has $\mathrm{std}(J_{\mathrm{free}}) = 3.35$ rather than the sharp-step value $3.50$). 
+
+Finally, on periodic $2\times 2\times 2$ 3D checkerboards---modulus-contrast $(g_1,g_2)=(2\times 10^{-3}, 2\times 10^{-2})$ at $\chi=0.2$ and $\chi$-contrast $(\chi_1,\chi_2)=(0,0.55)$ at $g=8\times 10^{-3}$---both Theorem~\ref{thm:composite}(2) bounds hold strictly, with the $G_{\min}$-split floor beating pointwise Reuss on both checkerboards and the harmonic-mean floor beating pointwise Reuss on the $\chi$-contrast checkerboard (whereas three of the four free-boundary composites fall below the periodic $G_{\min}$-split floor, showing that the weighted floor does not extend to unrestricted free boundaries, since its proof relies on the mean-determinant identity $\langle\det\nabla\bfchi\rangle = \bar{J}$, which holds under periodic, affine Dirichlet, and other mean-volume-preserving traces).
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\caption{Direct 3D finite-strain FP64 GPU final numerical configurations of heterogeneous composite gels on $\Omega_0=(0,1)^3$ ($14^3$ $Q_1$ hex mesh, Theorem~\ref{thm:composite}; all 6 runs achieved $|\nabla E|_\infty \le 8.54\times 10^{-7}$ with $J_{\min} \ge 1.829$; the 2 periodic checkerboards exited prior to the iteration cap at $\le 5.15\times 10^{-9}$, whereas all 4 free-boundary runs reached their 500--1100-iteration cap, and are low-gradient final configurations rather than certified equilibria), contrasting the flat 3D M\"obius target against matched-variance linear gradient, smoothed-$\tanh$ (width $0.04$) 3D bilayer and radial core--shell, and periodic checkerboards (energies in units of $k_B T/v_s$).}
+\label{tab:gpu_summary}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Composite Architecture & BCs & $\langle J_{\mathrm{free}}\rangle \pm \mathrm{std}$ & $\Omega_{\mathrm{Reuss}}/V_0$ & $\Omega_{\mathrm{eq}}/V_0$ & $\Omega_{\mathrm{Voigt}}/V_0$ & $\calE_{\mathrm{dist}}/V_0$ & Rel.\ $\calE_{\mathrm{dist}}$ \\
+\midrule
+3D M\"obius (exact flat) & free & $6.50 \pm 2.80$ & $-0.69328$ & $-0.69326$ & $-0.68145$ & $1.72\times 10^{-5}$ & $1.0\times$ \\
+Linear grad.\ (matched var.) & free & $6.50 \pm 2.80$ & $-0.68203$ & $-0.68152$ & $-0.64419$ & $2.97\times 10^{-4}$ & $17.2\times$ \\
+3D Bilayer & free & $6.50 \pm 3.35$ & $-0.67549$ & $-0.67409$ & $-0.65173$ & $7.83\times 10^{-4}$ & $45.5\times$ \\
+3D Radial core--shell & free & $4.41 \pm 2.50$ & $-0.63801$ & $-0.63002$ & $-0.62603$ & $2.19\times 10^{-3}$ & $127.0\times$ \\
+Checkerboard ($G$-contrast) & per. & $14.70 \pm 7.87$ & $-0.74215$ & $-0.73752$ & $-0.73377$ & $1.66\times 10^{-3}$ & $96.2\times$ \\
+Checkerboard ($\chi$-contrast) & per. & $8.94 \pm 4.87$ & $-0.68511$ & $-0.68030$ & $-0.67555$ & $2.48\times 10^{-3}$ & $143.9\times$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Confrontation with Open-Access Synthetic Polymer-Network Datasets}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig2_thm2_actuation_and_data.pdf}
+\caption{Finite-strain osmotic actuation bounds and confrontation with open-access synthetic polymer-network data. (a)~Homogeneous uniaxial versus isotropic comparison ($\bfF=\mathrm{diag}(1,1,J)$ vs.\ $J^{1/3}\bfI$) at $g = Gv_s/(k_B T) = 10^{-4}$ ($\chi=0$, $\alpha=1$): uniaxial confinement cuts equilibrium swelling $9.77\times$ while preserving $96.25\%$ of the available homogeneous isotropic free-energy decrease (thermodynamic work ceiling). (b)~Model-derived thermodynamic work limits (Theorem~\ref{thm:actuation}(1)) evaluated at the inferred parameters of un-grafted PEG-PU hydrogels \cite{Albers2020} ($n=6$, all $\chi > \frac{1}{2}$): the exact poor-solvent mixing ceiling $W_{\mathrm{mix}}^{\max}(\chi)$ strictly bounds $-\Psi_{\mathrm{iso}}^*$ across all six networks, whereas the good-solvent expression $\frac{k_B T}{v_s}(1-\chi)$ falls below $-\Psi_{\mathrm{iso}}^*$ for PEG1000 ($\chi = 0.628$). (c)~Reported diffusivity $D$ versus solvent viscosity $\eta_s$ across $n=21$ crosslinked silicone/PDMS--solvent pairs compiled in Table~S1 of \cite{LiKolinski2026}, separated by measurement mechanism---poroelastic/swelling ($n=7$), sorption/permeation ($n=10$), and PFG-NMR solvent tracer ($n=4$)---with both full ($6.75\times 10^{-13}\,\mathrm{N}$) and tracer-excluded ($8.45\times 10^{-14}\,\mathrm{N}$) medians of $D\eta_s$ shown ($[D\eta_s]=\mathrm{Pa\,m}^2=\mathrm{N}$; uncrosslinked RTV base excluded).}
+\label{fig:thm2_exp}
+\end{figure}
+
+We confront Theorems~\ref{thm:poroelastic}--\ref{thm:dissipation} with two primary open-access experimental datasets and one open-access literature compilation on synthetic polymer networks (Figure~\ref{fig:thm2_exp}). The sources concern different networks, solvents, and measured quantities. Therefore we treat them separately, and we say for each comparison whether it concerns a theoretical \emph{limit}, an \emph{estimate}, or an empirical \emph{scale}.
+
+\begin{enumerate}[leftmargin=2em,itemsep=3pt]
+\item \textbf{Un-grafted PEG-polyurethane networks in water (Albers et al.\ \cite{Albers2020}, $n=6$, $T=298.15\,\mathrm{K}$, $k_B T/v_s = 137.20\,\mathrm{MPa}$):}
+Using the reported dry densities $\rho_n$, Flory parameters $\chi \in [0.531, 0.628]$, and affine crosslink molecular weights $M_c \in [1335, 11392]\,\mathrm{g/mol}$ ($g = \rho_n v_{s,\mathrm{mol}}/M_c \in [0.00191, 0.01676]$), Table~\ref{tab:exp_pegpu} evaluates Theorem~\ref{thm:actuation}(1)'s model-derived thermodynamic work limits (\emph{limit} for the frozen-$\chi$ Flory--Rehner model conditional on the inferred $(g,\chi)$; no mechanical actuator work was directly measured in \cite{Albers2020}). Because Albers et al.\ inferred $M_c$ (hence $g$) from $Q_{\mathrm{exp}}$ via their $f=3$ affine model rather than independent mechanical rheology, $J_{\mathrm{iso}}^{\mathrm{FR}}$ is reported strictly as a parameter-inversion consistency check (with mean relative offset $+1.70\%$, range $+1.23\%$ to $+2.22\%$, reflecting our $\alpha=1/2$ versus their $f=3$ affine convention), whereas $-\Psi_{\mathrm{iso}}^*$, $W_{\mathrm{uni}}/W_{\mathrm{iso}}$, and $W_{\mathrm{mix}}^{\max}(\chi)$ are exact Theorem~\ref{thm:actuation}(1) thermodynamic work limits for the homogeneous model. 
+
+Notably, because all six PEG-PU gels operate in the slightly poor-solvent regime $\chi > \frac{1}{2}$, the exact finite-$J_*(\chi)$ mixing ceiling $W_{\mathrm{mix}}^{\max}(\chi)$ of \eqref{eq:thm2_Wmixmax} strictly bounds $-\Psi_{\mathrm{iso}}^*$ on all 6 networks ($53.87$--$64.54\,\mathrm{MJ/m}^3$ vs.\ $51.59$--$63.69\,\mathrm{MJ/m}^3$, whereas the good-solvent approximation $\frac{k_B T}{v_s}(1-\chi) = 51.04\,\mathrm{MJ/m}^3$ would underestimate PEG1000). Homogeneous uniaxial confinement preserves $95.8\%$--$97.5\%$ of the available homogeneous isotropic free-energy decrease (thermodynamic work ceiling) across the entire series at $\alpha = 1/2$ (and $\ge 95.3\%$ at $\alpha = 1$, using the undeformed dry-energy normalization $W_{\mathrm{FR}}(\bfI)=0$; no mechanically realized extraction protocol is claimed). 
+
+A separate series of $n=20$ mPEG-grafted networks from the same study ($Q_{\mathrm{vol}} \in [2.58, 8.51]$) is left out here, because dangling chains modify the connectivity of the network.
+
+\item \textbf{PEGDA and polyacrylamide hydrogels under gel-freezing osmometry (Feng et al.\ \cite{FengStyle2024}, $n=5$ hydrogels):}
+Reported drained Young moduli $E_{\mathrm{drained}} \in [16, 932]\,\mathrm{kPa}$ (measured for four of the five hydrogels, not for PEGDA1000) and scattering correlation lengths $\xi \in [2.02, 53.8]\,\mathrm{nm}$ establish the empirical \emph{scale} of drained hydrogel stiffness and mesh size; because $E_{\mathrm{drained}} = 9KG/(3K+G)$ alone does not separate $K/G$ without an independent shear-modulus or Poisson-ratio measurement, these entries provide stiffness scales and conditional permeability estimates ($\kappa \sim \xi^2$ under the standard mesh-scaling assumption) rather than direct measurements of $K/G$.
+
+\item \textbf{Crosslinked PDMS and silicone elastomer--solvent pairs (Li et al.\ \cite{LiKolinski2026}, Table~S1 literature compilation, $n=21$ crosslinked pairs with different methods of measurement; one uncrosslinked base excluded):}
+Checking the eight primary references compiled in Table~S1 of \cite{LiKolinski2026} reveals that the $n=21$ crosslinked silicone/PDMS network--solvent pairs (spanning $417\times$ in solvent viscosity $\eta_s \in [0.23, 96.0]\,\mathrm{cP}$ and $3350\times$ in reported diffusivity $D \in [1.76\times 10^{-12}, 5.9\times 10^{-9}]\,\mathrm{m}^2/\mathrm{s}$; a 22nd entry, uncrosslinked RTV silicone base at $\eta_s = 18000\,\mathrm{cP}$, is excluded) combine distinct transport mechanisms rather than a uniform cooperative-diffusivity series, with product units $[D\eta_s] = (\mathrm{m}^2/\mathrm{s})(\mathrm{Pa\,s}) = \mathrm{Pa\,m}^2 = \mathrm{N}$: \emph{poroelastic indentation and swelling-induced deformation} ($n=7$; median $D\eta_s = 1.01\times 10^{-12}\,\mathrm{N}$, range $[1.33\times 10^{-13}, 1.36\times 10^{-12}]\,\mathrm{N}$), \emph{gravimetric sorption} ($n=9$; median $4.90\times 10^{-14}\,\mathrm{N}$) and \emph{microfluidic permeation} ($n=1$; $7.57\times 10^{-13}\,\mathrm{N}$), and \emph{PFG-NMR solvent self-/tracer diffusion} ($n=4$: MEK, DEK, TEGDME, PEGDME; median $8.30\times 10^{-13}\,\mathrm{N}$), which probes molecular tracer diffusion rather than collective poroelastic transport. 
+
+Across the full $n=21$ compilation, $D\eta_s$ spans $[1.36\times 10^{-14}, 1.36\times 10^{-12}]\,\mathrm{N}$ with median $6.75\times 10^{-13}\,\mathrm{N}$; excluding the four PFG-NMR tracer rows shifts the $n=17$ sensitivity median nearly eightfold to $8.45\times 10^{-14}\,\mathrm{N}$ (Figure~\ref{fig:thm2_exp}(c)). 
+
+We therefore treat this compilation strictly as an empirical diffusivity--viscosity transport-scale sensitivity check across literature methods: although linear cooperative diffusion links $D\eta_s = \kappa M$, scaling $(\kappa, M) \mapsto (a\kappa, M/a)$ leaves $D\eta_s$ invariant while multiplying $\kappa/\eta_s$ by $a$, and finite-strain $\bfC^{-1}$ introduces additional geometric dependence; consequently, $D\eta_s$ alone does not separately identify $\kappa/\eta_s$ or the mobility ceiling $M_{\max}$ entering Theorem~\ref{thm:dissipation} without independent modulus, permeability, and deformation measurements.
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\caption{Confrontation of Theorem~\ref{thm:actuation}(1) with primary un-grafted PEG-polyurethane hydrogel swelling data \cite{Albers2020} ($n=6$, $T=298.15\,\mathrm{K}$, $k_B T/v_s = 137.20\,\mathrm{MPa}$, affine $\alpha=1/2$; Flory--Rehner thermodynamic \emph{limit}). Because $M_c$ (hence $g$) was inferred from $Q_{\mathrm{exp}}$ in \cite{Albers2020}, $J_{\mathrm{iso}}^{\mathrm{FR}}$ serves as a parameter-inversion consistency check, whereas $-\Psi_{\mathrm{iso}}^*$, $W_{\mathrm{uni}}/W_{\mathrm{iso}}$, and $W_{\mathrm{mix}}^{\max}(\chi)$ are exact Theorem~\ref{thm:actuation}(1) thermodynamic work limits.}
+\label{tab:exp_pegpu}
+\small
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Sample & $Q_{\mathrm{exp}}$ & $\chi$ & $g$ ($10^{-3}$) & $J_{\mathrm{iso}}^{\mathrm{FR}}$ & $-\Psi_{\mathrm{iso}}^*$ ($\mathrm{MJ/m}^3$) & $W_{\mathrm{uni}}/W_{\mathrm{iso}}$ & $W_{\mathrm{mix}}^{\max}(\chi)$ ($\mathrm{MJ/m}^3$) \\
+\midrule
+PEG1000  & $2.50 \pm 0.11$ & $0.628$ & $16.76$ & $2.56$ & $51.59$ & $95.8\%$ & $53.87$ \\
+PEG2000  & $3.45 \pm 0.20$ & $0.582$ & $6.22$  & $3.51$ & $57.24$ & $96.8\%$ & $58.58$ \\
+PEG4000  & $4.40 \pm 0.10$ & $0.555$ & $3.46$  & $4.49$ & $60.58$ & $97.2\%$ & $61.63$ \\
+PEG6000  & $4.92 \pm 0.23$ & $0.546$ & $2.74$  & $4.98$ & $61.75$ & $97.3\%$ & $62.70$ \\
+PEG10000 & $5.32 \pm 0.05$ & $0.539$ & $2.35$  & $5.41$ & $62.64$ & $97.4\%$ & $63.55$ \\
+PEG20000 & $5.93 \pm 0.14$ & $0.531$ & $1.91$  & $6.02$ & $63.69$ & $97.5\%$ & $64.54$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+\section{Physical Implications and Open Questions}
+\label{sec:discussion}
+
+Together, Theorems~\ref{thm:poroelastic}--\ref{thm:composite} establish a unified geometric picture of three-dimensional polymer gel physics. In linear kinetics (Theorem~\ref{thm:poroelastic}), 3D conformal rigidity on connected Lipschitz domains compresses all $O(1/K)$ critical slowing down into four slow modes driven by inverse-Laplacian images of affine pressure forcing $\calP_1$, which explains both why high-order shape distortions ($\ell \ge 2$) avoid $O(1/K)$ critical slowing down and relax orders of magnitude faster than volume breathing---because their shear stiffness $c_D(B_1,\ell) > 0$ is strictly positive (even though $c_D(B_1,2) = 4/57$ lies $19\times$ below the longitudinal shear coefficient $4/3$, keeping the quadrupole mode much softer than a clamped longitudinal wave)---and why clamping even a small positive-area boundary patch destroys $O(1/K)$ critical slowing down completely. 
+
+In nonlinear actuation (Theorems~\ref{thm:actuation}--\ref{thm:dissipation}), the same Saint-Venant torsional rigidity $\calT(\Omega_0)$ that bounds the constant-forcing breathing Rayleigh quotient $\calT(\Omega_0)/(\kappa_D K|\Omega_0|) \le \tau_1^{\mathrm{free}}(\Omega_0)$ also governs the finite-time viscous dissipation floor, inverting the classical isoperimetric hierarchy so that, among all-permeable bodies ($\Gamma_{\mathrm{perm}} = \partial\Omega_0$), spheres maximize the Dirichlet relaxation-time bound $1/(\kappa_D K\lambda_1^D(\Omega))$ (attaining the fixed-volume Faber--Krahn ceiling $R_{\mathrm{eq}}^2/(\pi^2\kappa_D K)$) and the constant-forcing breathing quotient (and are conjectured in Open Question~\ref{oq:isoperimetric} to maximize $\tau_1^{\mathrm{free}}(\Omega)$ for all $K/G > 0$ and in the scaled limit $K/G \to 0^+$) yet minimize the peak actuation power ceiling at fixed volume and stroke parameters. 
+
+Finally, in nonlinear equilibrium (Theorems~\ref{thm:phase}--\ref{thm:composite} and Corollary~\ref{cor:relax_gap}), the null-Lagrangian determinant constraint $\langle\det\nabla\bfchi\rangle = \det\langle\nabla\bfchi\rangle$ and Reshetnyak's 3D Liouville rigidity demonstrate that three-dimensional kinematic compatibility globally stabilizes homogeneous gels deep inside the 1D spinodal, opens a strictly positive 3D relaxation gap wherever $\Phi^{**}(\bar{J}) < \Phi(\bar{J})$, and enforces strictly positive total Reuss frustration on every 3D composite gel whose preferred swelling lies outside the flat M\"obius family.
+
+\paragraph{Scope of the theorems.}
+We separate what is proved from what holds only in a certain regime and from what is open.
+(i) In Theorem~\ref{thm:poroelastic}, our Faber--Krahn ceiling $\tau_1^{\mathrm{free}}(\Omega) \le R_{\mathrm{eq}}^2/(\pi^2 \kappa_D K)$ holds for all bounded open 3D sets and all $K/G > 0$, while P\'olya's inequality $\calT(\Omega)/|\Omega| \le R_{\mathrm{eq}}^2/15$ bounds the constant-forcing Rayleigh quotient $\calT(\Omega)/|\Omega| \le \lambda_{\max}(\calM_{\calP_1}(\Omega))$; on connected bounded Lipschitz domains, Theorem~\ref{thm:poroelastic}(2a) further identifies $\lim_{K/G\to 0^+}\kappa_D K\,\tau_1^{\mathrm{free}}(\Omega) = \lambda_{\max}(\calM_{\calP_1}(\Omega))$. Because $1$ is an eigenvector of $\calM_{\calP_1}(\Omega)$ if and only if the torsion-weighted centroid coincides with the geometric centroid, $\int_\Omega (\bfx - \bar{\bfx})w_{\mathrm{tor}}(\bfx)\dd x = \mathbf{0}$ (which fails, for instance, on a hemisphere), $\lambda_{\max}(\calM_{\calP_1}(\Omega))$ strictly exceeds $\calT(\Omega)/|\Omega|$ whenever this centroid condition fails; consequently, both the critical-limit inequality $\lambda_{\max}(\calM_{\calP_1}(\Omega)) \le R_{\mathrm{eq}}^2/15$ and the all-$K/G>0$ sphere-maximality inequality $\tau_1^{\mathrm{free}}(\Omega) \le \tau_1^{\mathrm{free}}(B_{R_{\mathrm{eq}}})$ are stated explicitly as Open Question~\ref{oq:isoperimetric}, supported by small-positive-ratio ($K/G \ge 10^{-4}$) numerical evidence across 27 nominal equal-volume 3D shapes (213 shape--parameter cases, comprising 597 underlying eigenvalue solves: axisymmetric sweep over $m \le 2$ plus 3 full 3D non-axisymmetric shapes; clamping runs in $m = 0$).
+(ii) The strict free-versus-clamped relaxation crossover $\omega_1^{\mathrm{clamped}} > \kappa_D M \lambda_1^D > \omega_1^{\mathrm{free}}$ holds on any connected bounded open set (and componentwise on any finite disjoint union of bounded open sets) with solvent-permeable walls ($p|_{\partial\Omega}=0$); an impermeable clamped wall ($\partial_n p = 0$) reduces the mixed Laplacian eigenvalue and can slow relaxation relative to an all-permeable free body at large $K/G$.
+(iii) Theorem~\ref{thm:phase} establishes global suppression of bulk phase separation as an energy-minimizing state under periodic or affine boundary conditions at prescribed $\bar{J} > 1$ for $\chi \le \chi_{\mathrm{supp}}$; it does not rule out free-boundary volume phase transitions or surface creasing at either $\chi \le \chi_{\mathrm{supp}}$ or $\chi > \chi_{\mathrm{supp}}$.
+(iv) All physical modeling and experimental confrontations pertain strictly to synthetic polymer networks (PAAm, PEGDA, PEG-PU, PDMS/silicone) within continuum poroelasticity and Flory--Rehner chemo-mechanics.
+
+\paragraph{Open questions.}
+We conclude with three concrete open problems suggested directly by our analysis:
+
+\begin{openquestion}[Isoperimetric Conjecture for Critical and Finite-$K/G$ Free Poroelastic Relaxation]
+\label{oq:isoperimetric}
+Theorem~\ref{thm:poroelastic}(1c) proves the shape-independent Faber--Krahn ceiling $\tau_1^{\mathrm{free}}(\Omega) \le R_{\mathrm{eq}}^2/(\pi^2\kappa_D K)$ for all $K/G > 0$ and the constant-forcing P\'olya inequality $\calT(\Omega)/|\Omega| \le R_{\mathrm{eq}}^2/15$, while our 213 shape--parameter cases (597 underlying eigenvalue solves) across 27 convex, non-convex, non-axisymmetric, and multiply connected nominal equal-volume 3D shapes satisfy $\tau_1^{\mathrm{free}}(\Omega) \le \tau_1^{\mathrm{free}}(B_{R_{\mathrm{eq}}})$ across all tested $K/G \ge 10^{-4}$. Because $\lambda_{\max}(\calM_{\calP_1}(\Omega))$ strictly exceeds $\calT(\Omega)/|\Omega|$ whenever the torsion-weighted centroid fails to coincide with the geometric centroid (for instance, on a hemisphere), does the sharp isoperimetric inequality $\lambda_{\max}(\calM_{\calP_1}(\Omega)) \le R_{\mathrm{eq}}^2/15$ hold in the $K/G \to 0^+$ limit---and more generally does $\tau_1^{\mathrm{free}}(\Omega) \le \tau_1^{\mathrm{free}}(B_{R_{\mathrm{eq}}})$ hold for every bounded open $\Omega \subset \R^3$ and every finite $K/G \in (0,\infty)$?
+\end{openquestion}
+
+\begin{openquestion}[Sharp Optimal Constant in Confined 3D Swelling Distortion]
+\label{oq:confined}
+Theorem~\ref{thm:actuation}(3) establishes the asymptotically sharp scaling $\frac{1}{V_0}\int_{\Omega_0}|\partial_3\chi_3|^2\dd V_0 \ge c_*\langle J\rangle^4/\langle J^2\rangle$ with proved constant $c_* \ge \pi^2/16 \approx 0.6169$ (sharpening to $\pi^2/12 \approx 0.8225$ for uniform $J$). What is the exact supremum of admissible constants $c_*$ over all orientation-preserving injective $W^{1,3}$ maps of a laterally confined 3D slab (both in the geometric class $J > 0$ a.e.\ and under the physical swelling constraint $J > 1$ a.e.)?
+\end{openquestion}
+
+\begin{openquestion}[Exact Magnitude and Microstructure of the 3D Coexistence Relaxation Gap Above $\chi_{\mathrm{supp}}$]
+\label{oq:coexistence}
+Corollary~\ref{cor:relax_gap} proves that whenever $\Phi^{**}(\bar{J}) < \Phi(\bar{J})$ (for $\chi > \chi_{\mathrm{supp}}$), the 3D quasiconvex envelope $W_{\mathrm{FR}}^{\mathrm{qc}}(\bar{J}^{1/3}\bfI)$ lies strictly above the lower bound $\frac{3G}{2}(\bar{J}^{2/3}-1) + \Phi^{**}(\bar{J})$ of Theorem~\ref{thm:phase}(3). What is the exact magnitude, asymptotic scaling in $G$, and optimal microstructure (rank-one laminates versus non-laminate 3D phase mixtures) of this strictly positive 3D elastic relaxation gap?
+\end{openquestion}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\appendix
+\section{Proofs}
+\label{app:proofs}
+
+\subsection{Proof of Theorem~\ref{thm:poroelastic}}
+\label{app:thm1}
+
+\begin{proof}
+We proceed in seven numbered steps.
+
+\textbf{Step 1.1 (Hilbert-space construction and upper bound on $Q_\Omega[p]$).}
+Let $Y := L^2(\Omega;\R^{3\times 3}_{\mathrm{sym},0}) \times L^2(\Omega)$ equipped with the inner product $\langle(\mathbf{e}_1,d_1),(\mathbf{e}_2,d_2)\rangle_a := \int_\Omega (2G\,\mathbf{e}_1:\mathbf{e}_2 + K d_1 d_2)\dd x$, and let $E := \{(\bfeps_D(\bfu),\nabla\cdot\bfu) : \bfu \in H^1(\Omega;\R^3)\} \subset Y$ with closure $\overline{E}$ in $Y$. For every $p \in L^2(\Omega)$ and $(\mathbf{e},d) \in \overline{E}$, completing the square in $d$ yields
+\[
+2\int_\Omega p\,d\dd x - \big(2G\|\mathbf{e}\|_2^2 + K\|d\|_2^2\big) \le 2\int_\Omega p\,d\dd x - K\|d\|_2^2 = \frac{1}{K}\|p\|_2^2 - K\Big\|d - \frac{p}{K}\Big\|_2^2 \le \frac{1}{K}\|p\|_2^2.
+\]
+Hence $Q_\Omega[p] \le \frac{1}{K}\|p\|_2^2$ on every bounded open $\Omega \subset \R^3$ without invoking Korn's inequality. By the Riesz representation theorem on the Hilbert space $\overline{E}$ \cite{ReedSimon1980}, for each $p \in L^2(\Omega)$ there is a unique $(\mathbf{e}_p,d_p) \in \overline{E}$ such that $\langle(\mathbf{e}_p,d_p),(\mathbf{e},d)\rangle_a = \int_\Omega p\,d\dd x$ for all $(\mathbf{e},d)\in\overline{E}$. Setting $\calS_\Omega p := d_p$ defines a bounded, self-adjoint linear operator on $L^2(\Omega)$ satisfying $\langle p, \calS_\Omega p\rangle_{L^2} = \|(\mathbf{e}_p,d_p)\|_a^2 = Q_\Omega[p]$.
+
+\textbf{Step 1.2 (Exact $H_0^2(\Omega)$ harmonic splitting — Proof of Part 1(a)).}
+For any $\psi \in C_c^\infty(\Omega)$, extending $\psi$ by $0$ to $\R^3$ and applying Plancherel's theorem \cite{LiebLoss2001} yields $\|\nabla^2\psi\|_{L^2(\Omega)}^2 = \|\nabla^2\psi\|_{L^2(\R^3)}^2 = \|\Delta\psi\|_{L^2(\R^3)}^2 = \|\Delta\psi\|_{L^2(\Omega)}^2$. By density of $C_c^\infty(\Omega)$ in $H_0^2(\Omega)$ and Poincar\'e's inequality on bounded $\Omega$, $\Delta : H_0^2(\Omega) \to L^2(\Omega)$ is bounded below and thus has closed range $\Delta(H_0^2(\Omega))$. Its $L^2$-orthogonal complement is $\{h\in L^2(\Omega) : \int_\Omega h\,\Delta\psi\dd x = 0\ \forall\psi\in C_c^\infty(\Omega)\} = \calH(\Omega)$, so $\Delta(H_0^2(\Omega)) = \calH(\Omega)^\perp$.
+
+Decompose $p = p_{\mathrm{harm}} + p_\perp$ with $p_{\mathrm{harm}} \in \calH(\Omega)$ and $p_\perp \in \calH(\Omega)^\perp$. Pick the unique $\psi \in H_0^2(\Omega)$ with $\Delta\psi = p_\perp$ and set $\bfu_\perp := \frac{1}{M}\nabla\psi \in H_0^1(\Omega;\R^3)$. For $\psi_n \in C_c^\infty(\Omega)$ converging to $\psi$ in $H_0^2(\Omega)$ and any $\bfw \in H^1(\Omega;\R^3)$, integration by parts with zero boundary terms gives
+\[
+\int_\Omega 2G\,\bfeps(\nabla\psi_n):\bfeps(\bfw)\dd x = 2G\int_\Omega (\partial_i\partial_j\psi_n)\partial_i w_j\dd x = 2G\int_\Omega (\Delta\psi_n)(\nabla\cdot\bfw)\dd x.
+\]
+Passing to $n \to \infty$ and subtracting $\frac{2}{3}G\int_\Omega (\Delta\psi)(\nabla\cdot\bfw)\dd x$ yields $a(\bfu_\perp,\bfw) = \frac{1}{M}(K+\frac{4}{3}G)\int_\Omega p_\perp(\nabla\cdot\bfw)\dd x = \int_\Omega p_\perp(\nabla\cdot\bfw)\dd x$ for all $\bfw \in H^1(\Omega;\R^3)$. Thus $(\bfeps_D(\bfu_\perp),\nabla\cdot\bfu_\perp) \in E$ is the exact Riesz representer for $p_\perp$, giving $\calS_\Omega p_\perp = \frac{1}{M}p_\perp$. Since $p_{\mathrm{harm}} \perp p_\perp$, $\langle p_{\mathrm{harm}},\calS_\Omega p_\perp\rangle = \frac{1}{M}\langle p_{\mathrm{harm}},p_\perp\rangle = 0$, proving \eqref{eq:thm1_split}.
+
+\textbf{Step 1.3 (Zero-convexity Newtonian-potential Plancherel lower bound — Proof of Part 1(b)).}
+Given $p \in L^2(\Omega)$, decompose $p = p_1 + \tilde{p}$ with $p_1 := \Pi_{\calP_1} p = c_0 + \mathbf{c}\cdot\bfx$ and $\tilde{p} := p - p_1 \perp \calP_1(\Omega)$. Define the explicit Conformal-Killing field $\bfv_1 \in C^\infty(\overline{\Omega};\R^3) \subset H^1(\Omega;\R^3)$ by
+\begin{equation}
+\bfv_1(\bfx) := \frac{c_0}{3K}\bfx + \frac{1}{3K}\left((\mathbf{c}\cdot\bfx)\bfx - \frac{1}{2}|\bfx|^2\mathbf{c}\right).
+\label{eq:CK_trial}
+\end{equation}
+Direct differentiation gives $\bfeps_D(\bfv_1) \equiv \mathbf{0}$ and $\nabla\cdot\bfv_1 = \frac{1}{K}p_1$. Next, extend $\tilde{p}$ by $0$ outside $\Omega$ ($\tilde{p}\mathbf{1}_\Omega \in L^2(\R^3)$ with compact support) and let $\phi(\bfx) := -\frac{1}{4\pi}\int_\Omega \frac{\tilde{p}(\bfy)}{|\bfx-\bfy|}\dd y$ be its 3D Newtonian potential solving $\Delta\phi = \tilde{p}\mathbf{1}_\Omega$ in $\mathcal{S}'(\R^3)$. By the Hardy--Littlewood--Sobolev inequality \cite{LiebLoss2001}, $\nabla\phi \in L^6(\R^3;\R^3) \subset L^2(\Omega;\R^3)$; by Plancherel's theorem on $\R^3$, $\nabla^2\phi \in L^2(\R^3;\R^{3\times 3})$ and
+\[
+\int_\Omega |\nabla^2\phi|^2\dd x \le \int_{\R^3} |\nabla^2\phi|^2\dd x = \int_{\R^3} (\Delta\phi)^2\dd x = \int_\Omega \tilde{p}^2\dd x.
+\]
+Hence $\bfu_{\mathrm{trial}} := \bfv_1 + \frac{1}{M}\nabla\phi \in H^1(\Omega;\R^3)$ is admissible. Using $\bfeps_D(\bfv_1)\equiv\mathbf{0}$ and $\int_\Omega p_1\tilde{p}\dd x = 0$,
+\begin{align*}
+\int_\Omega |\bfeps_D(\bfu_{\mathrm{trial}})|^2\dd x &= \frac{1}{M^2}\left(\int_\Omega |\nabla^2\phi|^2\dd x - \frac{1}{3}\int_\Omega \tilde{p}^2\dd x\right) \le \frac{2}{3M^2}\|\tilde{p}\|_2^2, \\
+\int_\Omega K(\nabla\cdot\bfu_{\mathrm{trial}})^2\dd x &= \frac{1}{K}\|p_1\|_2^2 + \frac{K}{M^2}\|\tilde{p}\|_2^2,
+\end{align*}
+so $a(\bfu_{\mathrm{trial}},\bfu_{\mathrm{trial}}) \le \frac{1}{K}\|p_1\|_2^2 + \frac{1}{M}\|\tilde{p}\|_2^2 = \int_\Omega p(\nabla\cdot\bfu_{\mathrm{trial}})\dd x$. Substituting $\bfu_{\mathrm{trial}}$ into \eqref{eq:Q_def} gives
+\[
+Q_\Omega[p] \ge \frac{1}{K}\|p_1\|_2^2 + \frac{1}{M}\|\tilde{p}\|_2^2 = \frac{1}{M}\|p\|_2^2 + \frac{4G}{3KM}\|\Pi_{\calP_1}p\|_2^2,
+\]
+proving \eqref{eq:thm1_sandwich} (and strict positive-definiteness of $\calS_\Omega$).
+
+\textbf{Step 1.4 (Universal relaxation-time brackets — Proof of Part 1(c)).}
+From $Q_\Omega[p] \le \frac{1}{K}\|p\|_2^2$, $\omega_1^{\mathrm{free}}(\Omega) \ge \kappa_D K\lambda_1^D(\Omega) \ge \kappa_D K\lambda_1^D(B_{R_{\mathrm{eq}}}) = \pi^2\kappa_D K/R_{\mathrm{eq}}^2$ by the Faber--Krahn inequality \cite{Krahn1925,Henrot2006}, yielding the upper bounds in \eqref{eq:thm1_tau_bracket}. Testing \eqref{eq:omega1_def} with a nonnegative principal Dirichlet eigenfunction $u_1 \in H_0^1(\Omega)\setminus\{0\}$ ($u_1 \ge 0$ a.e., which always exists since $u \mapsto |u|$ preserves $H_0^1$ and Dirichlet energy, ensuring $\int_\Omega u_1\dd x > 0$ even if $\Omega$ is disconnected) gives $\gamma_{\calP_1}(\Omega) \ge \frac{(\int_\Omega u_1)^2}{|\Omega|\|u_1\|_2^2} > 0$, and \eqref{eq:thm1_sandwich} yields \eqref{eq:thm1_omega_upper}. Finally, for any $\psi \in \calP_1(\Omega)\setminus\{0\}$, set $w_\psi := (-\Delta_D)^{-1}\psi \in H_0^1(\Omega)\setminus\{0\}$. Then $\|\nabla w_\psi\|_2^2 = \langle w_\psi,\psi\rangle_{L^2} = \langle\psi,(-\Delta_D)^{-1}\psi\rangle$, while \eqref{eq:thm1_sandwich} gives $Q_\Omega[w_\psi] \ge \frac{1}{K}\|\Pi_{\calP_1} w_\psi\|_2^2 \ge \frac{1}{K}\frac{\langle w_\psi,\psi\rangle^2}{\|\psi\|_2^2}$. Hence $\tau_1^{\mathrm{free}}(\Omega) \ge \frac{Q_\Omega[w_\psi]}{\kappa_D\|\nabla w_\psi\|_2^2} \ge \frac{1}{\kappa_D K}\frac{\langle\psi,(-\Delta_D)^{-1}\psi\rangle}{\|\psi\|_2^2}$. Maximizing over $\psi\in\calP_1(\Omega)\setminus\{0\}$ gives $\lambda_{\max}(\calM_{\calP_1}(\Omega))/(\kappa_D K)$; setting $\psi \equiv 1$ gives $\calT(\Omega)/(\kappa_D K|\Omega|)$, and P\'olya's isoperimetric inequality \cite{Polya1948,PolyaSzego1951} bounds $\calT(\Omega)/|\Omega| \le R_{\mathrm{eq}}^2/15$. Suppose that equality holds. Let $w\in H_0^1(\Omega)$ be the solution of $-\Delta w=1$, extended by zero, and let $w^*$ be its Schwarz symmetrization. Symmetrization preserves the integral and does not increase the Dirichlet integral. So equality implies that $w^*$ attains the supremum $\calT(B_{R_{\mathrm{eq}}})$ and that the two Dirichlet integrals are equal. Hence $w^*$ is a multiple of the corresponding solution in the ball, whose gradient vanishes only at the center. By a theorem of Brothers and Ziemer \cite{BrothersZiemer1988}, $w$ is then a translate of $w^*$. Since $w>0$ in $\Omega$, the set $\Omega$ agrees with a ball $B$ up to a set of measure zero, and $\Omega\subset B$ because $\Omega$ is open. The translate of $w^*$ is positive in $B$ and belongs to $H_0^1(\Omega)$, so $B\setminus\Omega$ has capacity zero. Conversely, removing a relatively closed set of capacity zero from a ball changes neither $H_0^1$ nor $\calT$.
+
+\textbf{Step 1.5 (Rigid-shape 4-mode limit — Proof of Part 2(a)).}
+On a connected bounded Lipschitz domain $\Omega \subset \R^3$, the trace-free Korn inequality \cite{Reshetnyak1970,Dain2006} gives $\|\bfu\|_{H^1(\Omega)} \le C_1(\|\bfeps_D(\bfu)\|_{L^2(\Omega)} + \|\bfu\|_{L^2(\Omega)})$ for all $\bfu \in H^1(\Omega;\R^3)$, where $\ker\bfeps_D$ is the 10-dimensional 3D Conformal-Killing Lie algebra with $\nabla\cdot(\ker\bfeps_D) = \calP_1(\Omega)$. By Rellich--Kondrachov compactness of $H^1(\Omega)\hookrightarrow L^2(\Omega)$, a standard contradiction argument on the $H^1$-orthogonal complement $(\ker\bfeps_D)^\perp$ eliminates the $L^2$ term and yields the quotient estimate $\inf_{\bfv \in \ker\bfeps_D}\|\bfu - \bfv\|_{H^1(\Omega)} \le C_{\mathrm{CK}}(\Omega)\|\bfeps_D(\bfu)\|_{L^2(\Omega)}$ for all $\bfu \in H^1(\Omega;\R^3)$. For any $\tilde{p} \in \calP_1(\Omega)^\perp$ and $\bfu \in H^1(\Omega;\R^3)$, choosing the minimizing $\bfv \in \ker\bfeps_D$ gives
+\[
+\left|\int_\Omega \tilde{p}(\nabla\cdot\bfu)\dd x\right| = \left|\int_\Omega \tilde{p}\,\nabla\cdot(\bfu-\bfv)\dd x\right| \le \sqrt{3}\,C_{\mathrm{CK}}(\Omega)\|\tilde{p}\|_2\|\bfeps_D(\bfu)\|_2,
+\]
+whence $Q_\Omega[\tilde{p}] \le \frac{3C_{\mathrm{CK}}(\Omega)^2}{2G}\|\tilde{p}\|_2^2$. Because $\bfI - K\calS_\Omega \ge 0$ (Step 1.1) and $\langle p_1,(\bfI - K\calS_\Omega)p_1\rangle = 0$ for all $p_1 \in \calP_1(\Omega)$ (Part 1(b)), we have $K\calS_\Omega p_1 = p_1$ identically on $\calP_1(\Omega)$. By self-adjointness, $K\calS_\Omega$ leaves $\calP_1(\Omega)^\perp$ invariant, so for every $p = p_1 + \tilde{p}$,
+\[
+0 \;\le\; \langle p, (K\calS_\Omega - \Pi_{\calP_1})p\rangle = K Q_\Omega[\tilde{p}] \;\le\; \frac{3 C_{\mathrm{CK}}(\Omega)^2}{2}\,\frac{K}{G}\,\|p\|_2^2,
+\]
+proving $\|K\calS_\Omega - \Pi_{\calP_1}\|_{\mathcal{L}(L^2(\Omega))} = O(K/G)$. Consequently, the compact self-adjoint operators
+\[
+(-\Delta_D)^{-1/2}(K\calS_\Omega)(-\Delta_D)^{-1/2} \;\longrightarrow\; (-\Delta_D)^{-1/2}\Pi_{\calP_1}(-\Delta_D)^{-1/2}
+\]
+in operator norm at rate $O(K/G)$, where the limit operator's non-zero eigenvalues coincide (counting multiplicity) with the four positive eigenvalues of $\calM_{\calP_1}(\Omega) = \Pi_{\calP_1}(-\Delta_D)^{-1}\Pi_{\calP_1}|_{\calP_1}$. Weyl's spectral perturbation theorem \cite{Kato1995,ReedSimon1980} yields \eqref{eq:thm1_4mode}.
+
+\textbf{Step 1.6 (Partial-clamping unique continuation and strict permeable-wall crossover — Proof of Parts 2(b)--(c)).}
+Let $\bfv(\bfx) = \mathbf{a} + \boldsymbol{\omega}\times\bfx + \lambda\bfx + 2(\mathbf{b}\cdot\bfx)\bfx - |\bfx|^2\mathbf{b} \in \ker\bfeps_D$ vanish $\mathcal{H}^2$-a.e.\ on a measurable patch $\Gamma_D \subset \partial\Omega$ with $\mathcal{H}^2(\Gamma_D) > 0$. Removing the $\mathcal{H}^2$-null trace-exceptional set gives a subset $\Gamma_D' \subset \Gamma_D$ of equal positive measure on which the smooth polynomial $\bfv$ vanishes pointwise. Since $\partial\Omega$ is locally a Lipschitz graph in some coordinate chart $\Phi(s_1,s_2) = (s_1,s_2,g(s_1,s_2))$ (in rotated chart coordinates) covering a positive-measure portion of $\Gamma_D'$, the preimage $E := \Phi^{-1}(\Gamma_D') \subset \R^2$ has positive 2D Lebesgue measure. 
+
+By Rademacher's theorem and the Lebesgue density theorem \cite{EvansGariepy2015}, there exists $\mathbf{s}_0 \in E$ where $g$ is differentiable and $E$ has 2D density $1$. Thus there exist sequences $\mathbf{s}_n^{(1)},\mathbf{s}_n^{(2)} \in E\setminus\{\mathbf{s}_0\}$ converging to $\mathbf{s}_0$ along two linearly independent directions $\mathbf{e}_1,\mathbf{e}_2 \in \R^2$ (as unit secant limits). Evaluating $\bfv(\Phi(\mathbf{s}_n^{(j)})) = \mathbf{0}$ and passing to the limit yields $\bfv(\bfx_0) = \mathbf{0}$ at $\bfx_0 := \Phi(\mathbf{s}_0)$ and $D\bfv(\bfx_0)\,\boldsymbol{\tau}_j = \mathbf{0}$ along the two linearly independent tangent vectors $\boldsymbol{\tau}_j := D\Phi(\mathbf{s}_0)\mathbf{e}_j$ ($j=1,2$). Translating and rotating coordinates so that $\bfx_0 = \mathbf{0}$ and $\mathrm{span}\{\boldsymbol{\tau}_1,\boldsymbol{\tau}_2\} = \{x_3 = 0\}$ gives $\partial_1\bfv(\mathbf{0}) = \partial_2\bfv(\mathbf{0}) = \mathbf{0}$. 
+
+From $\bfeps_D(\bfv)(\mathbf{0}) = \mathbf{0}$, $\varepsilon_{D,11}(\mathbf{0}) = -\frac{1}{3}\partial_3 v_3(\mathbf{0}) = 0$ gives $\partial_3 v_3(\mathbf{0}) = 0$, while $\varepsilon_{D,13}(\mathbf{0}) = \frac{1}{2}\partial_3 v_1(\mathbf{0}) = 0$ and $\varepsilon_{D,23}(\mathbf{0}) = \frac{1}{2}\partial_3 v_2(\mathbf{0}) = 0$ give $D\bfv(\mathbf{0}) = \mathbf{0}$. Together with $\bfv(\mathbf{0}) = \mathbf{0}$, this forces $\mathbf{a} = \boldsymbol{\omega} = \mathbf{0}$ and $\lambda = 0$. The remaining quadratic field satisfies the exact norm identity $|2(\mathbf{b}\cdot\bfx)\bfx - |\bfx|^2\mathbf{b}|^2 = |\bfx|^4|\mathbf{b}|^2$, i.e., $|\bfv(\bfx)| = |\mathbf{b}|\,|\bfx|^2$; evaluating at any single distinct point $\bfx \in \Gamma_D'\setminus\{\mathbf{0}\}$ immediately forces $\mathbf{b} = \mathbf{0}$ and $\bfv \equiv \mathbf{0}$.
+
+To deduce coercivity $\|\nabla\bfu\|_2^2 \le c_0^{-1}\|\bfeps_D(\bfu)\|_2^2$ on $H^1_{\Gamma_D}(\Omega;\R^3)$, argue by contradiction: if not, there exists $\bfu_n \in H^1_{\Gamma_D}$ with $\|\bfu_n\|_{H^1} = 1$ (equivalently normalized in $\|\nabla\bfu_n\|_2$ using Poincar\'e--Friedrichs on $H^1_{\Gamma_D}$) and $\|\bfeps_D(\bfu_n)\|_2 \to 0$. Passing to a subsequence converging weakly in $H^1_{\Gamma_D}$ and strongly in $L^2(\Omega)$ to some $\bfu \in H^1_{\Gamma_D}$ gives $\bfeps_D(\bfu) = \mathbf{0}$, hence $\bfu = \mathbf{0}$. By the trace-free Korn inequality, there exist $\bfv_n \in \ker\bfeps_D$ with $\|\bfu_n - \bfv_n\|_{H^1} \le C_{\mathrm{CK}}\|\bfeps_D(\bfu_n)\|_2 \to 0$; then $\|\bfv_n\|_{L^2} \le \|\bfu_n\|_{L^2} + \|\bfu_n - \bfv_n\|_{L^2} \to 0$, and because $\ker\bfeps_D$ is finite-dimensional, $\|\bfv_n\|_{H^1} \to 0$, forcing $\|\bfu_n\|_{H^1} \to 0$, a contradiction. Thus $2\|\bfeps_D(\bfu)\|_2^2 \ge c_{\mathrm{CK}}\|\nabla\cdot\bfu\|_2^2$ with $c_{\mathrm{CK}} := \frac{2}{3}c_0 > 0$, so $a(\bfu,\bfu) \ge (K + c_{\mathrm{CK}}G)\|\nabla\cdot\bfu\|_2^2$, yielding $Q_\Omega^{\Gamma_D}[p] \le (K+c_{\mathrm{CK}}G)^{-1}\|p\|_2^2$ and \eqref{eq:thm1_partial_clamp} (with $\lambda_1^{\mathrm{mix}}(\Omega,\Gamma_{\mathrm{perm}}) > 0$ by Poincar\'e--Friedrichs since $\mathcal{H}^2(\Gamma_{\mathrm{perm}}) > 0$).
+
+For Part 2(c) ($\Omega$ connected bounded open, $\Gamma_D = \partial\Omega$, $p|_{\partial\Omega}=0$), every $\bfu \in H_0^1(\Omega;\R^3)$ satisfies (by density of $C_c^\infty$ and integration by parts) $\int_\Omega 2|\bfeps_D(\bfu)|^2\dd x = \|\nabla\times\bfu\|_2^2 + \frac{4}{3}\|\nabla\cdot\bfu\|_2^2$, whence $a(\bfu,\bfu) = G\|\nabla\times\bfu\|_2^2 + M\|\nabla\cdot\bfu\|_2^2 \ge G\|\nabla\bfu\|_2^2$. By Lax--Milgram \cite{Evans2010}, for every $p\in L^2(\Omega)$ a unique maximizer $\bfu_p \in H_0^1(\Omega;\R^3)$ attains
+\[
+Q_\Omega^{\mathrm{clamped}}[p] = \frac{1}{M}\|p\|_2^2 - M\left\|\nabla\cdot\bfu_p - \frac{p}{M}\right\|_2^2 - G\|\nabla\times\bfu_p\|_2^2 \le \frac{1}{M}\|p\|_2^2.
+\]
+
+
+Equality forces $\nabla\cdot\bfu_p = p/M$ and $\nabla\times\bfu_p = \mathbf{0}$, so $\bfu_p \in H_0^1(\Omega;\R^3)$ immediately implies $\int_\Omega p\dd x = M\int_\Omega \nabla\cdot\bfu_p\dd x = 0$. If in addition $\Omega$ is Lipschitz and $\R^3\setminus\overline{\Omega}$ is connected (which follows whenever $\Omega$ is bounded Lipschitz and $\R^3\setminus\Omega$ is connected), extend $\bfu_p \in H_0^1(\Omega;\R^3)$ by $\mathbf{0}$ to $\tilde{\bfu} \in H^1(\R^3;\R^3)$; approximating by $C_c^\infty(\Omega;\R^3)$ shows $\nabla\times\tilde{\bfu} = \mathbf{0}$ in $\calD'(\R^3)$, giving a global potential $\tilde{\psi} \in H^2_{\mathrm{loc}}(\R^3)$ with $\nabla\tilde{\psi} = \tilde{\bfu}$. Since $\nabla\tilde{\psi} = \mathbf{0}$ on the connected open exterior $\R^3\setminus\overline{\Omega}$, shifting $\tilde{\psi}$ by a constant makes $\tilde{\psi} \equiv 0$ outside $\overline{\Omega}$; because $\Omega$ is bounded Lipschitz, vanishing outside $\overline{\Omega}$ forces both zero Dirichlet and Neumann traces on $\partial\Omega$, so $\tilde{\psi}|_\Omega \in H_0^2(\Omega)$ and hence $p = M\Delta\tilde{\psi} \in \Delta(H_0^2(\Omega)) = \calH(\Omega)^\perp$. 
+
+Moreover $Q_\Omega^{\mathrm{clamped}}[p] > 0$ for all $p \in H_0^1(\Omega)\setminus\{0\}$ (else $\nabla p = \mathbf{0} \implies p \equiv 0$ on connected $\Omega$). Taking a minimizing sequence $p_n \in H_0^1(\Omega)$ normalized by $\|\nabla p_n\|_2 = 1$, Rellich--Kondrachov compactness ($H_0^1(\Omega)\hookrightarrow L^2(\Omega)$ via zero extension into a containing ball) and $L^2$-continuity of $Q_\Omega^{\mathrm{clamped}}$ yield a minimizer $p_* \in H_0^1(\Omega)\setminus\{0\}$ attaining $\omega_1^{\mathrm{clamped}}(\Omega) = \kappa_D\|\nabla p_*\|_2^2/Q_\Omega^{\mathrm{clamped}}[p_*]$. If $p_*$ is not a principal Dirichlet eigenfunction of $-\Delta$, then $\|\nabla p_*\|_2^2/\|p_*\|_2^2 > \lambda_1^D(\Omega)$ so $\omega_1^{\mathrm{clamped}}(\Omega) > \kappa_D M\lambda_1^D(\Omega)$; if $p_*$ is a principal Dirichlet eigenfunction, then on connected $\Omega$ it has constant sign so $\int_\Omega p_*\dd x \neq 0$, forcing $Q_\Omega^{\mathrm{clamped}}[p_*] < \frac{1}{M}\|p_*\|_2^2$ and again $\omega_1^{\mathrm{clamped}}(\Omega) > \kappa_D M\lambda_1^D(\Omega)$ strictly.
+
+\textbf{Step 1.7 (Complete general-$\ell$ sphere derivation — Proof of Part 3).}
+Fix $\ell \in \Z_{\ge 0}$ and a solid spherical harmonic $h_\ell(\bfx) = r^\ell Y_\ell(\hat{\bfx})$ ($\Delta h_\ell = 0$, $\bfx\cdot\nabla h_\ell = \ell h_\ell$). For $\ell = 0$ ($h_0$ constant), $\bfu = \frac{h_0}{3K}\bfx$ gives $\bfeps_D(\bfu) = \mathbf{0}$, $\nabla\cdot\bfu = \frac{1}{K}h_0$, and $\bfsig_{\mathrm{tot}} = \mathbf{0}$, so $d_0 = 1/K$ and $c_D(B_1,0) = 0$. For $\ell \ge 1$, substitute the exact polynomial ansatz $\bfu(\bfx) = A r^2\nabla h_\ell + B h_\ell\bfx + C R^2\nabla h_\ell$:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+\item $\nabla\cdot\bfu = [2\ell A + (\ell+3)B]h_\ell =: d_\ell h_\ell$, and $\Delta\bfu = [(4\ell+2)A + 2B]\nabla h_\ell$.
+\item Bulk equilibrium $G\Delta\bfu + (K+\frac{1}{3}G)\nabla(\nabla\cdot\bfu) = \nabla h_\ell$ holds iff
+\begin{equation}
+G\big[(4\ell+2)A + 2B\big] + \left(K + \frac{1}{3}G\right)d_\ell = 1.
+\label{eq:sphere_bulk}
+\end{equation}
+\item Using $(\nabla\bfu)\bfx = (\bfx\cdot\nabla)\bfu$ and $(\nabla\bfu^T)\bfx = \nabla(\bfx\cdot\bfu) - \bfu$, on $r = R$ we have $[(\nabla\bfu+\nabla\bfu^T)\bfx]_{r=R} = [2\ell A + B + 2(\ell-1)C]R^2\nabla h_\ell + [2\ell A + (\ell+2)B]h_\ell\bfx$, so $\bfsig_{\mathrm{tot}}\bfx = \mathbf{0}$ on $r = R$ iff
+\begin{equation}
+2\ell A + B + 2(\ell-1)C = 0, \qquad \left(K + \frac{1}{3}G\right)d_\ell - G B = 1.
+\label{eq:sphere_bc}
+\end{equation}
+\item Subtracting \eqref{eq:sphere_bc}$_2$ from \eqref{eq:sphere_bulk} yields $G[(4\ell+2)A + 3B] = 0 \implies B = -\frac{4\ell+2}{3}A$, hence $d_\ell = -\frac{2(2\ell^2+4\ell+3)}{3}A$ and $B/d_\ell = \frac{2\ell+1}{2\ell^2+4\ell+3}$. Substituting back into \eqref{eq:sphere_bc}$_2$ yields
+\begin{align*}
+\left[K + G\left(\frac{1}{3} - \frac{2\ell+1}{2\ell^2+4\ell+3}\right)\right]d_\ell &= 1 \\
+\implies d_\ell = \frac{1}{K + c_D(B_1,\ell)G}, &\qquad c_D(B_1,\ell) = \frac{2\ell(\ell-1)}{3(2\ell^2+4\ell+3)}.
+\end{align*}
+For $\ell = 1$, $B = -2A$ satisfies $2(1)A + B = 0$ identically (with $C = 0$); for every $\ell \ge 2$, $C = -(2\ell A + B)/(2(\ell-1))$ is uniquely determined. Thus $\calS_{B_R} h_\ell = d_\ell h_\ell$ for all $\ell \in \Z_{\ge 0}$.
+\item In angular sector $\ell$ with $h_\ell = (r/R)^\ell Y_\ell$ ($\|Y_\ell\|_{L^2(S^2)}=1$, $\|h_\ell\|_{L^2(B_R)}^2 = R^3/(2\ell+3)$), Part 1(a) reduces $-\kappa_D\Delta p = \gamma \calS_{B_R} p$ to $(\Delta + k^2)p = -k^2(M d_\ell - 1)c_\ell h_\ell$, where $k^2 = \gamma/(\kappa_D M)$, $\alpha = kR$, and $c_\ell = \langle p,h_\ell\rangle/\|h_\ell\|_2^2$. The general regular solution is $p = [A_0 j_\ell(kr) - (M d_\ell - 1)c_\ell (r/R)^\ell]Y_\ell$. Enforcing $p|_{r=R} = 0$ gives $A_0 j_\ell(\alpha) = (M d_\ell - 1)c_\ell$, while projecting onto $h_\ell$ via $\int_0^1 \rho^{\ell+2} j_\ell(\alpha\rho)\dd\rho = j_{\ell+1}(\alpha)/\alpha$ \cite{DLMF} gives $M d_\ell c_\ell = (2\ell+3)A_0 j_{\ell+1}(\alpha)/\alpha$. Since $j_\ell$ and $j_{\ell+1}$ have no common positive zeros \cite{DLMF}, $c_\ell \neq 0$, and eliminating $A_0/c_\ell$ yields \eqref{eq:thm1_sphere_char}. Conversely, for every positive root $\alpha > 0$ of \eqref{eq:thm1_sphere_char}, setting $c_\ell = 1$ and $A_0 = (M d_\ell - 1)/j_\ell(\alpha)$ constructs a non-zero smooth eigenfunction $p \in H_0^1(B_R)$ solving $-\kappa_D\Delta p = \gamma \calS_{B_R} p$. 
+
+Expanding $j_\ell(\alpha) = \frac{\alpha^\ell}{(2\ell+1)!!}\big(1 - \frac{\alpha^2}{2(2\ell+3)} + O(\alpha^4)\big)$ as $K/G \to 0^+$ yields $\gamma_{\ell,1} \sim (2\ell+3)(2\ell+5)\kappa_D K/R^2$ for $\ell \in \{0,1\}$ ($15$ and $35$). 
+
+For each fixed $\ell \ge 2$, let $z_{\ell,1} < z_{\ell,2} < \cdots$ be the positive zeros of $j_\ell$; the Hadamard product $\alpha^{-\ell}j_\ell(\alpha) = \frac{1}{(2\ell+1)!!}\prod_{m=1}^\infty(1 - \alpha^2/z_{\ell,m}^2)$ \cite{DLMF} yields $F_\ell(\alpha) := (2\ell+3)\frac{j_{\ell+1}(\alpha)}{\alpha j_\ell(\alpha)} = (2\ell+3)\sum_{m=1}^\infty \frac{2}{z_{\ell,m}^2 - \alpha^2}$, which is continuous and strictly increasing from $F_\ell(0^+) = 1$ to $F_\ell(z_{\ell,1}^-) = +\infty$ on $(0,z_{\ell,1})$. Because $0 < c_D(B_1,\ell) < \frac{1}{3} < \frac{4}{3}$, the left-hand coefficient $\Lambda_\ell(K/G) := \frac{K+\frac{4}{3}G}{(\frac{4}{3}-c_D(B_1,\ell))G}$ satisfies $\Lambda_\ell(K/G) \ge \Lambda_\ell(0) = \frac{4}{4 - 3 c_D(B_1,\ell)} > 1$ for all $K/G \ge 0$, so \eqref{eq:thm1_sphere_char} admits a unique smallest positive root $\alpha_{\ell,1}(K/G) \in (0,z_{\ell,1})$ converging continuously as $K/G \to 0^+$ to the strictly positive root $\alpha_{\ell,1}(0) = F_\ell^{-1}(\Lambda_\ell(0)) \in (0,z_{\ell,1})$, giving the exact dimensionless limit $\lim_{K/G\to 0^+}\gamma_{\ell,1}R^2/(\kappa_D G) = \frac{4}{3}\alpha_{\ell,1}(0)^2 \in (0,\infty)$ (so $\gamma_{\ell,1} \to \frac{4\kappa_D G}{3R^2}\alpha_{\ell,1}(0)^2$ as $K/G \to 0^+$ with $G,\kappa_D,R$ held fixed; for $\ell=2$, $\frac{19}{18}j_2(\alpha) = 7j_3(\alpha)/\alpha$ gives $\alpha_{2,1}(0) = 1.790505\dots$ and $\frac{4}{3}\alpha_{2,1}(0)^2 = 4.274546\dots$). \qedhere
+\end{enumerate}
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:actuation}}
+\label{app:thm2}
+
+\begin{proof}
+\textbf{Step 2.1 (AM--GM isochoric split and exact mixing ceiling — Proof of Part 1).}
+For any $\bfF \in \R^{3\times 3}$ with $\det\bfF = J > 0$ and singular values $\lambda_i = u_i^3 > 0$, the exact algebraic identity
+\[
+\calD(\bfF) = |\bfF|_F^2 - 3 J^{2/3} = \frac{1}{2}(u_1^2 + u_2^2 + u_3^2)\Big[(u_1^2 - u_2^2)^2 + (u_2^2 - u_3^2)^2 + (u_3^2 - u_1^2)^2\Big] \ge 0
+\]
+vanishes iff $\lambda_1 = \lambda_2 = \lambda_3 = J^{1/3}$, i.e., $\bfF = J^{1/3}\bfR$ ($\bfR \in \SO(3)$). Integrating \eqref{eq:WFR_split} over $\Omega_0$ yields $\Omega_{\mathrm{FR}}[\bfchi_1;\mu] = \calE_{\mathrm{dist}}[\bfchi_1] + \int_{\Omega_0}\Psi_{\mathrm{iso}}(J_1;\mu)\dd V_0 \ge \calE_{\mathrm{dist}}[\bfchi_1] + \int_{\Omega_0}\Psi_{\mathrm{iso}}^*(\mu)\dd V_0$, which together with the isothermal energy-dissipation balance $\Omega_{\mathrm{FR}}[\bfchi_1;\mu] + W_{\mathrm{out}} + \calD_{\mathrm{visc}} = \Omega_{\mathrm{FR}}[\bfchi_0;\mu]$ gives \eqref{eq:thm2_budget}.
+
+For $\bfchi_0 = \mathrm{id}_{\Omega_0}$, $\mu = 0$, $f_{\mathrm{ion}} = 0$, note $\Omega_{\mathrm{FR}}[\mathrm{id}_{\Omega_0};0] = 0$, while for $0 \le \alpha \le 1$ and all $J > 1$, $\frac{d}{dJ}(3J^{2/3} - 3 - 2\alpha\ln J) = 2(J^{-1/3} - \alpha J^{-1}) > 0$, so the elastic contribution $\frac{G}{2}(3J^{2/3}-3-2\alpha\ln J) > 0$ strictly. For the mixing term, $W_{\mathrm{mix}}'(J;\chi) = \frac{k_B T}{v_s}u^2[\chi - \frac{-\ln(1-u)-u}{u^2}]$ with $u = 1/J \in (0,1)$, where $h(u) := (-\ln(1-u)-u)/u^2 = \sum_{k=0}^\infty \frac{u^k}{k+2}$ is strictly increasing from $\frac{1}{2}$ to $+\infty$ on $(0,1)$.
+\begin{itemize}[leftmargin=1.8em,itemsep=1pt]
+\item If $\chi \le \frac{1}{2}$, then $W_{\mathrm{mix}}'(J;\chi) < 0$ for all $J > 1$, so $\inf_{J>1} W_{\mathrm{mix}}(J;\chi) = \lim_{J\to\infty} W_{\mathrm{mix}}(J;\chi) = -\frac{k_B T}{v_s}(1-\chi)$ (equivalently $\frac{v_s}{k_B T}W_{\mathrm{mix}}(J;\chi) + (1-\chi) = \frac{\frac{1}{2}-\chi}{J} + \sum_{k=2}^\infty \frac{1}{k(k+1)J^k} > 0$).
+\item If $\chi > \frac{1}{2}$, then $h(u) = \chi$ has a unique root $u_* = 1/J_*(\chi) \in (0,1)$ giving the unique global minimum $\min_{J>1} W_{\mathrm{mix}}(J;\chi) = W_{\mathrm{mix}}(J_*(\chi);\chi)$.
+\end{itemize}
+Since the elastic energy is strictly positive at every finite $J > 1$, $\Psi_{\mathrm{iso}}^*(0;G,\chi) > -W_{\mathrm{mix}}^{\max}(\chi)$ strictly, proving \eqref{eq:thm2_ceiling}--\eqref{eq:thm2_Wmixmax}.
+
+\textbf{Step 2.2 (Dilatation virial identity — Proof of Part 2).}
+For $|\epsilon|$ small enough that $(1+\epsilon)^3\essinf_{\Omega_0} J \ge 1 + \delta > 1$, define $\bfchi_\epsilon(\bfX) := (1+\epsilon)\bfchi^*(\bfX)$, so $\nabla\bfchi_\epsilon = (1+\epsilon)\bfF$ and $J_\epsilon = (1+\epsilon)^3 J \ge 1 + \delta$ a.e. Since $\bfchi^* \in W^{1,3}(\Omega_0;\R^3)$ gives $|\bfF|_F^2, J \in L^1(\Omega_0)$ and $s \mapsto s|W_{\mathrm{mix}}'(s;\chi)|$ is uniformly bounded on $[1+\delta,\infty)$ (as $s(\ln(1-1/s)+1/s+\chi/s^2) \to 0$ as $s\to\infty$), the $\epsilon$-derivative of the integrand is dominated uniformly in $|\epsilon| \le \epsilon_0$ by $C(1 + |\bfF|_F^2 + J) \in L^1(\Omega_0)$, so dominated convergence permits differentiating under the integral sign at $\epsilon = 0$:
+\[
+0 = \left.\frac{d}{d\epsilon}\right|_{\epsilon=0}\Omega_{\mathrm{FR}}[\bfchi_\epsilon;\mu] = \int_{\Omega_0}\left[G(\bfX)(|\bfF|_F^2 - 3\alpha) + 3J\left(W_{\mathrm{mix}}'(J) - \frac{k_B T}{v_s}\frac{f_{\mathrm{ion}}}{J} - \frac{\mu}{v_s}\right)\right]\dd V_0.
+\]
+Substituting $|\bfF|_F^2 = 3 J^{2/3} + \calD(\bfF)$ and identifying $3J\Psi_{\mathrm{iso}}'(J;\mu) = 3G(J^{2/3}-\alpha) + 3J(W_{\mathrm{mix}}'(J) - \frac{k_B T}{v_s}\frac{f_{\mathrm{ion}}}{J} - \frac{\mu}{v_s})$ yields \eqref{eq:thm2_virial}.
+
+\textbf{Step 2.3 (Confined-slab heterogeneity--distortion floor — Proof of Part 3).}
+In case (a), let $E := \bfchi(\Omega_0) \subset \omega\times(0,\infty)$ (up to a null set) and $S := \omega\times(0,\bar{h})$; in the horizontally periodic case (b), let $E := \tilde{\bfchi}(\T^2_{L_1,L_2}\times(0,H)) \subset \T^2_{L_1,L_2}\times(0,\infty)$ and $S := \T^2_{L_1,L_2}\times(0,\bar{h})$ (writing $|\omega| := L_1 L_2$ and $\dd x$ for the product Lebesgue measure on $\T^2_{L_1,L_2}\times(0,\infty)$). In both cases $|E| = \int_{\Omega_0} J\dd V_0 = \langle J\rangle V_0 = |\omega|\bar{h} = |S|$ with $\bar{h} := \langle J\rangle H$, and applying the change-of-variables formula to $f(x_1,x_2,x_3) = x_3$ together with the bathtub principle gives
+\[
+\int_{\Omega_0}\chi_3 J\dd V_0 = \int_E x_3\dd x = \int_S x_3\dd x + \int_{E\setminus S}(x_3 - \bar{h})\dd x + \int_{S\setminus E}(\bar{h} - x_3)\dd x \ge \frac{1}{2}|\omega|\bar{h}^2 = \frac{1}{2}\langle J\rangle^2 H V_0.
+\]
+In both cases (a) and (b), $\bfchi|_{\Omega_0} \in W^{1,3}(\Omega_0;\R^3) \subset W^{1,2}(\Omega_0;\R^3)$, so by the ACL characterization of $W^{1,2}(\omega\times(0,H))$ \cite{EvansGariepy2015} the vertical slice $z \mapsto \chi_3(X_1,X_2,z)$ is absolutely continuous on $[0,H]$ with $\chi_3(X_1,X_2,0) = 0$ for a.e.\ $(X_1,X_2)\in\omega$; the sharp 1D Poincar\'e inequality on $(0,H)$ with left-endpoint zero \cite{HardyLittlewoodPolya1952} therefore gives $\int_0^H \chi_3(X_1,X_2,z)^2\dd z \le \frac{4H^2}{\pi^2}\int_0^H |\partial_3\chi_3(X_1,X_2,z)|^2\dd z$ for a.e.\ $(X_1,X_2)\in\omega$. Integrating over $\omega$ gives $\|\chi_3\|_{L^2(\Omega_0)} \le \frac{2H}{\pi}\|\partial_3\chi_3\|_{L^2(\Omega_0)}$, and Cauchy--Schwarz yields
+\[
+\frac{1}{2}\langle J\rangle^2 H V_0 \le \int_{\Omega_0}\chi_3 J\dd V_0 \le \|\chi_3\|_{L^2(\Omega_0)}\|J\|_{L^2(\Omega_0)} \le \frac{2H}{\pi}\|\partial_3\chi_3\|_{L^2(\Omega_0)}\sqrt{V_0\langle J^2\rangle}.
+\]
+Squaring and rearranging gives \eqref{eq:thm2_confined}. 
+
+For uniform $J \equiv J_0$, applying the bathtub principle to the increasing function $x_3^2$ yields $J_0\int_{\Omega_0}\chi_3^2\dd V_0 = \int_E x_3^2\dd x \ge \int_S x_3^2\dd x = \frac{1}{3}|\omega|\bar{h}^3 = \frac{1}{3}J_0^3 H^2 V_0$, i.e., $\|\chi_3\|_{L^2(\Omega_0)}^2 \ge \frac{1}{3}J_0^2 H^2 V_0$; combining with the 1D Poincar\'e inequality $\|\chi_3\|_{L^2(\Omega_0)}^2 \le \frac{4H^2}{\pi^2}\|\partial_3\chi_3\|_{L^2(\Omega_0)}^2$ immediately yields $\frac{1}{V_0}\int_{\Omega_0}|\partial_3\chi_3|^2\dd V_0 \ge \frac{\pi^2}{12}J_0^2$. Under the affine-periodic horizontal lift, Cauchy--Schwarz along $X_1$- and $X_2$-lines gives $\frac{1}{V_0}\int(|\partial_1\chi_1|^2 + |\partial_2\chi_2|^2)\dd V_0 \ge 2$, proving \eqref{eq:thm2_confined_grad}.
+
+For asymptotic sharpness of the heterogeneity scaling $\langle J\rangle^4/\langle J^2\rangle$ via an explicit globally injective, orientation-preserving $W^{1,\infty} \subset W^{1,3}$ map on $\Omega_0 = B_1 \times (0,1)$, introduce cylindrical coordinates $(R,\theta,Z) \in [0,1)\times[0,2\pi)\times(0,1)$, fix $\rho \in (0,1/2)$ and $h > 0$, let $\eta \in C^\infty([0,1])$ be nondecreasing with $\eta \equiv 0$ on $[0,1/4]$ and $\eta \equiv 1$ on $[3/4,1]$, define the strictly increasing piecewise-linear radial bijection $g_\rho:[0,1]\to[0,1]$ by $g_\rho(R) = \frac{1-\rho}{\rho}R$ on $[0,\rho]$ and $g_\rho(R) = 1 - \rho + \frac{\rho}{1-\rho}(R-\rho)$ on $[\rho,1]$, and define $s_\rho(R) = 1$ on $[0,\rho/2]$, $2(1-R/\rho)$ on $[\rho/2,\rho]$, and $0$ on $[\rho,1]$. Set $\bfchi(R,\theta,Z) = (r(R,Z),\theta,z(R,Z))$ with $r(R,Z) = (1-\eta(Z))R + \eta(Z)g_\rho(R)$, $z(R,Z) = Z$ on $Z \in (0,3/4]$, and $r(R,Z) = g_\rho(R)$, $z(R,Z) = \frac{3}{4} + (Z-\frac{3}{4})(1 + 4h\,s_\rho(R))$ on $Z \in [3/4,1)$. Across $Z = 3/4$ both branches match identically ($r = g_\rho(R), z = 3/4$), giving $\bfchi \in W^{1,\infty}(\Omega_0;\R^3)$ with $z(R,0)=0$ and $\bfchi(\Omega_0)\subset B_1\times(0,1+h)$. 
+
+Global injectivity is immediate because $Z \le 3/4$ maps into $\{z\le 3/4\}$ with $z=Z$ and $R \mapsto r(R,Z)$ strictly increasing, while $Z > 3/4$ maps into $\{z > 3/4\}$ with $r = g_\rho(R)$ bijective and $Z \mapsto z(R,Z)$ strictly increasing; the Jacobian $J = \frac{r}{R}\det\frac{\partial(r,z)}{\partial(R,Z)}$ is strictly positive almost everywhere (note that $\bfchi$ equals the identity with $J = 1$ on $Z \in (0,1/4]$ and satisfies $J < 1$ on a positive-measure compressed outer-annulus subregion $R > \rho$, $Z \in [3/4,1)$, so this construction demonstrates sharpness in the geometric class $J > 0$ a.e.\ rather than the dry-swollen $J > 1$ subset). 
+
+Direct integration as $h\to\infty$ ($\rho h \gg 1$, $\rho \to 0^+$) yields $\langle J\rangle \sim \frac{7}{12}(1-\rho)^2 h$, $\langle J^2\rangle \sim \frac{11}{6}\frac{(1-\rho)^4}{\rho^2}h^2$, and $\frac{1}{V_0}\int_{\Omega_0}|\partial_3\chi_3|^2\dd V_0 \sim \frac{11}{6}\rho^2 h^2$, so both $\frac{\pi^2}{16}\langle J\rangle^4/\langle J^2\rangle$ and $\frac{1}{V_0}\int_{\Omega_0}|\partial_3\chi_3|^2\dd V_0$ scale as $\Theta(\rho^2 h^2)$ with positive finite ratio $\frac{2401\pi^2}{1115136} \approx 0.02125$ independent of $(\rho,h)$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:dissipation}}
+\label{app:thm3}
+
+\begin{proof}
+\textbf{Step 3.1 (Exact Piola pullback of Eulerian dissipation).}
+Under an orientation-preserving, a.e.\ injective map $\bfx = \bfchi(\bfX,t)$ satisfying the change-of-variables formula, $\dd x = J\dd V_0$ and $\bfq = J^{-1}\bfF\bfQ$, hence
+\[
+\int_{\Omega(t)}\frac{\eta_s}{\kappa}|\bfq|^2\dd x = \int_{\Omega_0}\frac{\eta_s}{J\kappa}(\bfF\bfQ)\cdot(\bfF\bfQ)\dd V_0 = \int_{\Omega_0}\bfQ\cdot\left(\frac{\eta_s}{J\kappa}\bfC\right)\bfQ\dd V_0 = \int_{\Omega_0}\bfQ\cdot\bfM_{\mathrm{ref}}^{-1}\bfQ\dd V_0.
+\]
+
+\textbf{Step 3.2 (Space-time Cauchy--Schwarz — Proof of Part 1).}
+If $\calD_{\mathrm{ref}}[0,T] = 0$, positive definiteness of $\bfM_{\mathrm{ref}}^{-1}$ implies $\bfQ = \mathbf{0}$ a.e., so \eqref{eq:weak_mass} gives $\int_{\Omega_0} w_0(J_1 - J_0)\dd V_0 = 0$ for all $w_0 \in H^1_{\Gamma_{\mathrm{perm}}}(\Omega_0)$ and hence $J_1 = J_0$ a.e. Otherwise, for any $w_0 \in H^1_{\Gamma_{\mathrm{perm}}}(\Omega_0)$ with finite weighted mobility energy, inserting $\bfM_{\mathrm{ref}}^{1/2}\bfM_{\mathrm{ref}}^{-1/2} = \bfI$ into \eqref{eq:weak_mass} and applying Cauchy--Schwarz in space-time yields
+\begin{align*}
+\left|\int_{\Omega_0} w_0(J_1 - J_0)\dd V_0\right| &\le \left(\int_0^T\int_{\Omega_0}\nabla_{\bfX} w_0\cdot\bfM_{\mathrm{ref}}\nabla_{\bfX} w_0\dd V_0\dd t\right)^{1/2} \\
+&\quad \times \left(\int_0^T\int_{\Omega_0}\bfQ\cdot\bfM_{\mathrm{ref}}^{-1}\bfQ\dd V_0\dd t\right)^{1/2}.
+\end{align*}
+Squaring both sides yields \eqref{eq:thm3_general} without indeterminate $0\cdot\infty$ products.
+
+\textbf{Step 3.3 (Torsional-rigidity bound and power--efficiency ceiling — Proof of Parts 2--3).}
+When $\lambda_{\max}(\bfM_{\mathrm{ref}}) \le M_{\max}$ a.e.\ and $J_1 - J_0 \equiv \Delta J$, every $w_0 \in H^1_{\Gamma_{\mathrm{perm}}}(\Omega_0)$ has finite weighted mobility energy bounded above by $M_{\max} T\int_{\Omega_0}|\nabla w_0|^2\dd V_0$. Taking the supremum over $w_0 \in H^1_{\Gamma_{\mathrm{perm}}}(\Omega_0)\setminus\{0\}$ (note $\|\nabla w_0\|_2 > 0$ by Poincar\'e--Friedrichs since $\Omega_0$ is a finite union of bounded Lipschitz components each carrying positive $\Gamma_{\mathrm{perm}}$ measure) yields \eqref{eq:thm3_torsion}. 
+
+For attainment in \eqref{eq:thm3_torsion}: when $\Delta J = 0$, the right-hand side vanishes and positive definiteness of $\bfM_{\mathrm{ref}}^{-1}$ gives $\calD_{\mathrm{ref}}[0,T] = 0$ iff $\bfQ = \mathbf{0}$ a.e.\ on $\Omega_0\times(0,T)$. When $\Delta J \neq 0$, the left-hand side of \eqref{eq:thm3_general} at $w_0 = w_{\mathrm{tor}}$ is strictly positive (since $\int_{\Omega_0} w_{\mathrm{tor}}\dd V_0 = \calT(\Omega_0,\Gamma_{\mathrm{perm}}) > 0$), so $\calD_{\mathrm{ref}}[0,T] > 0$ and both inequalities in the chain must saturate: since $M_{\max}\bfI - \bfM_{\mathrm{ref}} \ge 0$ a.e., saturating the mobility bound $\int_0^T\int_{\Omega_0}\nabla w_{\mathrm{tor}}\cdot\bfM_{\mathrm{ref}}\nabla w_{\mathrm{tor}}\dd V_0\dd t \le M_{\max} T\int_{\Omega_0}|\nabla w_{\mathrm{tor}}|^2\dd V_0$ holds iff $(M_{\max}\bfI - \bfM_{\mathrm{ref}})\nabla w_{\mathrm{tor}} = \mathbf{0}$ a.e.\ on $\Omega_0\times(0,T)$, while saturating Cauchy--Schwarz with $w_0 = w_{\mathrm{tor}}$ holds iff $\bfQ(\bfX,t) = +\frac{\Delta J}{T}\bfM_{\mathrm{ref}}\nabla w_{\mathrm{tor}} / M_{\max} = +\frac{\Delta J}{T}\nabla w_{\mathrm{tor}}(\bfX)$ a.e.\ (note $-\Delta w_{\mathrm{tor}} = 1 \implies \partial_t J = -\nabla\cdot\bfQ = +\frac{\Delta J}{T}$ satisfies \eqref{eq:weak_mass}, and $\bfM_{\mathrm{ref}}^{-1}\nabla w_{\mathrm{tor}} = M_{\max}^{-1}\nabla w_{\mathrm{tor}}$ yields exact equality in \eqref{eq:thm3_torsion}). Conversely, when $\Delta J \neq 0$ and either $(M_{\max}\bfI - \bfM_{\mathrm{ref}})\nabla w_{\mathrm{tor}} \neq \mathbf{0}$ or $\bfQ \neq +\frac{\Delta J}{T}\nabla w_{\mathrm{tor}}$ on a set of positive space-time measure, \eqref{eq:thm3_torsion} is strict. 
+
+Finally, when $\calE_{\mathrm{dist}}[\bfchi_0] = 0$, Theorem~\ref{thm:actuation}(1) gives $W_{\mathrm{out}} \le E_{\mathrm{mix}}\eta_{\mathrm{qs}} - \calE_{\mathrm{dist}}[\bfchi_1] - \calD_{\mathrm{ref}}[0,T] \le E_{\mathrm{mix}}(\eta_{\mathrm{qs}} - \tau_{\mathrm{geom}}/T)$. Dividing by $E_{\mathrm{mix}}$ and maximizing the upper-envelope function $T \mapsto E_{\mathrm{mix}}(\eta_{\mathrm{qs}}/T - \tau_{\mathrm{geom}}/T^2)$ over $T > 0$ at fixed stroke parameters yields \eqref{eq:thm3_power} at $T^* = 2\tau_{\mathrm{geom}}/\eta_{\mathrm{qs}}$, with strict inequality $\eta(T^*) < \frac{1}{2}\eta_{\mathrm{qs}}$ whenever \eqref{eq:thm3_torsion} is strict or $\calE_{\mathrm{dist}}[\bfchi_1] > 0$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:phase}}
+\label{app:thm4}
+
+\begin{proof}
+\textbf{Step 4.1 (Null-Lagrangian Jacobian identity in $W^{1,3}$).}
+Because $\bfF \mapsto \det\bfF$ is a null Lagrangian of degree $3$ in $\R^3$ \cite{Ball1977,Dacorogna2008}, the functional $\bfu \mapsto \int_{\Omega_0}\det(\bar{\bfF}+\nabla\bfu)\dd V_0$ is strongly continuous on $W^{1,3}(\Omega_0;\R^3)$ (which excludes cavitation-type singular Jacobian mass) and constant on smooth periodic (case (a)) or $C_c^\infty(\Omega_0;\R^3)$ (case (b)) fluctuations. By density in $W^{1,3}$, $\langle J\rangle = \det\bar{\bfF} = \bar{J}$.
+
+\textbf{Step 4.2 (Pythagorean gradient bound — Proof of Part 1).}
+Since $\langle\nabla\bfu\rangle = \mathbf{0}$,
+\[
+\frac{1}{V_0}\int_{\Omega_0}|\nabla\bfchi|_F^2\dd V_0 = |\bar{\bfF}|_F^2 + \frac{1}{V_0}\int_{\Omega_0}|\nabla\bfu|_F^2\dd V_0 \ge |\bar{\bfF}|_F^2 \ge 3(\det\bar{\bfF})^{2/3} = 3\bar{J}^{2/3},
+\]
+with first equality iff $\nabla\bfu = \mathbf{0}$ a.e.\ and second iff $\bar{\bfF} = \bar{J}^{1/3}\bfR$. Subtracting $3\langle J^{2/3}\rangle$ and multiplying by $G/2$ yields \eqref{eq:thm4_dist_floor}, where $\bar{J}^{2/3} - \langle J^{2/3}\rangle \ge 0$ by strict concavity of $s \mapsto s^{2/3}$ (strict whenever $J$ is non-constant a.e.).
+
+\textbf{Step 4.3 (Exact convexity threshold $\chi_{\mathrm{supp}}$ and $\Phi^{**}$ finiteness — Proof of Parts 2--3).}
+Write $W_{\mathrm{FR}}(\nabla\bfchi) = \frac{G}{2}(|\nabla\bfchi|_F^2 - 3) + \Phi(J)$. By Step 4.2,
+\begin{equation}
+\frac{1}{V_0}\int_{\Omega_0} W_{\mathrm{FR}}(\nabla\bfchi)\dd V_0 = \frac{G}{2}\big(|\bar{\bfF}|_F^2 - 3\big) + \frac{G}{2V_0}\int_{\Omega_0}|\nabla\bfu|_F^2\dd V_0 + \langle\Phi(J)\rangle.
+\label{eq:thm4_split}
+\end{equation}
+With $t := J - 1 > 0$, direct differentiation yields the exact identity
+\[
+\frac{v_s}{k_B T}\,\Phi''(J) = \frac{a_{\mathrm{eff}}}{J^2} + \frac{1}{J^3}\left(\frac{J}{J-1} - 2\chi\right) = \frac{1}{J^3}\left[\frac{\big(\sqrt{a_{\mathrm{eff}}}\,t - 1\big)^2}{t} + \big(1 + \sqrt{a_{\mathrm{eff}}}\big)^2 - 2\chi\right].
+\]
+For every $\chi \le \chi_{\mathrm{supp}} = \frac{1}{2}(1+\sqrt{a_{\mathrm{eff}}})^2$, $\Phi''(J) > 0$ on $(1,\infty)$ except at most at the single isolated point $J = 1 + a_{\mathrm{eff}}^{-1/2}$ (when $\chi = \chi_{\mathrm{supp}}$ and $a_{\mathrm{eff}} > 0$), so $\Phi$ is strictly convex on $(1,\infty)$. Jensen's inequality gives $\langle\Phi(J)\rangle \ge \Phi(\langle J\rangle) = \Phi(\bar{J})$, and substituting into \eqref{eq:thm4_split} yields \eqref{eq:thm4_quasiconvex}.
+
+For arbitrary $\chi \in \R$, $\Phi^{**}$ is finite on all of $(1,\infty)$: if $a_{\mathrm{eff}} = 0$, then $\Phi(J) = W_{\mathrm{mix}}(J;\chi) \ge \frac{k_B T}{v_s}(\min(0,\chi) - 1) > -\infty$ globally; if $a_{\mathrm{eff}} > 0$, then $\Phi''(J) > 0$ for all $J \ge J_{\mathrm{conv}} := \max(2, 2|\chi|/a_{\mathrm{eff}} + 1)$, so any tangent line to $\Phi$ at $J_0 > J_{\mathrm{conv}}$ lies below $\Phi$ on $[J_{\mathrm{conv}},\infty)$ and (since $\Phi(1^+) = 0$ is continuous and bounded below on $(1,J_{\mathrm{conv}}]$) shifting it down by a finite constant gives a global affine minorant $\ell(J)$ on $(1,\infty)$. Moreover $\Phi(J) \le \frac{k_B T}{v_s}\max(0,\chi)$ is bounded above on $(1,\infty)$, so $\ell(J) \le \Phi^{**}(J) \le C$ with $J \in L^1(\Omega_0)$ ensures $\Phi^{**}(J) \in L^1(\Omega_0)$; applying Jensen's inequality to $\Phi^{**} \le \Phi$ in \eqref{eq:thm4_split} yields \eqref{eq:thm4_envelope}.
+\end{proof}
+
+\subsection{Proof of Corollary~\ref{cor:relax_gap}}
+\label{app:cor1}
+
+\begin{proof}
+Suppose a minimizing sequence of admissible deformations $\bfchi_n = \bar{\bfF}\bfX + \bfu_n$ satisfies
+\[
+\frac{1}{V_0}\int_{\Omega_0} W_{\mathrm{FR}}(\nabla\bfchi_n)\dd V_0 \;\longrightarrow\; \frac{G}{2}\big(|\bar{\bfF}|_F^2 - 3\big) + \Phi^{**}(\bar{J}).
+\]
+By \eqref{eq:thm4_split},
+\[
+\frac{G}{2V_0}\int_{\Omega_0}|\nabla\bfu_n|_F^2\dd V_0 + \big\langle\Phi(J_n)\big\rangle - \Phi^{**}(\bar{J}) \;\longrightarrow\; 0.
+\]
+Since both terms are nonnegative, $\nabla\bfu_n \to \mathbf{0}$ strongly in $L^2(\Omega_0;\R^{3\times 3})$, so along a subsequence $\nabla\bfchi_n \to \bar{\bfF}$ a.e.\ and hence $J_n \to \det\bar{\bfF} = \bar{J}$ a.e. Let $\ell(s) := \Phi^{**}(\bar{J}) + m(s - \bar{J})$ be a supporting affine line to the convex function $\Phi^{**}$ at $\bar{J}$, so $\Phi(s) - \ell(s) \ge \Phi^{**}(s) - \ell(s) \ge 0$ on $(1,\infty)$. Because $\langle J_n\rangle = \bar{J}$ gives $\langle \ell(J_n)\rangle = \Phi^{**}(\bar{J})$, we have $\langle\Phi(J_n) - \ell(J_n)\rangle \to 0$. Fatou's lemma then yields
+\[
+0 \;\le\; \Phi(\bar{J}) - \Phi^{**}(\bar{J}) = \langle\Phi(\bar{J}) - \ell(\bar{J})\rangle \;\le\; \liminf_{n\to\infty}\big\langle\Phi(J_n) - \ell(J_n)\big\rangle = 0,
+\]
+forcing $\Phi(\bar{J}) = \Phi^{**}(\bar{J})$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:composite}}
+\label{app:thm5}
+
+\begin{proof}
+\textbf{Step 5.1 (Reuss--Voigt grand-potential sandwich — Proof of Part 1).}
+Averaging \eqref{eq:WFR_split} gives $\frac{1}{V_0}\Omega_{\mathrm{FR}}[\bfchi;\mu] \ge \langle\Psi_{\mathrm{iso}}^*(\mu;G,\chi)\rangle$ for all $\bfchi\in\calA$. Testing the uniform isotropic map $\bfchi_J(\bfX) := J^{1/3}\bfX \in \calA$ ($J > 1$ constant) and using affineness of $\Psi_{\mathrm{iso}}(J;\mu,G,\chi)$ in $(G,\chi)$ yields $\frac{1}{V_0}\Omega_{\mathrm{FR}}[\bfchi_J;\mu] = \Psi_{\mathrm{iso}}(J;\mu,\langle G\rangle,\langle\chi\rangle)$; minimizing over $J > 1$ gives \eqref{eq:thm5_RV}.
+
+\textbf{Step 5.2 (Weighted Pythagorean harmonic-mean floor — Proof of Part 2).}
+Split $G = (G-w) + w$. On $G - w \ge 0$, pointwise AM--GM gives $\frac{1}{V_0}\int\frac{G-w}{2}|\bfF|_F^2\dd V_0 \ge \frac{3}{2}\langle(G-w)J^{2/3}\rangle$. On $w > 0$ with $w \in L^\infty(\Omega_0)$ and $w^{-1}\in L^1(\Omega_0)$, work directly in the weighted Hilbert space $L^2(\Omega_0,w\dd V_0;\R^{3\times 3})$: both $\bfF$ (since $w \le G_{\max}$) and $\bfF_0 := \frac{w_H}{w}\bar{\bfF}$ (since $\int_{\Omega_0} w|\bfF_0|_F^2\dd V_0 = w_H^2|\bar{\bfF}|_F^2\int_{\Omega_0} w^{-1}\dd V_0 = V_0 w_H|\bar{\bfF}|_F^2 < \infty$) belong to $L^2(\Omega_0,w\dd V_0;\R^{3\times 3})$. Setting $\tilde{\bfF} := \bfF - \bfF_0$, their $L^2(w\dd V_0)$ inner product vanishes identically: $\int_{\Omega_0} w\,\bfF_0:\tilde{\bfF}\dd V_0 = w_H\bar{\bfF}:\int_{\Omega_0}(\bfF - \frac{w_H}{w}\bar{\bfF})\dd V_0 = w_H\bar{\bfF}:(V_0\bar{\bfF} - V_0 w_H\langle w^{-1}\rangle\bar{\bfF}) = 0$. Therefore,
+\begin{align*}
+\frac{1}{V_0}\int_{\Omega_0}\frac{w(\bfX)}{2}|\bfF|_F^2\dd V_0 &= \frac{w_H}{2}|\bar{\bfF}|_F^2 + \frac{1}{2V_0}\int_{\Omega_0} w(\bfX)\left|\bfF - \frac{w_H}{w(\bfX)}\bar{\bfF}\right|_F^2\dd V_0 \\
+&\ge \frac{3}{2}w_H(\det\bar{\bfF})^{2/3} = \frac{3}{2}w_H\langle J\rangle^{2/3},
+\end{align*}
+by Step 4.1 ($\det\bar{\bfF} = \langle J\rangle$). Adding both parts yields \eqref{eq:thm5_weight}; specializing to $w \equiv G_{\min}$ and $w \equiv G$ yields \eqref{eq:thm5_Gmin}--\eqref{eq:thm5_GH}.
+
+\textbf{Step 5.3 (3D Reshetnyak--Liouville attainment dichotomy — Proof of Part 3).}
+\emph{Necessity:} Rewrite \eqref{eq:WFR_split} as $\frac{1}{V_0}\Omega_{\mathrm{FR}}[\bfchi;\mu] - \langle\Psi_{\mathrm{iso}}^*\rangle = \frac{1}{V_0}\calE_{\mathrm{dist}}[\bfchi] + \langle\Psi_{\mathrm{iso}}(J) - \Psi_{\mathrm{iso}}^*\rangle$, a sum of two nonnegative terms. If $\bfchi \in \calA$ attains $\frac{1}{V_0}\Omega_{\mathrm{FR}}[\bfchi;\mu] = \langle\Psi_{\mathrm{iso}}^*(\mu;G,\chi)\rangle$, then since $G \ge G_{\min} > 0$ both nonnegative terms vanish a.e.: $|\nabla\bfchi|_F^2 = 3(\det\nabla\bfchi)^{2/3}$ and $J(\bfX) \in \argmin_{s>1}\Psi_{\mathrm{iso}}(s;\mu,G(\bfX),\chi(\bfX))$ a.e. By Step 2.1, $\nabla\bfchi(\bfX) = J(\bfX)^{1/3}\bfR(\bfX)$ ($\bfR \in \SO(3)$) a.e., so $|\nabla\bfchi|_{\mathrm{op}}^3 = \det\nabla\bfchi$ a.e. Hence $\bfchi \in W^{1,3}_{\mathrm{loc}}(\Omega_0;\R^3)$ is a non-constant 1-quasiregular mapping on connected $\Omega_0 \subset \R^3$. By Reshetnyak's generalized Liouville theorem in $\R^3$ \cite{Liouville1850,Reshetnyak1967,IwaniecMartin2001}, $\bfchi$ is the restriction of an orientation-preserving M\"obius map: either $\bfy_0 + c\bfR\bfX$ ($J \equiv c^3 > 1$) or $\bfy_0 + c\bfO\frac{\bfX-\bfX_0}{|\bfX-\bfX_0|^2}$ ($\bfO\in O(3)$, $\det\bfO=-1$, $c>0$, $\bfX_0\notin\Omega_0$), whose Jacobian is $J(\bfX) = c^3|\bfX-\bfX_0|^{-6}$ because
+\[
+\nabla\left(\frac{\bfX-\bfX_0}{|\bfX-\bfX_0|^2}\right) = |\bfX-\bfX_0|^{-2}(\bfI - 2\hat{\mathbf{r}}\hat{\mathbf{r}}^T)
+\]
+has determinant $-|\bfX-\bfX_0|^{-6}$.
+
+Because $0 < G_{\min} \le G \le G_{\max} < \infty$, $\chi \in L^\infty$, and $\mu \le 0$ is fixed, one has $\Psi_{\mathrm{iso}}'(J) > 0$ strictly for all $J > J_{\max}(G_{\min},G_{\max},\|\chi\|_\infty,\alpha,f_{\mathrm{ion}},\mu)$ and $\Psi_{\mathrm{iso}}'(J) < 0$ strictly for all $1 < J < J_{\min}(G_{\min},G_{\max},\|\chi\|_\infty,\alpha,f_{\mathrm{ion}},\mu)$ uniformly in $\bfX$, forcing $1 < J_{\min} \le c^3|\bfX-\bfX_0|^{-6} \le J_{\max}$ a.e.\ on $\Omega_0$; hence $\dist(\bfX_0,\Omega_0) \ge (c^3/J_{\max})^{1/6} > 0$ (so $\bfX_0 \notin \overline{\Omega_0}$) and $c^3 \ge J_{\min}\sup_{\Omega_0}|\bfX-\bfX_0|^6 > \sup_{\Omega_0}|\bfX-\bfX_0|^6$. (Any conformally flat 3-metric $(a|\bfX-\bfX_0|^2 + b)^{-2}\delta$ has constant sectional curvature $K_{\mathrm{sec}} = 4ab$, which vanishes iff $ab = 0$, mandating $b = 0$ in the non-constant form.)
+
+\emph{Sufficiency:} Conversely, if $J_{\mathrm{free}}$ has either form in \eqref{eq:thm5_mobius}, the corresponding smooth M\"obius map lies in $C^\infty(\overline{\Omega_0};\R^3)$, satisfies $J = J_{\mathrm{free}} > 1$ on $\Omega_0$ (hence belongs to $\calA$), is globally injective on $\Omega_0$, satisfies $\calD(\nabla\bfchi) \equiv 0$, and attains the Reuss bound identically. Conversely, whenever no measurable minimizer selection matches either form in \eqref{eq:thm5_mobius} a.e.\ on $\Omega_0$---for example, any piecewise-constant bilayer or laminate possessing two positive-measure layers with disjoint pointwise global minimizer sets (since real-analytic coercivity makes each layer's minimizer set finite, ruling out constant selections by disjointness and ruling out $c^3|\bfX-\bfX_0|^{-6}$ selections whose level sets have measure zero), or any radially symmetric profile centered at $\bfX_c \in \Omega_0$ admitting no common constant minimizer a.e.\ (since on spheres about $\bfX_c$, $|\bfX-\bfX_0|^{-6}$ with $\bfX_0\notin\overline{\Omega_0}$ has $\mathcal{H}^2$-null level sets and thus cannot lie inside the finite radial minimizer set)---every $\bfchi \in \calA$ has strictly positive Reuss frustration $\frac{1}{V_0}\calE_{\mathrm{dist}}[\bfchi] + \langle\Psi_{\mathrm{iso}}(J) - \Psi_{\mathrm{iso}}^*\rangle > 0$.
+\end{proof}
+
+\FloatBarrier
+\section{The hypotheses of the five theorems}
+\label{app:summary}
+
+Table~\ref{tab:summary} lists the five theorems in short form.
+
+\begin{table}[p]
+\centering
+\caption{The five theorems in short form, with their hypotheses. The symbols are defined in Section~\ref{sec:formulation} and in the theorems.}
+\label{tab:summary}
+\footnotesize
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{@{}p{0.12\textwidth}>{\raggedright\arraybackslash}p{0.33\textwidth}>{\raggedright\arraybackslash}p{0.29\textwidth}>{\raggedright\arraybackslash}p{0.19\textwidth}@{}}
+\toprule
+Theorem & Statement & Hypotheses & Consequence \\
+\midrule
+\textbf{Theorem 1} (\S\ref{sec:thm1}) &
+Harmonic splitting $Q_\Omega = M^{-1}\|p_\perp\|_2^2 + Q_\Omega[p_{\mathrm{harm}}]$; shape-independent compliance sandwich; 4-mode $G/K\to\infty$ limit; clamping regularization; permeable crossover $\omega_1^{\mathrm{free}} < \kappa_D M\lambda_1^D < \omega_1^{\mathrm{clamped}}$; exact sphere characteristic eq.\ with $c_D(B_1,\ell) = \frac{2\ell(\ell-1)}{3(2\ell^2+4\ell+3)}$. &
+Linear poroelasticity on bounded open 3D $\Omega$ (Part 1); connected Lipschitz for Parts 2(a)--(b) (with $\mathcal{H}^2(\Gamma_D),\mathcal{H}^2(\Gamma_{\mathrm{perm}})>0$ in 2(b), plus connected exterior for $\calH^\perp$ in 2(c)); connected open + full clamping + $p|_{\partial\Omega}=0$ for 2(c) crossover. &
+Exactly 4 slow modes in scaled limit $K/G\to 0^+$; any clamped patch kills $O(1/K)$ slowing down; $c_D(B_1,2)=\frac{4}{57}$ ($19\times$ below $\frac{4}{3}$). \\
+\addlinespace
+\textbf{Theorem 2} (\S\ref{sec:thm2}) &
+4-way osmotic work ceiling $W_{\mathrm{out}}/V_0 \le -\langle\Psi_{\mathrm{iso}}^*\rangle < \langle W_{\mathrm{mix}}^{\max}(\chi)\rangle$; dilatation virial $\int J\Psi_{\mathrm{iso}}' = -\frac{1}{3}\int G\calD \le 0$; confined slab floor $\frac{1}{V_0}\int|\partial_3\chi_3|^2 \ge \frac{\pi^2}{16}\langle J\rangle^4/\langle J^2\rangle$. &
+Isothermal energy balance (finite energies \& dissipation); undeformed dry $\bfchi_0=\mathrm{id}_{\Omega_0}$ ($W_{\mathrm{FR}}(\bfI)=0$), $\mu=0$, $0\le\alpha\le 1, f_{\mathrm{ion}}=0$ for dry-stroke ceiling~\eqref{eq:thm2_ceiling}; dilation-stationary $W^{1,3}$ state with $\Omega_{\mathrm{FR}}<\infty$ and $\essinf J>1$ for virial; product reference slab $\Omega_0=\omega\times(0,H)$ with $J\in L^2$, a.e.-injective change of variables, lateral confinement to $\omega\times(0,\infty)$ (or horizontally periodic slab $(0,L_1)\times(0,L_2)\times(0,H)$ with quotient injectivity and fixed horizontal periods), bottom trace $\chi_3(\cdot,0)=0$ \& $\chi_3>0$ a.e.\ for Part 3. &
+Signed volumetric-force virial; slab floor survives arbitrary 3D folds; $96.25\%$ homogeneous uniaxial free-energy-decrease retention under $9.77\times$ swelling cut. \\
+\addlinespace
+\textbf{Theorem 3} (\S\ref{sec:thm3}) &
+Space-time reference Darcy floor (Eulerian equivalent for a.e.-injective flows obeying change of variables); $\calD_{\mathrm{ref}}[0,T] \ge (\Delta J)^2\calT(\Omega_0,\Gamma_{\mathrm{perm}})/(M_{\max}T)$; envelope $\eta(T)\le \eta_{\mathrm{qs}} - \tau_{\mathrm{geom}}/T$, $P_{\max} \propto \calT^{-1}$. &
+Connected bounded Lipschitz $\Omega_0$ (or finite union of bounded Lipschitz components, each with $\mathcal{H}^2(\Gamma_{\mathrm{perm}})>0$); finite dissipation \& weighted test energy; $M_{\max}<\infty$, uniform $\Delta J\neq 0$, $J_0,J_1\in L^1$, constant-bath isothermal energy balance ($\calD_{\mathrm{visc}}=\calD_{\mathrm{ref}}<\infty$), $\calE_{\mathrm{dist}}[\bfchi_0]=0$, $E_{\mathrm{mix}}>0$, $\eta_{\mathrm{qs}}\in(0,1)$; all-permeable $\Gamma_{\mathrm{perm}}=\partial\Omega_0$ at fixed volume \& stroke params. &
+Inverted P\'olya isoperimetric hierarchy: among all-permeable bodies ($\Gamma_{\mathrm{perm}}=\partial\Omega_0$), spheres minimize peak total-power and power-density ceilings at fixed volume. \\
+\addlinespace
+\textbf{Theorem 4} (\S\ref{sec:thm4}) &
+Null-Lagrangian floor $\calE_{\mathrm{dist}}/V_0 \ge \frac{3G}{2}(\bar{J}^{2/3}-\langle J^{2/3}\rangle)$; strict $W^{1,3}$-quasiconvexity for $\chi \le \chi_{\mathrm{supp}} = \frac{1}{2}(1+\sqrt{a_{\mathrm{eff}}})^2$; finite $\Phi^{**}(\bar{J})$ floor \& strict relaxation gap wherever $\Phi^{**}(\bar{J})<\Phi(\bar{J})$ (Corollary~\ref{cor:relax_gap}). &
+Homogeneous 3D gel ($G,\chi,\alpha,f_{\mathrm{ion}}$ constant) under periodic or affine Dirichlet $W^{1,3}$ BCs at prescribed mean $\bar{J} > 1$ (no cavitation). &
+Excludes bulk phase separation as an energy-minimizing state below $\chi_{\mathrm{supp}}$ even where $\Psi_{\mathrm{iso}}''(\bar{J})<0$. \\
+\addlinespace
+\textbf{Theorem 5} (\S\ref{sec:thm5}) &
+Nonlinear Reuss--Voigt sandwich; weighted floor ($0<w\le G$, $w^{-1}\in L^1$) yielding $G_{\min}$-split (strictly tightening Reuss for nonconstant $J$) and harmonic-mean floor $\frac{3}{2}G_H\bar{J}^{2/3}$; Reshetnyak--Liouville flat M\"obius attainment dichotomy. &
+Connected bounded 3D composite ($0<G_{\min}\le G\le G_{\max}$, $\chi\in L^\infty$); periodic or affine Dirichlet $W^{1,3}$ BCs for Part 2. &
+Reuss attained by some $\bfchi\in\calA$ iff a minimizer selection satisfies $J_{\mathrm{free}} \equiv c^3$ or $c^3|\bfX-\bfX_0|^{-6}$ a.e.\ ($\bfX_0\notin\overline{\Omega_0}$); else positive total Reuss frustration. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
+\begin{thebibliography}{99}
+\small
+
+\bibitem[Tanaka and Fillmore(1979)]{TanakaFillmore1979}
+Toyoichi Tanaka and David~J. Fillmore.
+\newblock Kinetics of swelling of gels.
+\newblock \emph{The Journal of Chemical Physics}, 70\penalty0 (3):\penalty0
+  1214--1218, 1979.
+\newblock \doi{10.1063/1.437602}.
+
+\bibitem[Peters and Candau(1986)]{PetersCandau1986}
+A.~Peters and S.~J. Candau.
+\newblock Kinetics of swelling of polyacrylamide gels.
+\newblock \emph{Macromolecules}, 19\penalty0 (7):\penalty0 1952--1955, 1986.
+\newblock \doi{10.1021/ma00161a029}.
+
+\bibitem[Hui and Muralidharan(2005)]{HuiMuralidharan2005}
+Chung-Yuen Hui and Vivek Muralidharan.
+\newblock Gel mechanics: A comparison of the theories of {Biot} and {Tanaka},
+  {Hocker}, and {Benedek}.
+\newblock \emph{The Journal of Chemical Physics}, 123\penalty0 (15):\penalty0
+  154905, 2005.
+\newblock \doi{10.1063/1.2061987}.
+
+\bibitem[Bertrand et~al.(2016)Bertrand, Peixinho, Mukhopadhyay, and
+  MacMinn]{Bertrand2016}
+Thibault Bertrand, Jorge Peixinho, Shomeek Mukhopadhyay, and Christopher~W.
+  MacMinn.
+\newblock Dynamics of swelling and drying in a spherical gel.
+\newblock \emph{Physical Review Applied}, 6\penalty0 (6):\penalty0 064010,
+  2016.
+\newblock \doi{10.1103/PhysRevApplied.6.064010}.
+
+\bibitem[Peters and Candau(1988)]{PetersCandau1988}
+A.~Peters and S.~J. Candau.
+\newblock Kinetics of swelling of spherical and cylindrical gels.
+\newblock \emph{Macromolecules}, 21\penalty0 (7):\penalty0 2278--2282, 1988.
+\newblock \doi{10.1021/ma00185a068}.
+
+\bibitem[Li and Tanaka(1990)]{LiTanaka1990}
+Yong Li and Toyoichi Tanaka.
+\newblock Kinetics of swelling and shrinking of gels.
+\newblock \emph{The Journal of Chemical Physics}, 92\penalty0 (2):\penalty0
+  1365--1371, 1990.
+\newblock \doi{10.1063/1.458148}.
+
+\bibitem[Man and Doi(2021)]{ManDoi2021}
+Xingkun Man and Masao Doi.
+\newblock Swelling dynamics of a disk-shaped gel.
+\newblock \emph{Macromolecules}, 54\penalty0 (10):\penalty0 4626--4632, 2021.
+\newblock \doi{10.1021/acs.macromol.1c00623}.
+
+\bibitem[Jolley and Montenegro-Johnson(2026)]{JolleyMontenegroJohnson2026}
+Ellen~M. Jolley and Tom~D. Montenegro-Johnson.
+\newblock Hydrogel swelling in the osmosis-dominated regime, 2026.
+\newblock \href{https://arxiv.org/abs/2611.36158}{arXiv:2611.36158}.
+
+\bibitem[Doi and Yamaue(2005)]{DoiYamaue2005}
+Masao Doi and Tatsuya Yamaue.
+\newblock Variational bounds for the relaxation times of swelling gels.
+\newblock \emph{Physical Review E}, 71\penalty0 (4):\penalty0 041404, 2005.
+\newblock \doi{10.1103/PhysRevE.71.041404}.
+
+\bibitem[Larkin and Pikin(1969)]{LarkinPikin1969}
+A.~I. Larkin and S.~A. Pikin.
+\newblock Phase transitions of the first order but nearly of the second.
+\newblock \emph{Soviet Physics JETP}, 29\penalty0 (5):\penalty0 891--896, 1969.
+\newblock Russian original: \emph{Zh. Eksp. Teor. Fiz.}, 56\penalty0 (5):\penalty0 1664--1674, 1969.
+
+\bibitem[Wegner(1974)]{Wegner1974}
+F.~J. Wegner.
+\newblock Magnetic phase transitions on elastic isotropic lattices.
+\newblock \emph{Journal of Physics C: Solid State Physics}, 7\penalty0 (12):\penalty0 2109--2125, 1974.
+\newblock \doi{10.1088/0022-3719/7/12/005}.
+
+\bibitem[Onuki(1988b)]{Onuki1988PRA}
+Akira Onuki.
+\newblock Paradox in phase transitions with volume change.
+\newblock \emph{Physical Review A}, 38\penalty0 (4):\penalty0 2192--2195, 1988.
+\newblock \doi{10.1103/PhysRevA.38.2192}.
+
+\bibitem[Franke et~al.(2026)Franke, Sander, and Garst]{FrankeSanderGarst2026}
+Lars Franke, Nick Sander, and Markus Garst.
+\newblock Conformal soft modes at elastic instabilities, 2026.
+\newblock \href{https://arxiv.org/abs/2610.17920}{arXiv:2610.17920}.
+
+\bibitem[Mikhlin(1973)]{Mikhlin1973}
+S.~G. Mikhlin.
+\newblock The spectrum of a family of operators in the theory of elasticity.
+\newblock \emph{Russian Mathematical Surveys}, 28\penalty0 (3):\penalty0
+  45--88, 1973.
+\newblock \doi{10.1070/RM1973v028n03ABEH001563}.
+
+\bibitem[Hong et~al.(2008)Hong, Zhao, Zhou, and Suo]{HongZhaoZhouSuo2008}
+Wei Hong, Xuanhe Zhao, Jinxiong Zhou, and Zhigang Suo.
+\newblock A theory of coupled diffusion and large deformation in polymeric
+  gels.
+\newblock \emph{Journal of the Mechanics and Physics of Solids}, 56\penalty0
+  (5):\penalty0 1779--1793, 2008.
+\newblock \doi{10.1016/j.jmps.2007.11.010}.
+
+\bibitem[Chester and Anand(2010)]{ChesterAnand2010}
+Shawn~A. Chester and Lallit Anand.
+\newblock A coupled theory of fluid permeation and large deformations for
+  elastomeric materials.
+\newblock \emph{Journal of the Mechanics and Physics of Solids}, 58\penalty0
+  (11):\penalty0 1879--1906, 2010.
+\newblock \doi{10.1016/j.jmps.2010.07.020}.
+
+\bibitem[Chao~Correas et~al.(2026)Chao~Correas, Feng, Style, and
+  Kammer]{ChaoCorreas2026}
+A.~Chao~Correas, Y.~Feng, R.~W. Style, and D.~S. Kammer.
+\newblock Hydrogel mechanics below swelling equilibrium, 2026.
+\newblock \href{https://arxiv.org/abs/2606.07384}{arXiv:2606.07384}.
+
+\bibitem[Louf et~al.(2021)Louf, Lu, O'Connell, Cho, and Datta]{Louf2021}
+Jean-Fran{\c{c}}ois Louf, Nancy~B. Lu, Margaret~G. O'Connell, H.~Jeremy Cho,
+  and Sujit~S. Datta.
+\newblock Under pressure: Hydrogel swelling in a granular medium.
+\newblock \emph{Science Advances}, 7\penalty0 (7):\penalty0 eabd2711, 2021.
+\newblock \doi{10.1126/sciadv.abd2711}.
+
+\bibitem[Joshi et~al.(2023)Joshi, Giso, Louf, Datta, and Atherton]{Joshi2023}
+Chaitanya Joshi, Mathew~Q. Giso, Jean-Fran{\c{c}}ois Louf, Sujit~S. Datta, and
+  Timothy~J. Atherton.
+\newblock Effect of confinement on the mechanics of a swelling hydrogel bead,
+  2023.
+\newblock \href{https://arxiv.org/abs/2304.04252}{arXiv:2304.04252}.
+
+\bibitem[P{\'o}lya(1948)]{Polya1948}
+G.~P{\'o}lya.
+\newblock Torsional rigidity, principal frequency, electrostatic capacity and
+  symmetrization.
+\newblock \emph{Quarterly of Applied Mathematics}, 6\penalty0 (3):\penalty0
+  267--277, 1948.
+\newblock \doi{10.1090/qam/26817}.
+
+\bibitem[P{\'o}lya and Szeg{\H{o}}(1951)]{PolyaSzego1951}
+G.~P{\'o}lya and G.~Szeg{\H{o}}.
+\newblock \emph{Isoperimetric Inequalities in Mathematical Physics}, volume~27
+  of \emph{Annals of Mathematics Studies}.
+\newblock Princeton University Press, Princeton, NJ, 1951.
+
+\bibitem[Tanaka(1978)]{Tanaka1978}
+Toyoichi Tanaka.
+\newblock Collapse of gels and the critical endpoint.
+\newblock \emph{Physical Review Letters}, 40\penalty0 (12):\penalty0 820--823,
+  1978.
+\newblock \doi{10.1103/PhysRevLett.40.820}.
+
+\bibitem[Onuki(1988)]{Onuki1988}
+Akira Onuki.
+\newblock Volume-phase transition in constrained gels.
+\newblock \emph{Journal of the Physical Society of Japan}, 57\penalty0
+  (6):\penalty0 1868--1871, 1988.
+\newblock \doi{10.1143/JPSJ.57.1868}.
+
+\bibitem[Sekimoto(1993)]{Sekimoto1993}
+Ken Sekimoto.
+\newblock Temperature hysteresis and morphology of volume phase transition of
+  gels.
+\newblock \emph{Physical Review Letters}, 70\penalty0 (26):\penalty0
+  4154--4157, 1993.
+\newblock \doi{10.1103/PhysRevLett.70.4154}.
+
+\bibitem[Hennessy et~al.(2020)Hennessy, M{\"u}nch, and
+  Wagner]{HennessyMunchWagner2020}
+Matthew~G. Hennessy, Andreas M{\"u}nch, and Barbara Wagner.
+\newblock Phase separation in swelling and deswelling hydrogels with a free
+  boundary.
+\newblock \emph{Physical Review E}, 101\penalty0 (3):\penalty0 032501, 2020.
+\newblock \doi{10.1103/PhysRevE.101.032501}.
+
+\bibitem[Mannattil et~al.(2026)Mannattil, Diamant, and
+  Andelman]{MannattilDiamantAndelman2026}
+Manu Mannattil, Haim Diamant, and David Andelman.
+\newblock Phase transitions and microphases in elastomers. {I}. emergence of
+  stable domains, 2026.
+\newblock \href{https://arxiv.org/abs/2607.27516}{arXiv:2607.27516}.
+
+\bibitem[Wang and Olmsted(2025)]{WangOlmsted2025}
+Shichen Wang and Peter~D. Olmsted.
+\newblock The roles of elasticity and dimension in liquid-gel phase separation,
+  2025.
+\newblock \href{https://arxiv.org/abs/2510.05415}{arXiv:2510.05415}.
+
+\bibitem[Song et~al.(2022)Song, Siegel, S{\'a}nchez, Calderer, and
+  Henao]{Song2022}
+Sichen Song, Ronald~A. Siegel, Manuel~A. S{\'a}nchez, M.~Carme Calderer, and
+  Duvan Henao.
+\newblock Experiments, modelling, and simulations for a gel bonded to a rigid
+  substrate.
+\newblock \emph{Journal of Elasticity}, 153\penalty0 (4--5):\penalty0 651--679,
+  2022.
+\newblock \doi{10.1007/s10659-022-09911-6}.
+
+\bibitem[Efrati et~al.(2009)Efrati, Sharon, and
+  Kupferman]{EfratiSharonKupferman2009}
+Efi Efrati, Eran Sharon, and Raz Kupferman.
+\newblock Elastic theory of unconstrained non-{Euclidean} plates.
+\newblock \emph{Journal of the Mechanics and Physics of Solids}, 57\penalty0
+  (4):\penalty0 762--775, 2009.
+\newblock \doi{10.1016/j.jmps.2008.12.004}.
+
+\bibitem[Rotem and Aharoni(2026)]{RotemAharoni2026}
+Shachaf Rotem and Hillel Aharoni.
+\newblock Unfrustrated self-morphing of bulk liquid crystal elastomers, 2026.
+\newblock \href{https://arxiv.org/abs/2605.25187}{arXiv:2605.25187}.
+
+\bibitem[Ozakin and Yavari(2010)]{OzakinYavari2010}
+Arkadas Ozakin and Arash Yavari.
+\newblock A geometric theory of thermal stresses.
+\newblock \emph{Journal of Mathematical Physics}, 51\penalty0 (3):\penalty0
+  032902, 2010.
+\newblock \doi{10.1063/1.3313537}.
+
+\bibitem[Flory and Rehner(1943)]{FloryRehner1943}
+Paul~J. Flory and John Rehner.
+\newblock Statistical mechanics of cross-linked polymer networks {II}.
+  swelling.
+\newblock \emph{The Journal of Chemical Physics}, 11\penalty0 (11):\penalty0
+  521--526, 1943.
+\newblock \doi{10.1063/1.1723792}.
+
+\bibitem[Doi(2009)]{Doi2009}
+Masao Doi.
+\newblock Gel dynamics.
+\newblock \emph{Journal of the Physical Society of Japan}, 78\penalty0
+  (5):\penalty0 052001, 2009.
+\newblock \doi{10.1143/JPSJ.78.052001}.
+
+\bibitem[Shao and Liu(2023)]{ShaoLiu2023}
+Zefan Shao and Qihan Liu.
+\newblock Independent characterization of the elastic and the mixing parts of
+  hydrogel osmotic pressure.
+\newblock \emph{Extreme Mechanics Letters}, 64:\penalty0 102085, 2023.
+\newblock \doi{10.1016/j.eml.2023.102085}.
+
+\bibitem[Feng et~al.(2024)Feng, Gerber, Heyden, Kr{\"o}ger, Dufresne, Isa, and
+  Style]{FengStyle2024}
+Yanxia Feng, Dominic Gerber, Stefanie Heyden, Martin Kr{\"o}ger, Eric~R.
+  Dufresne, Lucio Isa, and Robert~W. Style.
+\newblock Characterizing hydrogel behavior under compression with gel-freezing
+  osmometry, 2024.
+\newblock \href{https://arxiv.org/abs/2407.13718}{arXiv:2407.13718}.
+
+\bibitem[M{\"u}ller and Spector(1995)]{MullerSpector1995}
+Stefan M{\"u}ller and Scott~J. Spector.
+\newblock An existence theory for nonlinear elasticity that allows for
+  cavitation.
+\newblock \emph{Archive for Rational Mechanics and Analysis}, 131\penalty0
+  (1):\penalty0 1--66, 1995.
+\newblock \doi{10.1007/BF00386070}.
+
+\bibitem[Hong et~al.(2009)Hong, Zhao, and Suo]{HongZhaoSuo2009}
+Wei Hong, Xuanhe Zhao, and Zhigang Suo.
+\newblock Formation of creases on the surfaces of elastomers and gels.
+\newblock \emph{Applied Physics Letters}, 95\penalty0 (11):\penalty0 111901,
+  2009.
+\newblock \doi{10.1063/1.3211917}.
+
+\bibitem[Tanaka et~al.(1987)Tanaka, Sun, Hirokawa, Katayama, Kucera, Hirose,
+  and Amiya]{Tanaka1987}
+Toyoichi Tanaka, Shao-Tang Sun, Yoshitsugu Hirokawa, Seiji Katayama, John
+  Kucera, Yoshiharu Hirose, and Takayuki Amiya.
+\newblock Mechanical instability of gels at the phase transition.
+\newblock \emph{Nature}, 325\penalty0 (6107):\penalty0 796--798, 1987.
+\newblock \doi{10.1038/325796a0}.
+
+\bibitem[Albers et~al.(2020)Albers, van~der Ven, van Benthem, Esteves, and
+  de~With]{Albers2020}
+Peter T.~M. Albers, Leendert G.~J. van~der Ven, Rolf A. T.~M. van Benthem,
+  A.~Catarina~C. Esteves, and Gijsbertus de~With.
+\newblock Water swelling behavior of poly(ethylene glycol)-based polyurethane
+  networks.
+\newblock \emph{Macromolecules}, 53\penalty0 (3):\penalty0 862--874, 2020.
+\newblock \doi{10.1021/acs.macromol.9b02275}.
+
+\bibitem[Li et~al.(2026)Li, Beyeler, Chalhoub, and Kolinski]{LiKolinski2026}
+Chenzhuo Li, Tom Beyeler, Marc~Antonio Chalhoub, and John~M. Kolinski.
+\newblock Following the thread: surface and bulk solvent migration in silicone
+  elastomers from local volumetric swelling, 2026.
+\newblock \href{https://arxiv.org/abs/2605.12125}{arXiv:2605.12125}.
+
+\bibitem[Reed and Simon(1980)]{ReedSimon1980}
+Michael Reed and Barry Simon.
+\newblock \emph{Methods of Modern Mathematical Physics. {I}. Functional
+  Analysis}.
+\newblock Academic Press, New York, revised and enlarged edition, 1980.
+
+\bibitem[Lieb and Loss(2001)]{LiebLoss2001}
+Elliott~H. Lieb and Michael Loss.
+\newblock \emph{Analysis}, volume~14 of \emph{Graduate Studies in Mathematics}.
+\newblock American Mathematical Society, Providence, RI, 2nd edition, 2001.
+\newblock \doi{10.1090/gsm/014}.
+
+\bibitem[Krahn(1925)]{Krahn1925}
+E.~Krahn.
+\newblock {\"U}ber eine von {Rayleigh} formulierte {Minimaleigenschaft} des
+  {Kreises}.
+\newblock \emph{Mathematische Annalen}, 94\penalty0 (1):\penalty0 97--100,
+  1925.
+\newblock \doi{10.1007/BF01208645}.
+
+\bibitem[Henrot(2006)]{Henrot2006}
+Antoine Henrot.
+\newblock \emph{Extremum Problems for Eigenvalues of Elliptic Operators}.
+\newblock Frontiers in Mathematics. Birkh{\"a}user, Basel, 2006.
+\newblock \doi{10.1007/3-7643-7706-2}.
+
+\bibitem[Brothers and Ziemer(1988)]{BrothersZiemer1988}
+John~E. Brothers and William~P. Ziemer.
+\newblock Minimal rearrangements of {Sobolev} functions.
+\newblock \emph{Journal f\"ur die reine und angewandte Mathematik}, 384:\penalty0 153--179, 1988.
+\newblock \doi{10.1515/crll.1988.384.153}.
+
+\bibitem[Reshetnyak(1970)]{Reshetnyak1970}
+Yu.~G. Reshetnyak.
+\newblock Estimates for certain differential operators with finite-dimensional
+  kernel.
+\newblock \emph{Siberian Mathematical Journal}, 11\penalty0 (2):\penalty0
+  315--326, 1970.
+\newblock \doi{10.1007/BF00967305}.
+
+\bibitem[Dain(2006)]{Dain2006}
+Sergio Dain.
+\newblock Generalized {Korn}'s inequality and conformal {Killing} vectors.
+\newblock \emph{Calculus of Variations and Partial Differential Equations},
+  25\penalty0 (4):\penalty0 535--540, 2006.
+\newblock \doi{10.1007/s00526-005-0371-4}.
+
+\bibitem[Kato(1995)]{Kato1995}
+Tosio Kato.
+\newblock \emph{Perturbation Theory for Linear Operators}.
+\newblock Classics in Mathematics. Springer, Berlin, 1995.
+\newblock \doi{10.1007/978-3-642-66282-9}.
+
+\bibitem[Evans and Gariepy(2015)]{EvansGariepy2015}
+Lawrence~C. Evans and Ronald~F. Gariepy.
+\newblock \emph{Measure Theory and Fine Properties of Functions}.
+\newblock CRC Press, Boca Raton, FL, revised edition, 2015.
+
+\bibitem[Evans(2010)]{Evans2010}
+Lawrence~C. Evans.
+\newblock \emph{Partial Differential Equations}, volume~19 of \emph{Graduate
+  Studies in Mathematics}.
+\newblock American Mathematical Society, Providence, RI, 2nd edition, 2010.
+\newblock \doi{10.1090/gsm/019}.
+
+\bibitem[DLM(2024)]{DLMF}
+{NIST} digital library of mathematical functions.
+\newblock \url{https://dlmf.nist.gov/}, 2024.
+\newblock Release 1.2, F. W. J. Olver et al., eds.
+
+\bibitem[Hardy et~al.(1952)Hardy, Littlewood, and
+  P{\'o}lya]{HardyLittlewoodPolya1952}
+G.~H. Hardy, J.~E. Littlewood, and G.~P{\'o}lya.
+\newblock \emph{Inequalities}.
+\newblock Cambridge University Press, Cambridge, 2nd edition, 1952.
+
+\bibitem[Ball(1977)]{Ball1977}
+John~M. Ball.
+\newblock Convexity conditions and existence theorems in nonlinear elasticity.
+\newblock \emph{Archive for Rational Mechanics and Analysis}, 63\penalty0
+  (4):\penalty0 337--403, 1977.
+\newblock \doi{10.1007/BF00279992}.
+
+\bibitem[Dacorogna(2008)]{Dacorogna2008}
+Bernard Dacorogna.
+\newblock \emph{Direct Methods in the Calculus of Variations}, volume~78 of
+  \emph{Applied Mathematical Sciences}.
+\newblock Springer, New York, 2nd edition, 2008.
+\newblock \doi{10.1007/978-0-387-55249-1}.
+
+\bibitem[Liouville(1850)]{Liouville1850}
+Joseph Liouville.
+\newblock Note {VI}: Extension au cas des trois dimensions de la question du
+  trac{\'e} g{\'e}ographique.
+\newblock In Gaspard Monge, editor, \emph{Application de l'analyse {\`a} la
+  g{\'e}om{\'e}trie}, pages 609--616. Bachelier, Paris, 5th edition, 1850.
+
+\bibitem[Reshetnyak(1967)]{Reshetnyak1967}
+Yu.~G. Reshetnyak.
+\newblock Liouville's conformal mapping theorem under minimal regularity
+  hypotheses.
+\newblock \emph{Siberian Mathematical Journal}, 8\penalty0 (4):\penalty0
+  631--634, 1967.
+
+\bibitem[Iwaniec and Martin(2001)]{IwaniecMartin2001}
+Tadeusz Iwaniec and Gaven Martin.
+\newblock \emph{Geometric Function Theory and Non-Linear Analysis}.
+\newblock Oxford University Press, Oxford, 2001.
+\newblock ISBN 978-0-19-850929-5.
+
+\end{thebibliography}
+
+\end{document}
